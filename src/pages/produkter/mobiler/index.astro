@@ -1,0 +1,44 @@
+
+---
+import CategoryLanding from '../../../components/CategoryLanding.astro';
+
+const features = [
+	{ icon: '🍎', title: 'iPhone', description: 'Lär dig om Apples modeller, funktioner och skillnader.', link: '#valj-ratt' },
+	{ icon: '📱', title: 'Samsung och Android', description: 'Jämför Android-mobiler och olika tillverkare.', link: '#valj-ratt' },
+	{ icon: '📸', title: 'Kamera och batteri', description: 'Förstå vad som påverkar mobilens kamera och batteritid.', link: '#valj-ratt' },
+];
+
+const facts = [
+	{ icon: '📸', title: 'Kamera', description: 'Sensorer, optik och bildbehandling' },
+	{ icon: '🔋', title: 'Batteri', description: 'Kapacitet och batteritid' },
+	{ icon: '⚡', title: 'Prestanda', description: 'Processor, minne och lagring' },
+];
+
+const checks = [
+	{ title: 'Användningsområde', description: 'Välj mobil efter hur du använder den i vardagen.' },
+	{ title: 'Kamera', description: 'Jämför kamerafunktioner och bildkvalitet.' },
+	{ title: 'Batteritid', description: 'Titta på batterikapacitet och laddningsmöjligheter.' },
+	{ title: 'Lagring och prestanda', description: 'Se till att mobilen har tillräckligt med minne och lagring.' },
+	{ title: 'Uppdateringar', description: 'Kontrollera hur länge tillverkaren erbjuder säkerhetsuppdateringar.' },
+];
+
+const products = [
+	{ icon: '🍎', title: 'Bästa iPhone', description: 'Jämför Apples olika modeller och prisklasser.' },
+	{ icon: '📱', title: 'Bästa Android-mobil', description: 'Jämför Android-mobiler från olika tillverkare.' },
+	{ icon: '📸', title: 'Bästa kameramobil', description: 'Hitta mobiler med intressanta kamerafunktioner.' },
+];
+---
+
+<CategoryLanding
+	title="Hitta rätt"
+	highlight="mobil."
+	eyebrow="MOBILER & SMARTPHONES"
+	category="Mobiler"
+	description="Ska du köpa en ny mobil? Vi hjälper dig jämföra iPhone, Samsung och andra smartphones. Lär dig vad som skiljer modellerna åt och vilka funktioner som är viktiga."
+	features={features}
+	factsTitle="Vad gör en mobiltelefon riktigt bra?"
+	factsDescription="Det handlar inte bara om pris eller prestanda. Kamera, batteritid, skärm, lagring och hur länge mobilen får uppdateringar spelar också roll."
+	facts={facts}
+	checks={checks}
+	products={products}
+/>

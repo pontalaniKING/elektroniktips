@@ -1,0 +1,236 @@
+
+---
+import BaseHead from './BaseHead.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+	title: string;
+	highlight: string;
+	eyebrow: string;
+	description: string;
+	category: string;
+	features: { icon: string; title: string; description: string; link: string }[];
+	factsTitle: string;
+	factsDescription: string;
+	facts: { icon: string; title: string; description: string }[];
+	checks: { title: string; description: string }[];
+	products: { icon: string; title: string; description: string }[];
+}
+
+const {
+	title,
+	highlight,
+	eyebrow,
+	description,
+	category,
+	features,
+	factsTitle,
+	factsDescription,
+	facts,
+	checks,
+	products,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="sv">
+	<head>
+		<BaseHead
+			title={`${title} – Köpguider och jämförelser | Elektroniktips`}
+			description={description}
+		/>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="hero">
+				<div class="hero-inner">
+					<div class="hero-content">
+						<div class="breadcrumb">
+							<a href="/">Hem</a><span>/</span>
+							<a href="/produkter/">Produkter</a><span>/</span>
+							<span>{category}</span>
+						</div>
+						<span class="eyebrow">{eyebrow}</span>
+						<h1>{title} <span>{highlight}</span></h1>
+						<p>{description}</p>
+						<div class="hero-buttons">
+							<a href="#valj-ratt" class="button primary">Hitta rätt produkt →</a>
+							<a href="#kunskap" class="button secondary">Lär dig mer</a>
+						</div>
+					</div>
+					<div class="hero-visual">
+						<div class="visual-circle">
+							{category === 'Mobiler' ? '📱' : category === 'Datorer' ? '💻' : category === 'Mobiltillbehör' ? '🎧' : '🏠'}
+						</div>
+						<div class="visual-card">
+							<span>✨</span>
+							<div>
+								<strong>Smartare teknikval</strong>
+								<small>Kunskap före köp</small>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="section">
+				<div class="section-heading">
+					<span class="eyebrow">UTFORSKA {category.toUpperCase()}</span>
+					<h2>Vad letar du efter?</h2>
+					<p>Utforska olika produkter och hitta det som passar dina behov.</p>
+				</div>
+				<div class="card-grid">
+					{features.map((feature) => (
+						<a class="feature-card" href={feature.link}>
+							<div class="feature-icon">{feature.icon}</div>
+							<h3>{feature.title}</h3>
+							<p>{feature.description}</p>
+							<span class="card-link">Läs mer →</span>
+						</a>
+					))}
+				</div>
+			</section>
+
+			<section class="knowledge-section" id="kunskap">
+				<div class="section knowledge-inner">
+					<div>
+						<span class="eyebrow">FÖRSTÅ TEKNIKEN</span>
+						<h2>{factsTitle}</h2>
+						<p class="knowledge-description">{factsDescription}</p>
+					</div>
+					<div class="facts-card">
+						{facts.map((fact) => (
+							<div class="fact-row">
+								<div class="fact-icon">{fact.icon}</div>
+								<div>
+									<strong>{fact.title}</strong>
+									<span>{fact.description}</span>
+								</div>
+							</div>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section class="section choosing" id="valj-ratt">
+				<div class="section-heading">
+					<span class="eyebrow">KÖPHJÄLP</span>
+					<h2>Det här ska du tänka på</h2>
+					<p>Viktiga saker att jämföra innan du bestämmer dig.</p>
+				</div>
+				<div class="check-grid">
+					{checks.map((check, index) => (
+						<div class="check-card">
+							<span class="check-number">{String(index + 1).padStart(2, '0')}</span>
+							<div>
+								<h3>{check.title}</h3>
+								<p>{check.description}</p>
+							</div>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<section class="comparison-section">
+				<div class="section">
+					<div class="section-heading">
+						<span class="eyebrow">JÄMFÖR PRODUKTER</span>
+						<h2>Vad vill du jämföra?</h2>
+						<p>Här samlar vi kommande produktjämförelser och köpguider.</p>
+					</div>
+					<div class="product-grid">
+						{products.map((product) => (
+							<div class="product-card">
+								<div class="product-icon">{product.icon}</div>
+								<span class="coming-label">KOMMER SNART</span>
+								<h3>{product.title}</h3>
+								<p>{product.description}</p>
+							</div>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section class="final-cta">
+				<span class="eyebrow">ELEKTRONIKTIPS</span>
+				<h2>Rätt kunskap före nästa köp.</h2>
+				<p>Utforska våra guider och gör smartare teknikval.</p>
+				<a href="/kopguider/" class="button primary">Utforska köpguider →</a>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	:global(*) { box-sizing: border-box; }
+	:global(body) { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #172033; background: white; }
+	.hero { background: #f3f6fc; padding: 55px 24px 80px; }
+	.hero-inner { max-width: 1160px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 65px; }
+	.breadcrumb { display: flex; gap: 10px; margin-bottom: 38px; color: #8a94a5; font-size: 12px; }
+	.breadcrumb a { color: #68758a; text-decoration: none; }
+	.eyebrow { color: #3867c8; font-size: 11px; font-weight: 800; letter-spacing: 2px; }
+	.hero h1 { font-size: clamp(42px, 5vw, 64px); line-height: 1.08; letter-spacing: -2px; margin: 20px 0; }
+	.hero h1 span { color: #3867c8; }
+	.hero-content > p { max-width: 510px; color: #657187; font-size: 17px; line-height: 1.8; }
+	.hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+	.button { display: inline-flex; align-items: center; justify-content: center; padding: 15px 20px; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none; transition: .2s ease; }
+	.primary { background: #3867c8; color: white; }
+	.primary:hover { background: #2853a9; transform: translateY(-2px); }
+	.secondary { background: white; color: #24334d; border: 1px solid #dfe5ef; }
+	.hero-visual { min-height: 390px; border-radius: 18px; background: linear-gradient(140deg, #dce8fa, #f8faff); display: grid; place-items: center; position: relative; overflow: hidden; }
+	.visual-circle { width: 230px; height: 230px; border-radius: 50%; background: white; display: grid; place-items: center; font-size: 105px; box-shadow: 0 25px 60px #17203318; }
+	.visual-card { position: absolute; bottom: 35px; left: 20px; background: white; padding: 15px 20px; border-radius: 12px; display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 30px #17203318; }
+	.visual-card > span { font-size: 25px; }
+	.visual-card strong, .visual-card small { display: block; }
+	.visual-card strong { font-size: 13px; }
+	.visual-card small { color: #758096; font-size: 11px; margin-top: 4px; }
+	.section { max-width: 1160px; margin: auto; padding: 85px 24px; }
+	.section-heading { max-width: 700px; margin-bottom: 35px; }
+	.section-heading h2 { font-size: clamp(29px, 4vw, 39px); letter-spacing: -1px; margin: 13px 0; }
+	.section-heading p { color: #69758a; line-height: 1.8; }
+	.card-grid, .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+	.feature-card { padding: 30px; border: 1px solid #e8ebf1; border-radius: 13px; text-decoration: none; color: inherit; transition: .2s ease; }
+	.feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px #17203310; }
+	.feature-icon, .product-icon { width: 58px; height: 58px; display: grid; place-items: center; border-radius: 14px; background: #edf3ff; font-size: 28px; margin-bottom: 20px; }
+	.feature-card h3, .product-card h3 { font-size: 19px; margin: 0 0 10px; }
+	.feature-card p, .product-card p { color: #758096; font-size: 14px; line-height: 1.7; }
+	.card-link { color: #3867c8; font-size: 13px; font-weight: 700; }
+	.knowledge-section, .comparison-section { background: #f5f7fb; }
+	.knowledge-inner { display: grid; grid-template-columns: 1fr .8fr; align-items: center; gap: 80px; }
+	.knowledge-inner h2 { font-size: clamp(29px, 4vw, 40px); line-height: 1.2; letter-spacing: -1px; }
+	.knowledge-description { color: #69758a; line-height: 1.8; }
+	.facts-card { background: white; border: 1px solid #e8ebf1; border-radius: 15px; padding: 25px; }
+	.fact-row { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid #edf0f5; }
+	.fact-row:last-child { border-bottom: 0; }
+	.fact-icon { width: 46px; height: 46px; border-radius: 10px; background: #f0f4fc; display: grid; place-items: center; font-size: 22px; }
+	.fact-row strong, .fact-row span { display: block; }
+	.fact-row strong { font-size: 15px; }
+	.fact-row span { color: #8791a2; font-size: 12px; margin-top: 5px; }
+	.check-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+	.check-card { display: flex; gap: 18px; padding: 23px; border: 1px solid #e8ebf1; border-radius: 12px; }
+	.check-number { color: #3867c8; font-size: 20px; font-weight: 800; }
+	.check-card h3 { font-size: 16px; margin: 0 0 8px; }
+	.check-card p { color: #758096; font-size: 13px; line-height: 1.6; margin: 0; }
+	.product-card { padding: 28px; background: white; border: 1px solid #e8ebf1; border-radius: 13px; }
+	.coming-label { color: #3867c8; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; }
+	.product-card h3 { margin-top: 12px; }
+	.final-cta { text-align: center; padding: 80px 24px 95px; }
+	.final-cta h2 { font-size: clamp(30px, 4vw, 42px); margin: 15px 0; }
+	.final-cta p { color: #758096; margin-bottom: 25px; }
+	@media (max-width: 850px) {
+		.hero-inner, .knowledge-inner { grid-template-columns: 1fr; gap: 35px; }
+		.card-grid, .product-grid { grid-template-columns: 1fr; }
+		.hero-visual { min-height: 330px; }
+	}
+	@media (max-width: 600px) {
+		.hero { padding: 35px 20px 55px; }
+		.hero h1 { font-size: 43px; }
+		.section { padding: 65px 20px; }
+		.check-grid { grid-template-columns: 1fr; }
+		.feature-card, .product-card { padding: 23px; }
+	}
+</style>

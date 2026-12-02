@@ -1,0 +1,828 @@
+
+---
+import BaseHead from '../../../components/BaseHead.astro';
+import Footer from '../../../components/Footer.astro';
+import Header from '../../../components/Header.astro';
+
+const title = 'Laddare – Jämför USB-C och snabbladdare | Elektroniktips';
+const description = 'Hitta rätt mobilladdare. Lär dig om USB-C, snabbladdning, watt, trådlös laddning och hur du väljer rätt laddare.';
+---
+
+<!doctype html>
+<html lang="sv">
+	<head>
+		<BaseHead title={title} description={description} />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+	</head>
+	<body>
+		<Header />
+
+		<main>
+			<section class="hero">
+				<div class="hero-inner">
+					<div class="hero-content">
+						<div class="breadcrumb">
+							<a href="/">Hem</a>
+							<span>/</span>
+							<a href="/produkter/">Produkter</a>
+							<span>/</span>
+							<span>Laddare</span>
+						</div>
+
+						<span class="eyebrow">KÖPGUIDER & PRODUKTJÄMFÖRELSER</span>
+
+						<h1>Hitta rätt <span>laddare.</span></h1>
+
+						<p>
+							Alla laddare är inte likadana. Vi hjälper dig
+							förstå skillnaden mellan watt, USB-C och
+							snabbladdning så att du kan välja rätt.
+						</p>
+
+						<div class="hero-buttons">
+							<a href="#valj-laddare" class="button primary">
+								Hitta rätt laddare →
+							</a>
+							<a href="#kunskap" class="button secondary">
+								Lär dig mer
+							</a>
+						</div>
+					</div>
+
+					<div class="hero-visual">
+						<div class="charger-art">
+							<div class="charger-device">
+								<div class="charger-top">
+									<div class="charger-port"></div>
+									<div class="charger-port"></div>
+								</div>
+								<div class="charger-body">
+									<span class="charger-mark">⚡</span>
+									<strong>USB-C</strong>
+									<small>FAST CHARGE</small>
+								</div>
+								<div class="charger-prongs">
+									<span></span>
+									<span></span>
+								</div>
+							</div>
+
+							<div class="charge-circle">⚡</div>
+
+							<div class="art-caption">
+								<span>🔌</span>
+								<div>
+									<strong>Rätt laddning</strong>
+									<small>Effekt för dina enheter</small>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="section intro">
+				<div class="intro-heading">
+					<span class="eyebrow">LADDA SMARTARE</span>
+					<h2>Vilken typ av laddare behöver du?</h2>
+					<p>
+						Från små mobilladdare till kraftfulla adaptrar
+						för flera enheter. Här hittar du olika typer
+						och vad de passar bäst för.
+					</p>
+				</div>
+
+				<div class="type-grid">
+					<a href="#usb-c" class="type-card">
+						<div class="type-icon blue">🔌</div>
+						<h3>USB-C-laddare</h3>
+						<p>Den vanliga standarden för många moderna mobiler och surfplattor.</p>
+						<span>Lär dig mer →</span>
+					</a>
+
+					<a href="#snabbladdare" class="type-card">
+						<div class="type-icon orange">⚡</div>
+						<h3>Snabbladdare</h3>
+						<p>Laddare med högre effekt för snabbare laddning när enheten stöder det.</p>
+						<span>Lär dig mer →</span>
+					</a>
+
+					<a href="#tradlos" class="type-card">
+						<div class="type-icon green">📱</div>
+						<h3>Trådlösa laddare</h3>
+						<p>Ladda kompatibla enheter utan att ansluta en kabel direkt.</p>
+						<span>Lär dig mer →</span>
+					</a>
+				</div>
+			</section>
+
+			<section class="knowledge-section" id="kunskap">
+				<div class="section knowledge-inner">
+					<div class="knowledge-content">
+						<span class="eyebrow">FÖRSTÅ TEKNIKEN</span>
+						<h2>Vad betyder egentligen 20 W, 30 W eller 65 W?</h2>
+						<p>
+							Watt (W) beskriver laddarens effekt.
+							En högre effekt kan möjliggöra snabbare laddning,
+							men mobilen eller surfplattan måste också
+							stödja den effekten.
+						</p>
+						<a href="/kopguider/mobilladdare/" class="text-link">
+							Läs vår guide om mobilladdare →
+						</a>
+					</div>
+
+					<div class="spec-card">
+						<div class="spec-row">
+							<div class="spec-icon">⚡</div>
+							<div>
+								<strong>20 W</strong>
+								<span>Exempel på mobilladdare</span>
+							</div>
+						</div>
+						<div class="spec-divider"></div>
+						<div class="spec-row">
+							<div class="spec-icon">🔌</div>
+							<div>
+								<strong>USB-C</strong>
+								<span>Vanlig laddningsanslutning</span>
+							</div>
+						</div>
+						<div class="spec-divider"></div>
+						<div class="spec-row">
+							<div class="spec-icon">💻</div>
+							<div>
+								<strong>65 W</strong>
+								<span>Exempel på kraftigare laddare</span>
+							</div>
+						</div>
+						<p class="spec-note">
+							Exempel på effekter – inte ett testat produktresultat.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="section choosing" id="valj-laddare">
+				<div class="section-heading">
+					<div>
+						<span class="eyebrow">KÖPHJÄLP</span>
+						<h2>Det här ska du tänka på</h2>
+						<p>Fem saker att jämföra innan du köper en ny laddare.</p>
+					</div>
+				</div>
+
+				<div class="check-grid">
+					<div class="check-card">
+						<span class="check-number">01</span>
+						<div>
+							<h3>Effekt (W)</h3>
+							<p>Kontrollera vilken effekt dina enheter kan använda.</p>
+						</div>
+					</div>
+
+					<div class="check-card">
+						<span class="check-number">02</span>
+						<div>
+							<h3>USB-C och USB-A</h3>
+							<p>Välj portar som passar dina kablar och enheter.</p>
+						</div>
+					</div>
+
+					<div class="check-card">
+						<span class="check-number">03</span>
+						<div>
+							<h3>Snabbladdning</h3>
+							<p>Kontrollera stöd för exempelvis USB Power Delivery.</p>
+						</div>
+					</div>
+
+					<div class="check-card">
+						<span class="check-number">04</span>
+						<div>
+							<h3>Antal portar</h3>
+							<p>Behöver du ladda en eller flera enheter samtidigt?</p>
+						</div>
+					</div>
+
+					<div class="check-card">
+						<span class="check-number">05</span>
+						<div>
+							<h3>Säkerhet och kvalitet</h3>
+							<p>Välj en seriös tillverkare och kontrollera relevanta säkerhetsmärkningar.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="comparison-section">
+				<div class="section">
+					<div class="section-heading">
+						<div>
+							<span class="eyebrow">JÄMFÖR PRODUKTER</span>
+							<h2>Hitta din nästa laddare</h2>
+							<p>
+								Här samlar vi framtida produktjämförelser
+								och recensioner av laddare.
+							</p>
+						</div>
+					</div>
+
+					<div class="coming-grid">
+						<div class="coming-card" id="usb-c">
+							<div class="coming-icon">🔌</div>
+							<span class="coming-label">KOMMER SNART</span>
+							<h3>Bästa USB-C-laddaren</h3>
+							<p>Jämför kompakta laddare för mobiltelefoner.</p>
+						</div>
+
+						<div class="coming-card" id="snabbladdare">
+							<div class="coming-icon">⚡</div>
+							<span class="coming-label">KOMMER SNART</span>
+							<h3>Bästa snabbladdaren</h3>
+							<p>Jämför effekt, laddningsstandarder och portar.</p>
+						</div>
+
+						<div class="coming-card" id="tradlos">
+							<div class="coming-icon">📱</div>
+							<span class="coming-label">KOMMER SNART</span>
+							<h3>Bästa trådlösa laddaren</h3>
+							<p>Hitta laddning för kompatibla mobiler och tillbehör.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="final-cta">
+				<span class="eyebrow">ELEKTRONIKTIPS</span>
+				<h2>Välj laddare med rätt kunskap.</h2>
+				<p>Förstå tekniken och hitta en laddare som passar dina behov.</p>
+				<a href="/kopguider/" class="button primary">
+				>Utforska köpguider →
+				</a>
+			</section>
+		</main>
+
+		<Footer />
+	</body>
+</html>
+
+<style>
+	:global(*) {
+		box-sizing: border-box;
+	}
+
+	:global(body) {
+		margin: 0;
+		font-family: Arial, Helvetica, sans-serif;
+		color: #172033;
+		background: #fff;
+	}
+
+	.hero {
+		background: #f3f6fc;
+		padding: 55px 24px 80px;
+	}
+
+	.hero-inner {
+		max-width: 1160px;
+		margin: auto;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		align-items: center;
+		gap: 65px;
+	}
+
+	.breadcrumb {
+		display: flex;
+		gap: 10px;
+		margin-bottom: 38px;
+		color: #8a94a5;
+		font-size: 12px;
+	}
+
+	.breadcrumb a {
+		color: #68758a;
+		text-decoration: none;
+	}
+
+	.breadcrumb a:hover {
+		color: #3867c8;
+	}
+
+	.eyebrow {
+		color: #3867c8;
+		font-size: 11px;
+		font-weight: 800;
+		letter-spacing: 2px;
+	}
+
+	.hero h1 {
+		font-size: clamp(42px, 5vw, 64px);
+		line-height: 1.08;
+		letter-spacing: -2px;
+		margin: 20px 0;
+	}
+
+	.hero h1 span {
+		color: #3867c8;
+	}
+
+	.hero-content > p {
+		max-width: 510px;
+		color: #657187;
+		font-size: 17px;
+		line-height: 1.8;
+	}
+
+	.hero-buttons {
+		display: flex;
+		gap: 12px;
+		flex-wrap: wrap;
+		margin-top: 30px;
+	}
+
+	.button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 15px 20px;
+		border-radius: 8px;
+		font-size: 14px;
+		font-weight: 700;
+		text-decoration: none;
+		transition: .2s ease;
+	}
+
+	.primary {
+		background: #3867c8;
+		color: white;
+	}
+
+	.primary:hover {
+		background: #2853a9;
+		transform: translateY(-2px);
+	}
+
+	.secondary {
+		background: white;
+		color: #24334d;
+		border: 1px solid #dfe5ef;
+	}
+
+	.secondary:hover {
+		border-color: #3867c8;
+	}
+
+	.hero-visual {
+		min-height: 390px;
+		border-radius: 18px;
+		background: linear-gradient(140deg, #dce8fa, #f8faff);
+		display: grid;
+		place-items: center;
+		position: relative;
+		overflow: hidden;
+	}
+
+	.charger-art {
+		position: relative;
+		width: 300px;
+		height: 340px;
+		display: grid;
+		place-items: center;
+	}
+
+	.charger-device {
+		width: 185px;
+		height: 240px;
+		position: relative;
+		transform: rotate(-8deg);
+		filter: drop-shadow(18px 22px 22px #17203330);
+	}
+
+	.charger-body {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 195px;
+		border-radius: 25px 25px 30px 30px;
+		background: linear-gradient(145deg, #ffffff, #dce5f3);
+		border: 2px solid #cbd6e8;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		color: #304b77;
+	}
+
+	.charger-mark {
+		font-size: 37px;
+		color: #3867c8;
+	}
+
+	.charger-body strong {
+		font-size: 16px;
+	}
+
+	.charger-body small {
+		font-size: 9px;
+		letter-spacing: 2px;
+		color: #8190a8;
+	}
+
+	.charger-top {
+		position: absolute;
+		top: 0;
+		left: 45px;
+		width: 95px;
+		height: 48px;
+		border-radius: 14px 14px 0 0;
+		background: #b7c8df;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 18px;
+	}
+
+	.charger-port {
+		width: 9px;
+		height: 17px;
+		border-radius: 5px;
+		background: #607797;
+	}
+
+	.charger-prongs {
+		position: absolute;
+		bottom: -30px;
+		left: 60px;
+		display: flex;
+		gap: 25px;
+	}
+
+	.charger-prongs span {
+		width: 8px;
+		height: 34px;
+		border-radius: 0 0 4px 4px;
+		background: #8a9db7;
+	}
+
+	.charge-circle {
+		position: absolute;
+		top: 35px;
+		right: 15px;
+		width: 60px;
+		height: 60px;
+		border-radius: 50%;
+		background: white;
+		color: #3867c8;
+		font-size: 28px;
+		display: grid;
+		place-items: center;
+		box-shadow: 0 10px 30px #17203315;
+	}
+
+	.art-caption {
+		position: absolute;
+		bottom: 10px;
+		left: -30px;
+		padding: 14px 18px;
+		border-radius: 12px;
+		background: white;
+		box-shadow: 0 10px 30px #17203318;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.art-caption > span {
+		font-size: 25px;
+	}
+
+	.art-caption strong,
+	.art-caption small {
+		display: block;
+	}
+
+	.art-caption strong {
+		font-size: 13px;
+	}
+
+	.art-caption small {
+		color: #758096;
+		font-size: 11px;
+		margin-top: 4px;
+	}
+
+	.section {
+		max-width: 1160px;
+		margin: auto;
+		padding: 85px 24px;
+	}
+
+	.intro-heading {
+		max-width: 650px;
+		margin-bottom: 38px;
+	}
+
+	.intro-heading h2,
+	.section-heading h2 {
+		font-size: clamp(29px, 4vw, 39px);
+		letter-spacing: -1px;
+		margin: 13px 0;
+	}
+
+	.intro-heading p,
+	.section-heading p {
+		color: #69758a;
+		line-height: 1.8;
+	}
+
+	.type-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 20px;
+	}
+
+	.type-card {
+		padding: 30px;
+		border: 1px solid #e8ebf1;
+		border-radius: 13px;
+		text-decoration: none;
+		color: inherit;
+		transition: .2s ease;
+	}
+
+	.type-card:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 12px 30px #17203310;
+	}
+
+	.type-icon {
+		width: 58px;
+		height: 58px;
+		display: grid;
+		place-items: center;
+		border-radius: 14px;
+		font-size: 27px;
+		margin-bottom: 20px;
+	}
+
+	.blue {
+		background: #edf3ff;
+	}
+
+	.orange {
+		background: #fff5e8;
+	}
+
+	.green {
+		background: #eaf6ef;
+	}
+
+	.type-card h3 {
+		font-size: 19px;
+		margin: 0 0 10px;
+	}
+
+	.type-card p {
+		color: #758096;
+		font-size: 14px;
+		line-height: 1.7;
+		min-height: 48px;
+	}
+
+	.type-card > span {
+		color: #3867c8;
+		font-size: 13px;
+		font-weight: 700;
+	}
+
+	.knowledge-section {
+		background: #f5f7fb;
+	}
+
+	.knowledge-inner {
+		display: grid;
+		grid-template-columns: 1fr .8fr;
+		align-items: center;
+		gap: 80px;
+	}
+
+	.knowledge-content h2 {
+		font-size: clamp(29px, 4vw, 40px);
+		line-height: 1.2;
+		letter-spacing: -1px;
+		margin: 16px 0;
+	}
+
+	.knowledge-content p {
+		color: #69758a;
+		line-height: 1.8;
+		margin-bottom: 25px;
+	}
+
+	.text-link {
+		color: #3867c8;
+		text-decoration: none;
+		font-size: 14px;
+		font-weight: 700;
+	}
+
+	.spec-card {
+		background: white;
+		border: 1px solid #e8ebf1;
+		border-radius: 15px;
+		padding: 28px;
+		box-shadow: 0 12px 35px #17203308;
+	}
+
+	.spec-row {
+		display: flex;
+		align-items: center;
+		gap: 17px;
+		padding: 12px 0;
+	}
+
+	.spec-icon {
+		width: 46px;
+		height: 46px;
+		background: #f0f4fc;
+		border-radius: 10px;
+		display: grid;
+		place-items: center;
+		font-size: 22px;
+	}
+
+	.spec-row strong,
+	.spec-row span {
+		display: block;
+	}
+
+	.spec-row strong {
+		font-size: 16px;
+	}
+
+	.spec-row span {
+		color: #8791a2;
+		font-size: 12px;
+		margin-top: 5px;
+	}
+
+	.spec-divider {
+		height: 1px;
+		background: #edf0f5;
+	}
+
+	.spec-note {
+		color: #8791a2;
+		font-size: 11px;
+		line-height: 1.6;
+		margin: 20px 0 0;
+	}
+
+	.section-heading {
+		margin-bottom: 35px;
+	}
+
+	.check-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 15px;
+	}
+
+	.check-card {
+		display: flex;
+		gap: 18px;
+		padding: 23px;
+		border: 1px solid #e8ebf1;
+		border-radius: 12px;
+	}
+
+	.check-number {
+		color: #3867c8;
+		font-size: 20px;
+		font-weight: 800;
+	}
+
+	.check-card h3 {
+		font-size: 16px;
+		margin: 0 0 8px;
+	}
+
+	.check-card p {
+		color: #758096;
+		font-size: 13px;
+		line-height: 1.6;
+		margin: 0;
+	}
+
+	.comparison-section {
+		background: #f5f7fb;
+	}
+
+	.coming-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 20px;
+	}
+
+	.coming-card {
+		padding: 28px;
+		background: white;
+		border: 1px solid #e8ebf1;
+		border-radius: 13px;
+	}
+
+	.coming-icon {
+		font-size: 34px;
+		margin-bottom: 18px;
+	}
+
+	.coming-label {
+		color: #3867c8;
+		font-size: 10px;
+		font-weight: 800;
+		letter-spacing: 1.5px;
+	}
+
+	.coming-card h3 {
+		font-size: 18px;
+		line-height: 1.4;
+		margin: 12px 0;
+	}
+
+	.coming-card p {
+		color: #758096;
+		font-size: 13px;
+		line-height: 1.7;
+	}
+
+	.final-cta {
+		text-align: center;
+		padding: 80px 24px 95px;
+	}
+
+	.final-cta h2 {
+		font-size: clamp(30px, 4vw, 42px);
+		margin: 15px 0;
+	}
+
+	.final-cta p {
+		color: #758096;
+		margin-bottom: 25px;
+	}
+
+	@media (max-width: 850px) {
+		.hero-inner,
+		.knowledge-inner {
+			grid-template-columns: 1fr;
+			gap: 35px;
+		}
+
+		.type-grid,
+		.coming-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.hero-visual {
+			min-height: 350px;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.hero {
+			padding: 35px 20px 55px;
+		}
+
+		.hero h1 {
+			font-size: 43px;
+		}
+
+		.hero-visual {
+			min-height: 320px;
+		}
+
+		.charger-art {
+			transform: scale(.85);
+		}
+
+		.art-caption {
+			left: -5px;
+		}
+
+		.section {
+			padding: 65px 20px;
+		}
+
+		.check-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.type-card,
+		.coming-card {
+			padding: 23px;
+		}
+	}
+</style>

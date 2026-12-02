@@ -1,0 +1,818 @@
+
+---
+import BaseHead from '../../../components/BaseHead.astro';
+import Footer from '../../../components/Footer.astro';
+import Header from '../../../components/Header.astro';
+
+const title = 'Powerbanks – Jämför och hitta rätt powerbank | Elektroniktips';
+const description = 'Lär dig välja rätt powerbank. Förstå kapacitet, laddhastighet, USB-C och vad du ska tänka på innan köp.';
+---
+
+<!doctype html>
+<html lang="sv">
+	<head>
+		<BaseHead title={title} description={description} />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+	</head>
+	<body>
+		<Header />
+
+		<main>
+			<section class="hero">
+				<div class="hero-inner">
+					<div class="hero-content">
+						<div class="breadcrumb">
+							<a href="/">Hem</a>
+							<span>/</span>
+							<a href="/produkter/">Produkter</a>
+							<span>/</span>
+							<span>Powerbanks</span>
+						</div>
+
+						<span class="eyebrow">KÖPGUIDER & PRODUKTJÄMFÖRELSER</span>
+
+						<h1>Hitta rätt <span>powerbank.</span></h1>
+
+						<p>
+							Behöver du extra batteri när du är på språng?
+							Vi hjälper dig förstå skillnaderna och välja
+							en powerbank som passar dina behov.
+						</p>
+
+						<div class="hero-buttons">
+							<a href="#valj-powerbank" class="button primary">
+								Hitta rätt powerbank →
+							</a>
+							<a href="#kunskap" class="button secondary">
+								Lär dig mer
+							</a>
+						</div>
+					</div>
+
+					<div class="hero-visual">
+						<div class="powerbank-art">
+							<div class="powerbank-device">
+								<div class="device-screen">
+									<div class="battery-icon">
+										<div class="battery-level"></div>
+									</div>
+									<strong>100%</strong>
+									<span>Power ready</span>
+								</div>
+								<div class="device-port"></div>
+							</div>
+							<div class="charge-circle">⚡</div>
+							<div class="art-caption">
+								<span>🔋</span>
+								<div>
+									<strong>Extra kraft</strong>
+									<small>Var du än befinner dig</small>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="intro section">
+				<div class="intro-heading">
+					<span class="eyebrow">POWERBANKS FÖR ALLA BEHOV</span>
+					<h2>Vilken powerbank behöver du?</h2>
+					<p>
+						En liten powerbank kan räcka för en nödladdning,
+						medan en större modell kan ladda flera enheter.
+						Det viktigaste är att välja efter hur du använder den.
+					</p>
+				</div>
+
+				<div class="type-grid">
+					<a href="#liten" class="type-card">
+						<div class="type-icon small-icon">🔋</div>
+						<h3>Små powerbanks</h3>
+						<p>Smidiga modeller för fickan och kortare utflykter.</p>
+						<span>Passar för vardagen →</span>
+					</a>
+
+					<a href="#mellan" class="type-card">
+						<div class="type-icon medium-icon">⚡</div>
+						<h3>Powerbanks för resor</h3>
+						<p>Mer kapacitet för längre dagar utan eluttag.</p>
+						<span>För längre användning →</span>
+					</a>
+
+					<a href="#stor" class="type-card">
+						<div class="type-icon large-icon">🔌</div>
+						<h3>Stora powerbanks</h3>
+						<p>För flera laddningar och ibland även laptops.</p>
+						<span>För större behov →</span>
+					</a>
+				</div>
+			</section>
+
+			<section class="knowledge-section" id="kunskap">
+				<div class="section knowledge-inner">
+					<div class="knowledge-content">
+						<span class="eyebrow">FÖRSTÅ TEKNIKEN</span>
+						<h2>Vad betyder egentligen 10 000 eller 20 000 mAh?</h2>
+						<p>
+							mAh anger batteriets kapacitet. Men det är inte
+							hela bilden. Laddhastighet, spänning och
+							energiförluster påverkar också hur mycket du
+							faktiskt kan ladda din mobil.
+						</p>
+						<a href="/kopguider/valja-powerbank/" class="text-link">
+							Läs vår guide om powerbanks →
+						</a>
+					</div>
+
+					<div class="spec-card">
+						<div class="spec-row">
+							<div class="spec-icon">🔋</div>
+							<div>
+								<strong>10 000 mAh</strong>
+								<span>Kapacitet</span>
+							</div>
+						</div>
+						<div class="spec-divider"></div>
+						<div class="spec-row">
+							<div class="spec-icon">⚡</div>
+							<div>
+								<strong>20 W</strong>
+								<span>Exempel på uteffekt</span>
+							</div>
+						</div>
+						<div class="spec-divider"></div>
+						<div class="spec-row">
+							<div class="spec-icon">🔌</div>
+							<div>
+								<strong>USB-C</strong>
+								<span>Anslutning</span>
+							</div>
+						</div>
+						<p class="spec-note">
+							Exempel på specifikationer – inte ett testat produktresultat.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="section choosing" id="valj-powerbank">
+				<div class="section-heading">
+					<div>
+						<span class="eyebrow">KÖPHJÄLP</span>
+						<h2>Det här ska du titta på</h2>
+						<p>Fem saker som är bra att jämföra innan du köper.</p>
+					</div>
+				</div>
+
+				<div class="check-grid">
+					<div class="check-card">
+						<span class="check-number">01</span>
+						<div>
+							<h3>Kapacitet (mAh)</h3>
+							<p>Hur mycket energi powerbanken kan lagra.</p>
+						</div>
+					</div>
+
+					<div class="check-card">
+						<span class="check-number">02</span>
+						<div>
+							<h3>Laddhastighet (W)</h3>
+							<p>Hur snabbt den kan ladda dina enheter.</p>
+						</div>
+					</div>
+
+					<div class="check-card">
+						<span class="check-number">03</span>
+						<div>
+							<h3>USB-C och anslutningar</h3>
+							<p>Kontrollera vilka portar och kablar du behöver.</p>
+						</div>
+					</div>
+
+					<div class="check-card">
+						<span class="check-number">04</span>
+						<div>
+							<h3>Storlek och vikt</h3>
+							<p>En större kapacitet innebär ofta mer vikt.</p>
+						</div>
+					</div>
+
+					<div class="check-card">
+						<span class="check-number">05</span>
+						<div>
+							<h3>Säkerhet och kvalitet</h3>
+							<p>Välj en seriös tillverkare med skyddsfunktioner och garanti.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="comparison-section">
+				<div class="section">
+					<div class="section-heading">
+						<div>
+							<span class="eyebrow">JÄMFÖR PRODUKTER</span>
+							<h2>Hitta din nästa powerbank</h2>
+							<p>
+								Här kommer våra produktjämförelser och recensioner
+								att samlas.
+							</p>
+						</div>
+					</div>
+
+					<div class="coming-grid">
+						<div class="coming-card" id="liten">
+							<div class="coming-icon">🔋</div>
+							<span class="coming-label">KOMMER SNART</span>
+							<h3>Bästa kompakta powerbanken</h3>
+							<p>Små modeller som är enkla att ta med överallt.</p>
+						</div>
+
+						<div class="coming-card" id="mellan">
+							<div class="coming-icon">⚡</div>
+							<span class="coming-label">KOMMER SNART</span>
+							<h3>Bästa powerbanken för resor</h3>
+							<p>Jämförelser av modeller med högre kapacitet.</p>
+						</div>
+
+						<div class="coming-card" id="stor">
+							<div class="coming-icon">💻</div>
+							<span class="coming-label">KOMMER SNART</span>
+							<h3>Powerbanks för laptops</h3>
+							<p>Modeller med högre effekt för större enheter.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="final-cta">
+				<span class="eyebrow">SMARTARE TEKNIKVAL</span>
+				<h2>Rätt kunskap före nästa köp.</h2>
+				<p>
+					Utforska fler köpguider och lär dig mer om teknik.
+				</p>
+				<a href="/kopguider/" class="button primary">
+				>Utforska köpguider →
+				</a>
+			</section>
+		</main>
+
+		<Footer />
+	</body>
+</html>
+
+<style>
+	:global(*) {
+		box-sizing: border-box;
+	}
+
+	:global(body) {
+		margin: 0;
+		font-family: Arial, Helvetica, sans-serif;
+		color: #172033;
+		background: #fff;
+	}
+
+	.hero {
+		background: #f3f6fc;
+		padding: 55px 24px 80px;
+	}
+
+	.hero-inner {
+		max-width: 1160px;
+		margin: auto;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		align-items: center;
+		gap: 65px;
+	}
+
+	.breadcrumb {
+		display: flex;
+		gap: 10px;
+		margin-bottom: 38px;
+		color: #8a94a5;
+		font-size: 12px;
+	}
+
+	.breadcrumb a {
+		color: #68758a;
+		text-decoration: none;
+	}
+
+	.breadcrumb a:hover {
+		color: #3867c8;
+	}
+
+	.eyebrow {
+		color: #3867c8;
+		font-size: 11px;
+		font-weight: 800;
+		letter-spacing: 2px;
+	}
+
+	.hero h1 {
+		font-size: clamp(42px, 5vw, 64px);
+		line-height: 1.08;
+		letter-spacing: -2px;
+		margin: 20px 0;
+	}
+
+	.hero h1 span {
+		color: #3867c8;
+	}
+
+	.hero-content > p {
+		max-width: 510px;
+		color: #657187;
+		font-size: 17px;
+		line-height: 1.8;
+	}
+
+	.hero-buttons {
+		display: flex;
+		gap: 12px;
+		flex-wrap: wrap;
+		margin-top: 30px;
+	}
+
+	.button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 15px 20px;
+		border-radius: 8px;
+		font-size: 14px;
+		font-weight: 700;
+		text-decoration: none;
+		transition: .2s ease;
+	}
+
+	.primary {
+		background: #3867c8;
+		color: white;
+	}
+
+	.primary:hover {
+		background: #2853a9;
+		transform: translateY(-2px);
+	}
+
+	.secondary {
+		background: white;
+		color: #24334d;
+		border: 1px solid #dfe5ef;
+	}
+
+	.secondary:hover {
+		border-color: #3867c8;
+	}
+
+	.hero-visual {
+		min-height: 390px;
+		border-radius: 18px;
+		background: linear-gradient(140deg, #dce8fa, #f8faff);
+		display: grid;
+		place-items: center;
+		position: relative;
+		overflow: hidden;
+	}
+
+	.powerbank-art {
+		position: relative;
+		width: 300px;
+		height: 340px;
+		display: grid;
+		place-items: center;
+	}
+
+	.powerbank-device {
+		width: 170px;
+		height: 275px;
+		border-radius: 28px;
+		background: linear-gradient(145deg, #273b60, #101c34);
+		border: 5px solid #526b91;
+		box-shadow: 20px 25px 45px #182e5033;
+		display: grid;
+		place-items: center;
+		position: relative;
+		transform: rotate(-8deg);
+	}
+
+	.device-screen {
+		width: 120px;
+		height: 180px;
+		border-radius: 15px;
+		background: linear-gradient(145deg, #edf5ff, #d4e4ff);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-direction: column;
+		gap: 12px;
+		color: #203b69;
+	}
+
+	.device-screen strong {
+		font-size: 25px;
+	}
+
+	.device-screen span {
+		font-size: 11px;
+		color: #758096;
+	}
+
+	.battery-icon {
+		width: 52px;
+		height: 25px;
+		padding: 3px;
+		border: 2px solid #3867c8;
+		border-radius: 5px;
+		position: relative;
+	}
+
+	.battery-icon::after {
+		content: "";
+		position: absolute;
+		right: -6px;
+		top: 6px;
+		width: 4px;
+		height: 9px;
+		background: #3867c8;
+		border-radius: 0 3px 3px 0;
+	}
+
+	.battery-level {
+		width: 100%;
+		height: 100%;
+		background: #3867c8;
+		border-radius: 2px;
+	}
+
+	.device-port {
+		position: absolute;
+		bottom: -9px;
+		width: 25px;
+		height: 5px;
+		background: #8fa4c4;
+		border-radius: 5px;
+	}
+
+	.charge-circle {
+		position: absolute;
+		top: 35px;
+		right: 15px;
+		width: 60px;
+		height: 60px;
+		border-radius: 50%;
+		background: white;
+		color: #3867c8;
+		font-size: 28px;
+		display: grid;
+		place-items: center;
+		box-shadow: 0 10px 30px #17203315;
+	}
+
+	.art-caption {
+		position: absolute;
+		bottom: 10px;
+		left: -30px;
+		padding: 14px 18px;
+		border-radius: 12px;
+		background: white;
+		box-shadow: 0 10px 30px #17203318;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.art-caption > span {
+		font-size: 25px;
+	}
+
+	.art-caption strong,
+	.art-caption small {
+		display: block;
+	}
+
+	.art-caption strong {
+		font-size: 13px;
+	}
+
+	.art-caption small {
+		color: #758096;
+		font-size: 11px;
+		margin-top: 4px;
+	}
+
+	.section {
+		max-width: 1160px;
+		margin: auto;
+		padding: 85px 24px;
+	}
+
+	.intro-heading {
+		max-width: 650px;
+		margin-bottom: 38px;
+	}
+
+	.intro-heading h2,
+	.section-heading h2 {
+		font-size: clamp(29px, 4vw, 39px);
+		letter-spacing: -1px;
+		margin: 13px 0;
+	}
+
+	.intro-heading p,
+	.section-heading p {
+		color: #69758a;
+		line-height: 1.8;
+	}
+
+	.type-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 20px;
+	}
+
+	.type-card {
+		padding: 30px;
+		border: 1px solid #e8ebf1;
+		border-radius: 13px;
+		text-decoration: none;
+		color: inherit;
+		transition: .2s ease;
+	}
+
+	.type-card:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 12px 30px #17203310;
+	}
+
+	.type-icon {
+		width: 58px;
+		height: 58px;
+		display: grid;
+		place-items: center;
+		border-radius: 14px;
+		font-size: 27px;
+		margin-bottom: 20px;
+	}
+
+	.small-icon {
+		background: #edf3ff;
+	}
+
+	.medium-icon {
+		background: #fff5e8;
+	}
+
+	.large-icon {
+		background: #eaf6ef;
+	}
+
+	.type-card h3 {
+		font-size: 19px;
+		margin: 0 0 10px;
+	}
+
+	.type-card p {
+		color: #758096;
+		font-size: 14px;
+		line-height: 1.7;
+		min-height: 48px;
+	}
+
+	.type-card > span {
+		color: #3867c8;
+		font-size: 13px;
+		font-weight: 700;
+	}
+
+	.knowledge-section {
+		background: #f5f7fb;
+	}
+
+	.knowledge-inner {
+		display: grid;
+		grid-template-columns: 1fr .8fr;
+		align-items: center;
+		gap: 80px;
+	}
+
+	.knowledge-content h2 {
+		font-size: clamp(29px, 4vw, 40px);
+		line-height: 1.2;
+		letter-spacing: -1px;
+		margin: 16px 0;
+	}
+
+	.knowledge-content p {
+		color: #69758a;
+		line-height: 1.8;
+		margin-bottom: 25px;
+	}
+
+	.text-link {
+		color: #3867c8;
+		text-decoration: none;
+		font-size: 14px;
+		font-weight: 700;
+	}
+
+	.spec-card {
+		background: white;
+		border: 1px solid #e8ebf1;
+		border-radius: 15px;
+		padding: 28px;
+		box-shadow: 0 12px 35px #17203308;
+	}
+
+	.spec-row {
+		display: flex;
+		align-items: center;
+		gap: 17px;
+		padding: 12px 0;
+	}
+
+	.spec-icon {
+		width: 46px;
+		height: 46px;
+		background: #f0f4fc;
+		border-radius: 10px;
+		display: grid;
+		place-items: center;
+		font-size: 22px;
+	}
+
+	.spec-row strong,
+	.spec-row span {
+		display: block;
+	}
+
+	.spec-row strong {
+		font-size: 16px;
+	}
+
+	.spec-row span {
+		color: #8791a2;
+		font-size: 12px;
+		margin-top: 5px;
+	}
+
+	.spec-divider {
+		height: 1px;
+		background: #edf0f5;
+	}
+
+	.spec-note {
+		color: #8791a2;
+		font-size: 11px;
+		line-height: 1.6;
+		margin: 20px 0 0;
+	}
+
+	.section-heading {
+		margin-bottom: 35px;
+	}
+
+	.check-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 15px;
+	}
+
+	.check-card {
+		display: flex;
+		gap: 18px;
+		padding: 23px;
+		border: 1px solid #e8ebf1;
+		border-radius: 12px;
+	}
+
+	.check-number {
+		color: #3867c8;
+		font-size: 20px;
+		font-weight: 800;
+	}
+
+	.check-card h3 {
+		font-size: 16px;
+		margin: 0 0 8px;
+	}
+
+	.check-card p {
+		color: #758096;
+		font-size: 13px;
+		line-height: 1.6;
+		margin: 0;
+	}
+
+	.comparison-section {
+		background: #f5f7fb;
+	}
+
+	.coming-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 20px;
+	}
+
+	.coming-card {
+		padding: 28px;
+		background: white;
+		border: 1px solid #e8ebf1;
+		border-radius: 13px;
+	}
+
+	.coming-icon {
+		font-size: 34px;
+		margin-bottom: 18px;
+	}
+
+	.coming-label {
+		color: #3867c8;
+		font-size: 10px;
+		font-weight: 800;
+		letter-spacing: 1.5px;
+	}
+
+	.coming-card h3 {
+		font-size: 18px;
+		line-height: 1.4;
+		margin: 12px 0;
+	}
+
+	.coming-card p {
+		color: #758096;
+		font-size: 13px;
+		line-height: 1.7;
+	}
+
+	.final-cta {
+		text-align: center;
+		padding: 80px 24px 95px;
+	}
+
+	.final-cta h2 {
+		font-size: clamp(30px, 4vw, 42px);
+		margin: 15px 0;
+	}
+
+	.final-cta p {
+		color: #758096;
+		margin-bottom: 25px;
+	}
+
+	@media (max-width: 850px) {
+		.hero-inner,
+		.knowledge-inner {
+			grid-template-columns: 1fr;
+			gap: 35px;
+		}
+
+		.type-grid,
+		.coming-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.hero-visual {
+			min-height: 350px;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.hero {
+			padding: 35px 20px 55px;
+		}
+
+		.hero h1 {
+			font-size: 43px;
+		}
+
+		.hero-visual {
+			min-height: 320px;
+		}
+
+		.powerbank-art {
+			transform: scale(.85);
+		}
+
+		.art-caption {
+			left: -5px;
+		}
+
+		.section {
+			padding: 65px 20px;
+		}
+
+		.check-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.type-card,
+		.coming-card {
+			padding: 23px;
+		}
+	}
+</style>

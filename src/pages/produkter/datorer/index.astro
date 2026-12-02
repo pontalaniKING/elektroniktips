@@ -1,0 +1,44 @@
+
+---
+import CategoryLanding from '../../../components/CategoryLanding.astro';
+
+const features = [
+	{ icon: '💻', title: 'Bärbara datorer', description: 'Jämför laptops för arbete, studier och vardag.', link: '#valj-ratt' },
+	{ icon: '🖥️', title: 'Stationära datorer', description: 'Lär dig om komponenter och färdiga datorsystem.', link: '#valj-ratt' },
+	{ icon: '🎮', title: 'Gamingdatorer', description: 'Förstå grafikkort, processorer och spelprestanda.', link: '#valj-ratt' },
+];
+
+const facts = [
+	{ icon: '⚙️', title: 'Processor', description: 'Datorns beräkningskapacitet' },
+	{ icon: '🧠', title: 'RAM-minne', description: 'Arbetsminne för program och multitasking' },
+	{ icon: '💾', title: 'Lagring', description: 'SSD och tillgängligt utrymme' },
+];
+
+const checks = [
+	{ title: 'Användningsområde', description: 'Ska datorn användas för arbete, studier, spel eller enklare uppgifter?' },
+	{ title: 'Processor', description: 'Jämför processor och prestanda utifrån dina behov.' },
+	{ title: 'RAM-minne', description: 'Kontrollera att datorn har tillräckligt med arbetsminne.' },
+	{ title: 'Lagring', description: 'En SSD ger snabb åtkomst till filer och program.' },
+	{ title: 'Skärm och batteri', description: 'Tänk på skärmstorlek, upplösning och batteritid.' },
+];
+
+const products = [
+	{ icon: '💻', title: 'Bästa laptop', description: 'Jämför bärbara datorer för olika användningsområden.' },
+	{ icon: '🎮', title: 'Bästa gamingdator', description: 'Jämför komponenter och prestanda för spel.' },
+	{ icon: '🖥️', title: 'Bästa datorskärm', description: 'Lär dig om upplösning, paneler och uppdateringsfrekvens.' },
+];
+---
+
+<CategoryLanding
+	title="Hitta rätt"
+	highlight="dator."
+	eyebrow="DATORER & DATORTILLBEHÖR"
+	category="Datorer"
+	description="Letar du efter en ny dator? Vi hjälper dig förstå skillnaden mellan laptops, stationära datorer och gamingdatorer så att du kan välja rätt för dina behov."
+	features={features}
+	factsTitle="Vad behöver du egentligen i en dator?"
+	factsDescription="En bra dator behöver inte vara den dyraste. Processor, RAM-minne, lagring och skärm påverkar hur datorn fungerar för just dina uppgifter."
+	facts={facts}
+	checks={checks}
+	products={products}
+/>

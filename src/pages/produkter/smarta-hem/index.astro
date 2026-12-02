@@ -1,0 +1,44 @@
+
+---
+import CategoryLanding from '../../../components/CategoryLanding.astro';
+
+const features = [
+	{ icon: '💡', title: 'Smart belysning', description: 'Lampor och belysning som du styr med mobilen.', link: '#valj-ratt' },
+	{ icon: '📷', title: 'Smarta kameror', description: 'Kameror för hemmet med smarta funktioner.', link: '#valj-ratt' },
+	{ icon: '🔊', title: 'Smarta högtalare', description: 'Röststyrning, musik och smarta assistenter.', link: '#valj-ratt' },
+];
+
+const facts = [
+	{ icon: '📶', title: 'Wi-Fi och nätverk', description: 'Uppkoppling och räckvidd' },
+	{ icon: '📱', title: 'App och styrning', description: 'Kontrollera funktionerna i appen' },
+	{ icon: '🔐', title: 'Integritet och säkerhet', description: 'Skydda konton och enheter' },
+];
+
+const checks = [
+	{ title: 'Kompatibilitet', description: 'Kontrollera att produkten fungerar med ditt befintliga system.' },
+	{ title: 'Uppkoppling', description: 'Se om produkten kräver Wi-Fi, Bluetooth eller en hubb.' },
+	{ title: 'Installation', description: 'Kontrollera hur enkel installationen är.' },
+	{ title: 'Säkerhet', description: 'Undersök uppdateringar, kontoskydd och integritet.' },
+	{ title: 'Funktioner', description: 'Välj funktioner som verkligen gör nytta i ditt hem.' },
+];
+
+const products = [
+	{ icon: '💡', title: 'Smarta lampor', description: 'Jämför styrning, färger och kompatibilitet.' },
+	{ icon: '📷', title: 'Övervakningskameror', description: 'Jämför bildkvalitet, lagring och funktioner.' },
+	{ icon: '🔊', title: 'Smarta högtalare', description: 'Jämför ljud, röststyrning och ekosystem.' },
+];
+---
+
+<CategoryLanding
+	title="Gör hemmet"
+	highlight="smartare."
+	eyebrow="SMARTA HEM & UPPKOPPLADE PRODUKTER"
+	category="Smarta hemmet"
+	description="Upptäck smart teknik för hemmet. Vi hjälper dig förstå smart belysning, kameror, högtalare och andra uppkopplade produkter."
+	features={features}
+	factsTitle="Vad behöver du veta innan du bygger ett smart hem?"
+	factsDescription="Smarta produkter behöver kunna kommunicera med varandra. Kontrollera nätverk, kompatibilitet och vilka appar eller hubbar som krävs."
+	facts={facts}
+	checks={checks}
+	products={products}
+/>

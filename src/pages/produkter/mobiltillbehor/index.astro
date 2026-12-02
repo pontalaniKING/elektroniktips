@@ -1,0 +1,44 @@
+
+---
+import CategoryLanding from '../../../components/CategoryLanding.astro';
+
+const features = [
+	{ icon: '🎧', title: 'Hörlurar', description: 'Trådlösa hörlurar, ljudkvalitet och brusreducering.', link: '#valj-ratt' },
+	{ icon: '🛡️', title: 'Skal och skärmskydd', description: 'Skydda mobilen mot repor, stötar och vardagsslitage.', link: '#valj-ratt' },
+	{ icon: '🔌', title: 'Kablar och tillbehör', description: 'USB-C-kablar, adaptrar och andra smarta tillbehör.', link: '#valj-ratt' },
+];
+
+const facts = [
+	{ icon: '🎧', title: 'Ljud och anslutning', description: 'Bluetooth och ljudfunktioner' },
+	{ icon: '🛡️', title: 'Skydd och material', description: 'Passform och hållbarhet' },
+	{ icon: '🔌', title: 'Kompatibilitet', description: 'Rätt kontakt till din enhet' },
+];
+
+const checks = [
+	{ title: 'Kompatibilitet', description: 'Kontrollera att tillbehöret passar din mobilmodell.' },
+	{ title: 'Byggkvalitet', description: 'Titta på material, passform och hållbarhet.' },
+	{ title: 'Funktioner', description: 'Fundera på vilka funktioner du faktiskt behöver.' },
+	{ title: 'Anslutningar', description: 'Kontrollera Bluetooth, USB-C och andra anslutningar.' },
+	{ title: 'Pris och garanti', description: 'Jämför pris, garanti och tillverkarens villkor.' },
+];
+
+const products = [
+	{ icon: '🎧', title: 'Trådlösa hörlurar', description: 'Jämför ljud, batteritid och brusreducering.' },
+	{ icon: '📱', title: 'Mobilskal och skydd', description: 'Hitta bra skydd för olika mobilmodeller.' },
+	{ icon: '🔌', title: 'USB-C-kablar', description: 'Jämför laddning, dataöverföring och kvalitet.' },
+];
+---
+
+<CategoryLanding
+	title="Hitta rätt"
+	highlight="mobiltillbehör."
+	eyebrow="SMARTA TILLBEHÖR"
+	category="Mobiltillbehör"
+	description="Hitta tillbehören som gör mobilen ännu bättre. Vi hjälper dig jämföra hörlurar, skal, skärmskydd, kablar och andra smarta tillbehör."
+	features={features}
+	factsTitle="Alla tillbehör passar inte alla mobiler."
+	factsDescription="Kontrollera alltid kompatibilitet, anslutningar och funktioner innan du köper ett tillbehör. Det kan spara både pengar och frustration."
+	facts={facts}
+	checks={checks}
+	products={products}
+/>
