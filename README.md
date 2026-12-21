@@ -1,6 +1,6 @@
 # Elektroniktips
 
-Svensk konsumentportal för teknik, [elektroniktips.com](https://elektroniktips.com). Byggd med Astro och publicerad på Cloudflare Pages.
+Svensk konsumentportal för teknik, [elektroniktips.com](https://elektroniktips.com). Byggd med Astro och publicerad på Cloudflare Workers (statiska filer, se `wrangler.jsonc`).
 
 ## Kommandon
 
@@ -21,7 +21,8 @@ Svensk konsumentportal för teknik, [elektroniktips.com](https://elektroniktips.
 | `src/components/CategoryLanding.astro` | Delad mall för kategorisidor |
 | `src/lib/schemas.ts` | Modeller för skribenter, källor och språk |
 | `src/i18n/` | Språkinställningar. Svenska är standard utan prefix |
-| `public/_redirects` | Omdirigeringar för Cloudflare Pages |
+| `public/_redirects` | Omdirigeringar i Cloudflare |
+| `wrangler.jsonc` | Inställningar för bygge och publicering i Cloudflare |
 
 ## Arbetssätt
 
