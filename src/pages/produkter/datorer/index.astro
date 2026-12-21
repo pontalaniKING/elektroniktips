@@ -2,15 +2,15 @@
 import CategoryLanding from '../../../components/CategoryLanding.astro';
 
 const features = [
-	{ icon: '💻', title: 'Bärbara datorer', description: 'Jämför laptops för arbete, studier och vardag.', link: '#valj-ratt' },
-	{ icon: '🖥️', title: 'Stationära datorer', description: 'Lär dig om komponenter och färdiga datorsystem.', link: '#valj-ratt' },
-	{ icon: '🎮', title: 'Gamingdatorer', description: 'Förstå grafikkort, processorer och spelprestanda.', link: '#valj-ratt' },
+	{ icon: 'laptop' as const, title: 'Bärbara datorer', description: 'Jämför laptops för arbete, studier och vardag.', link: '#valj-ratt' },
+	{ icon: 'desktop' as const, title: 'Stationära datorer', description: 'Lär dig om komponenter och färdiga datorsystem.', link: '#valj-ratt' },
+	{ icon: 'gamepad' as const, title: 'Gamingdatorer', description: 'Förstå grafikkort, processorer och spelprestanda.', link: '#valj-ratt' },
 ];
 
 const facts = [
-	{ icon: '⚙️', title: 'Processor', description: 'Datorns beräkningskapacitet' },
-	{ icon: '🧠', title: 'RAM-minne', description: 'Arbetsminne för program och multitasking' },
-	{ icon: '💾', title: 'Lagring', description: 'SSD och tillgängligt utrymme' },
+	{ icon: 'cpu' as const, title: 'Processor', description: 'Datorns beräkningskapacitet' },
+	{ icon: 'memory' as const, title: 'RAM-minne', description: 'Arbetsminne för program och multitasking' },
+	{ icon: 'drive' as const, title: 'Lagring', description: 'SSD och tillgängligt utrymme' },
 ];
 
 const checks = [
@@ -22,15 +22,15 @@ const checks = [
 ];
 
 const products = [
-	{ icon: '💻', title: 'Bästa laptop', description: 'Jämför bärbara datorer för olika användningsområden.' },
-	{ icon: '🎮', title: 'Bästa gamingdator', description: 'Jämför komponenter och prestanda för spel.' },
-	{ icon: '🖥️', title: 'Bästa datorskärm', description: 'Lär dig om upplösning, paneler och uppdateringsfrekvens.' },
+	{ icon: 'laptop' as const, title: 'Bästa laptop', description: 'Jämför bärbara datorer för olika användningsområden.' },
+	{ icon: 'gamepad' as const, title: 'Bästa gamingdator', description: 'Jämför komponenter och prestanda för spel.' },
+	{ icon: 'desktop' as const, title: 'Bästa datorskärm', description: 'Lär dig om upplösning, paneler och uppdateringsfrekvens.' },
 ];
 ---
 
 <CategoryLanding
 	seoTitle="Datorer – Välj rätt laptop, stationär dator eller gamingdator"
-	icon="💻"
+	image="/images/kategorier/datorer.svg"
 	title="Hitta rätt"
 	highlight="dator."
 	eyebrow="DATORER & DATORTILLBEHÖR"

@@ -19,10 +19,24 @@ Svensk konsumentportal för teknik, [elektroniktips.com](https://elektroniktips.
 | `src/styles/global.css` | Färger, typografi, avstånd och gemensamma byggstenar |
 | `src/layouts/` | `BaseLayout` för alla sidor, `TextPage` för textsidor |
 | `src/components/CategoryLanding.astro` | Delad mall för kategorisidor |
+| `src/components/Icon.astro` | Lokala linjeikoner. Inga emojier som bilder |
+| `public/images/kategorier/` | Egna kategoriillustrationer (SVG) |
 | `src/lib/schemas.ts` | Modeller för skribenter, källor och språk |
 | `src/i18n/` | Språkinställningar. Svenska är standard utan prefix |
 | `public/_redirects` | Omdirigeringar i Cloudflare |
 | `wrangler.jsonc` | Inställningar för bygge och publicering i Cloudflare |
+
+## Cloudflare
+
+Webbplatsen körs som en Cloudflare Worker med statiska filer, inte som Cloudflare Pages. Byggen startas av Cloudflare Workers Builds när en gren pushas. `master` är produktionsgrenen. Byggkommando, förhandskommando och domän ställs in i Cloudflares panel, inte i koden.
+
+`wrangler.jsonc` pekar ut `dist/`, visar `404.html` för okända adresser och läser `public/_redirects`. Filen anger varken domän eller routes.
+
+Innan `develop` slås ihop med `master` första gången, kontrollera i panelen:
+
+1. Domänen `elektroniktips.com` ligger under Settings > Domains & Routes.
+2. Workern har inga variabler, hemligheter eller bindningar som sajten behöver. En helt statisk Worker använder inga.
+3. Byggkommandot är `npm run build` och produktionsgrenen är `master`.
 
 ## Arbetssätt
 

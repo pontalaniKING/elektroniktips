@@ -3,15 +3,15 @@ import CategoryLanding from '../../../components/CategoryLanding.astro';
 import SourceList from '../../../components/SourceList.astro';
 
 const features = [
-	{ icon: '🍎', title: 'iPhone', description: 'Lär dig om Apples modeller, funktioner och skillnader.', link: '#valj-ratt' },
-	{ icon: '📱', title: 'Samsung och Android', description: 'Jämför Android-mobiler och olika tillverkare.', link: '#valj-ratt' },
-	{ icon: '📸', title: 'Kamera och batteri', description: 'Förstå vad som påverkar mobilens kamera och batteritid.', link: '#valj-ratt' },
+	{ icon: 'phone' as const, title: 'iPhone', description: 'Lär dig om Apples modeller, funktioner och skillnader.', link: '#valj-ratt' },
+	{ icon: 'phone' as const, title: 'Samsung och Android', description: 'Jämför Android-mobiler och olika tillverkare.', link: '#valj-ratt' },
+	{ icon: 'camera' as const, title: 'Kamera och batteri', description: 'Förstå vad som påverkar mobilens kamera och batteritid.', link: '#valj-ratt' },
 ];
 
 const facts = [
-	{ icon: '📸', title: 'Kamera', description: 'Sensorer, optik och bildbehandling' },
-	{ icon: '🔋', title: 'Batteri', description: 'Kapacitet och batteritid' },
-	{ icon: '⚡', title: 'Prestanda', description: 'Processor, minne och lagring' },
+	{ icon: 'camera' as const, title: 'Kamera', description: 'Sensorer, optik och bildbehandling' },
+	{ icon: 'battery' as const, title: 'Batteri', description: 'Kapacitet och batteritid' },
+	{ icon: 'bolt' as const, title: 'Prestanda', description: 'Processor, minne och lagring' },
 ];
 
 const checks = [
@@ -42,15 +42,15 @@ const sources = [
 ];
 
 const products = [
-	{ icon: '🍎', title: 'Bästa iPhone', description: 'Jämför Apples olika modeller och prisklasser.' },
-	{ icon: '📱', title: 'Bästa Android-mobil', description: 'Jämför Android-mobiler från olika tillverkare.' },
-	{ icon: '📸', title: 'Bästa kameramobil', description: 'Hitta mobiler med intressanta kamerafunktioner.' },
+	{ icon: 'phone' as const, title: 'Bästa iPhone', description: 'Jämför Apples olika modeller och prisklasser.' },
+	{ icon: 'phone' as const, title: 'Bästa Android-mobil', description: 'Jämför Android-mobiler från olika tillverkare.' },
+	{ icon: 'camera' as const, title: 'Bästa kameramobil', description: 'Hitta mobiler med intressanta kamerafunktioner.' },
 ];
 ---
 
 <CategoryLanding
 	seoTitle="Mobiler – Så väljer du rätt mobiltelefon"
-	icon="📱"
+	image="/images/kategorier/mobiler.svg"
 	title="Hitta rätt"
 	highlight="mobil."
 	eyebrow="MOBILER & SMARTPHONES"

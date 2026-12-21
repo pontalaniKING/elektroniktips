@@ -1,12 +1,21 @@
-// Cloudflare Workers Builds: sajten är statisk och laddas upp som filer från dist/.
-// "name" måste vara samma som Workerns namn i Cloudflare.
+// Cloudflare Workers Builds. Sajten är helt statisk: Cloudflare levererar filerna i dist/.
+// Därför finns ingen "main" (ingen serverkod) och inga bindningar.
+//
+// Ändra försiktigt, filen styr även produktionen när den finns på master:
+// - "name" måste vara samma som Workerns namn i Cloudflare.
+// - Inga "routes": domänen hanteras i Cloudflares panel.
+// - "workers_dev" och "preview_urls" utelämnas med flit.
 {
 	"name": "elektroniktips",
 	"compatibility_date": "2026-12-17",
-	"preview_urls": true,
+	"observability": { "enabled": true },
+	"keep_vars": true,
+	// Bygger dist/ om Workern saknar eget byggkommando i panelen.
 	"build": { "command": "npm run build" },
 	"assets": {
 		"directory": "./dist",
 		"not_found_handling": "404-page"
-	}
+	},
+	// Krävs av "wrangler preview" för förhandsvisning av grenar. Inga egna inställningar behövs.
+	"previews": {}
 }

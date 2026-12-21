@@ -1,17 +1,16 @@
 ---
-import PowerbankArt from '../../../components/art/PowerbankArt.astro';
 import CategoryLanding from '../../../components/CategoryLanding.astro';
 
 const features = [
-	{ icon: '🔋', title: 'Små powerbanks', description: 'Smidiga modeller för fickan och kortare utflykter.', link: '#liten', label: 'Passar för vardagen' },
-	{ icon: '⚡', title: 'Powerbanks för resor', description: 'Mer kapacitet för längre dagar utan eluttag.', link: '#mellan', label: 'För längre användning' },
-	{ icon: '🔌', title: 'Stora powerbanks', description: 'För flera laddningar och ibland även laptops.', link: '#stor', label: 'För större behov' },
+	{ icon: 'battery' as const, title: 'Små powerbanks', description: 'Smidiga modeller för fickan och kortare utflykter.', link: '#liten', label: 'Passar för vardagen' },
+	{ icon: 'bolt' as const, title: 'Powerbanks för resor', description: 'Mer kapacitet för längre dagar utan eluttag.', link: '#mellan', label: 'För längre användning' },
+	{ icon: 'plug' as const, title: 'Stora powerbanks', description: 'För flera laddningar och ibland även laptops.', link: '#stor', label: 'För större behov' },
 ];
 
 const facts = [
-	{ icon: '🔋', title: '10 000 mAh', description: 'Kapacitet' },
-	{ icon: '⚡', title: '20 W', description: 'Exempel på uteffekt' },
-	{ icon: '🔌', title: 'USB-C', description: 'Anslutning' },
+	{ icon: 'battery' as const, title: '10 000 mAh', description: 'Kapacitet' },
+	{ icon: 'bolt' as const, title: '20 W', description: 'Exempel på uteffekt' },
+	{ icon: 'plug' as const, title: 'USB-C', description: 'Anslutning' },
 ];
 
 const checks = [
@@ -23,13 +22,14 @@ const checks = [
 ];
 
 const products = [
-	{ id: 'liten', icon: '🔋', title: 'Bästa kompakta powerbanken', description: 'Små modeller som är enkla att ta med överallt.' },
-	{ id: 'mellan', icon: '⚡', title: 'Bästa powerbanken för resor', description: 'Jämförelser av modeller med högre kapacitet.' },
-	{ id: 'stor', icon: '💻', title: 'Powerbanks för laptops', description: 'Modeller med högre effekt för större enheter.' },
+	{ id: 'liten', icon: 'battery' as const, title: 'Bästa kompakta powerbanken', description: 'Små modeller som är enkla att ta med överallt.' },
+	{ id: 'mellan', icon: 'bolt' as const, title: 'Bästa powerbanken för resor', description: 'Jämförelser av modeller med högre kapacitet.' },
+	{ id: 'stor', icon: 'laptop' as const, title: 'Powerbanks för laptops', description: 'Modeller med högre effekt för större enheter.' },
 ];
 ---
 
 <CategoryLanding
+	image="/images/kategorier/powerbanks.svg"
 	seoTitle="Powerbanks – Jämför och hitta rätt powerbank"
 	seoDescription="Lär dig välja rätt powerbank. Förstå kapacitet, laddhastighet, USB-C och vad du ska tänka på innan köp."
 	title="Hitta rätt"
@@ -60,6 +60,4 @@ const products = [
 		title: 'Rätt kunskap före nästa köp.',
 		description: 'Utforska fler köpguider och lär dig mer om teknik.',
 	}}
->
-	<PowerbankArt slot="visual" />
-</CategoryLanding>
+/>

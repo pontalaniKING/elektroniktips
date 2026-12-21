@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon, { type IconName } from './Icon.astro';
 
 interface Props {
 	/** Sidans titel i sökresultat. Ska innehålla produktordet. */
@@ -10,13 +11,14 @@ interface Props {
 	eyebrow: string;
 	description: string;
 	category: string;
-	icon?: string;
+	/** Lokal kategoriillustration i public/images/kategorier/. */
+	image: string;
 	primaryLabel?: string;
 	intro?: { eyebrow: string; title: string; description: string };
-	features: { icon: string; title: string; description: string; link: string; label?: string }[];
+	features: { icon: IconName; title: string; description: string; link: string; label?: string }[];
 	factsTitle: string;
 	factsDescription: string;
-	facts: { icon: string; title: string; description: string }[];
+	facts: { icon: IconName; title: string; description: string }[];
 	factsNote?: string;
 	chooseId?: string;
 	chooseTitle?: string;
@@ -24,7 +26,7 @@ interface Props {
 	checks: { title: string; description: string }[];
 	compareTitle?: string;
 	compareDescription?: string;
-	products: { icon: string; title: string; description: string; id?: string }[];
+	products: { icon: IconName; title: string; description: string; id?: string }[];
 	final?: { eyebrow: string; title: string; description: string };
 }
 
@@ -36,7 +38,7 @@ const {
 	description,
 	seoDescription = description,
 	category,
-	icon,
+	image,
 	primaryLabel = 'Hitta rätt produkt',
 	intro = {
 		eyebrow: `UTFORSKA ${category.toUpperCase()}`,
@@ -80,17 +82,15 @@ const {
 					<a href="#kunskap" class="button secondary">Lär dig mer</a>
 				</div>
 			</div>
-			<div class="hero-visual">
-				<slot name="visual">
-					<div class="visual-circle" aria-hidden="true">{icon}</div>
-					<div class="image-note">
-						<span class="note-check" aria-hidden="true">✓</span>
-						<div>
-							<strong>Smartare teknikval</strong>
-							<small>Kunskap före köp</small>
-						</div>
+			<div class="hero-visual illustration-visual">
+				<img class="hero-illustration" src={image} alt="" width="480" height="320" />
+				<div class="image-note">
+					<span class="note-check" aria-hidden="true">✓</span>
+					<div>
+						<strong>Smartare teknikval</strong>
+						<small>Kunskap före köp</small>
 					</div>
-				</slot>
+				</div>
 			</div>
 		</div>
 	</section>
@@ -104,7 +104,7 @@ const {
 		<div class="card-grid">
 			{features.map((feature) => (
 				<a class="card feature-card" href={feature.link}>
-					<div class="card-icon" aria-hidden="true">{feature.icon}</div>
+					<div class="card-icon" aria-hidden="true"><Icon name={feature.icon} /></div>
 					<h3>{feature.title}</h3>
 					<p>{feature.description}</p>
 					<span class="card-link">{feature.label ?? 'Läs mer'} →</span>
@@ -123,7 +123,7 @@ const {
 			<div class="facts-card">
 				{facts.map((fact) => (
 					<div class="fact-row">
-						<div class="fact-icon" aria-hidden="true">{fact.icon}</div>
+						<div class="fact-icon" aria-hidden="true"><Icon name={fact.icon} size={23} /></div>
 						<div>
 							<strong>{fact.title}</strong>
 							<span>{fact.description}</span>
@@ -166,7 +166,7 @@ const {
 			<div class="card-grid">
 				{products.map((product) => (
 					<div class="card" id={product.id}>
-						<div class="card-icon" aria-hidden="true">{product.icon}</div>
+						<div class="card-icon" aria-hidden="true"><Icon name={product.icon} /></div>
 						<span class="coming-label">KOMMER SNART</span>
 						<h3>{product.title}</h3>
 						<p>{product.description}</p>
@@ -185,24 +185,15 @@ const {
 </BaseLayout>
 
 <style>
-	.visual-circle {
-		width: 230px;
-		height: 230px;
-		display: grid;
-		place-items: center;
-		border-radius: 50%;
-		background: var(--surface);
-		font-size: 105px;
-		line-height: 1;
-		box-shadow: 0 25px 60px #17203318;
-	}
+	.illustration-visual { background: #eaf1fd; }
+	.hero-illustration { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 	.card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 	.card { padding: 28px; border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--surface); color: inherit; text-decoration: none; }
 	.card h3 { margin: 0 0 10px; font-size: 20px; }
 	.card p { margin-bottom: 12px; color: var(--muted); font-size: 15px; }
 	.feature-card { transition: transform .2s ease, box-shadow .2s ease; }
 	.feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-m); }
-	.card-icon { width: 58px; height: 58px; display: grid; place-items: center; margin-bottom: 20px; border-radius: 14px; background: var(--blue-soft); font-size: 28px; }
+	.card-icon { width: 58px; height: 58px; display: grid; place-items: center; margin-bottom: 20px; border-radius: 14px; background: var(--blue-soft); color: var(--blue); }
 	.card-link { color: var(--blue); font-size: 15px; font-weight: 700; }
 	.coming-label { display: block; margin-bottom: 10px; color: var(--blue); font-size: 12px; font-weight: 700; letter-spacing: 1.3px; }
 	.knowledge-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); align-items: center; gap: 80px; }
@@ -211,7 +202,7 @@ const {
 	.facts-card { padding: 25px; border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--surface); }
 	.fact-row { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); line-height: 1.4; }
 	.fact-row:last-of-type { border-bottom: 0; }
-	.fact-icon { width: 46px; height: 46px; flex-shrink: 0; display: grid; place-items: center; border-radius: 10px; background: var(--blue-soft); font-size: 22px; }
+	.fact-icon { width: 46px; height: 46px; flex-shrink: 0; display: grid; place-items: center; border-radius: 10px; background: var(--blue-soft); color: var(--blue); }
 	.fact-row strong, .fact-row span { display: block; }
 	.fact-row strong { font-size: 16px; }
 	.fact-row span { margin-top: 3px; color: var(--muted); font-size: 14px; }

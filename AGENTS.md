@@ -5,6 +5,8 @@
 - Hitta inte på priser, specifikationer, betyg eller tillgänglighet. Skriv "Uppgift saknas".
 - Ge aldrig intryck av att en produkt är fysiskt testad om den inte är det.
 - Bygg inget betygssystem (ERS) förrän specifikationen är levererad.
+- Sajten körs som en Cloudflare Worker (statiska filer), inte Pages. Ändra inte `name` i `wrangler.jsonc` och lägg inte till `routes`.
+- Använd inga emojier som bilder. Använd `Icon.astro` eller illustrationerna i `public/images/kategorier/`.
 - Använd variablerna i `src/styles/global.css` i stället för egna färger och typsnitt.
 - Kör `npm run build` och `npm run check` efter ändringar.
 

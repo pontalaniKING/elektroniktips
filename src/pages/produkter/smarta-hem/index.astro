@@ -2,15 +2,15 @@
 import CategoryLanding from '../../../components/CategoryLanding.astro';
 
 const features = [
-	{ icon: '💡', title: 'Smart belysning', description: 'Lampor och belysning som du styr med mobilen.', link: '#valj-ratt' },
-	{ icon: '📷', title: 'Smarta kameror', description: 'Kameror för hemmet med smarta funktioner.', link: '#valj-ratt' },
-	{ icon: '🔊', title: 'Smarta högtalare', description: 'Röststyrning, musik och smarta assistenter.', link: '#valj-ratt' },
+	{ icon: 'bulb' as const, title: 'Smart belysning', description: 'Lampor och belysning som du styr med mobilen.', link: '#valj-ratt' },
+	{ icon: 'camera' as const, title: 'Smarta kameror', description: 'Kameror för hemmet med smarta funktioner.', link: '#valj-ratt' },
+	{ icon: 'speaker' as const, title: 'Smarta högtalare', description: 'Röststyrning, musik och smarta assistenter.', link: '#valj-ratt' },
 ];
 
 const facts = [
-	{ icon: '📶', title: 'Wi-Fi och nätverk', description: 'Uppkoppling och räckvidd' },
-	{ icon: '📱', title: 'App och styrning', description: 'Kontrollera funktionerna i appen' },
-	{ icon: '🔐', title: 'Integritet och säkerhet', description: 'Skydda konton och enheter' },
+	{ icon: 'wifi' as const, title: 'Wi-Fi och nätverk', description: 'Uppkoppling och räckvidd' },
+	{ icon: 'phone' as const, title: 'App och styrning', description: 'Kontrollera funktionerna i appen' },
+	{ icon: 'lock' as const, title: 'Integritet och säkerhet', description: 'Skydda konton och enheter' },
 ];
 
 const checks = [
@@ -22,15 +22,15 @@ const checks = [
 ];
 
 const products = [
-	{ icon: '💡', title: 'Smarta lampor', description: 'Jämför styrning, färger och kompatibilitet.' },
-	{ icon: '📷', title: 'Övervakningskameror', description: 'Jämför bildkvalitet, lagring och funktioner.' },
-	{ icon: '🔊', title: 'Smarta högtalare', description: 'Jämför ljud, röststyrning och ekosystem.' },
+	{ icon: 'bulb' as const, title: 'Smarta lampor', description: 'Jämför styrning, färger och kompatibilitet.' },
+	{ icon: 'camera' as const, title: 'Övervakningskameror', description: 'Jämför bildkvalitet, lagring och funktioner.' },
+	{ icon: 'speaker' as const, title: 'Smarta högtalare', description: 'Jämför ljud, röststyrning och ekosystem.' },
 ];
 ---
 
 <CategoryLanding
 	seoTitle="Smarta hem – Belysning, kameror och högtalare"
-	icon="🏠"
+	image="/images/kategorier/smarta-hem.svg"
 	title="Gör hemmet"
 	highlight="smartare."
 	eyebrow="SMARTA HEM & UPPKOPPLADE PRODUKTER"

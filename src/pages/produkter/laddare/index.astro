@@ -1,17 +1,16 @@
 ---
-import ChargerArt from '../../../components/art/ChargerArt.astro';
 import CategoryLanding from '../../../components/CategoryLanding.astro';
 
 const features = [
-	{ icon: '🔌', title: 'USB-C-laddare', description: 'Den vanliga standarden för många moderna mobiler och surfplattor.', link: '#usb-c', label: 'Lär dig mer' },
-	{ icon: '⚡', title: 'Snabbladdare', description: 'Laddare med högre effekt för snabbare laddning när enheten stöder det.', link: '#snabbladdare', label: 'Lär dig mer' },
-	{ icon: '📱', title: 'Trådlösa laddare', description: 'Ladda kompatibla enheter utan att ansluta en kabel direkt.', link: '#tradlos', label: 'Lär dig mer' },
+	{ icon: 'plug' as const, title: 'USB-C-laddare', description: 'Den vanliga standarden för många moderna mobiler och surfplattor.', link: '#usb-c', label: 'Lär dig mer' },
+	{ icon: 'bolt' as const, title: 'Snabbladdare', description: 'Laddare med högre effekt för snabbare laddning när enheten stöder det.', link: '#snabbladdare', label: 'Lär dig mer' },
+	{ icon: 'phone' as const, title: 'Trådlösa laddare', description: 'Ladda kompatibla enheter utan att ansluta en kabel direkt.', link: '#tradlos', label: 'Lär dig mer' },
 ];
 
 const facts = [
-	{ icon: '⚡', title: '20 W', description: 'Exempel på mobilladdare' },
-	{ icon: '🔌', title: 'USB-C', description: 'Vanlig laddningsanslutning' },
-	{ icon: '💻', title: '65 W', description: 'Exempel på kraftigare laddare' },
+	{ icon: 'bolt' as const, title: '20 W', description: 'Exempel på mobilladdare' },
+	{ icon: 'plug' as const, title: 'USB-C', description: 'Vanlig laddningsanslutning' },
+	{ icon: 'laptop' as const, title: '65 W', description: 'Exempel på kraftigare laddare' },
 ];
 
 const checks = [
@@ -23,13 +22,14 @@ const checks = [
 ];
 
 const products = [
-	{ id: 'usb-c', icon: '🔌', title: 'Bästa USB-C-laddaren', description: 'Jämför kompakta laddare för mobiltelefoner.' },
-	{ id: 'snabbladdare', icon: '⚡', title: 'Bästa snabbladdaren', description: 'Jämför effekt, laddningsstandarder och portar.' },
-	{ id: 'tradlos', icon: '📱', title: 'Bästa trådlösa laddaren', description: 'Hitta laddning för kompatibla mobiler och tillbehör.' },
+	{ id: 'usb-c', icon: 'plug' as const, title: 'Bästa USB-C-laddaren', description: 'Jämför kompakta laddare för mobiltelefoner.' },
+	{ id: 'snabbladdare', icon: 'bolt' as const, title: 'Bästa snabbladdaren', description: 'Jämför effekt, laddningsstandarder och portar.' },
+	{ id: 'tradlos', icon: 'phone' as const, title: 'Bästa trådlösa laddaren', description: 'Hitta laddning för kompatibla mobiler och tillbehör.' },
 ];
 ---
 
 <CategoryLanding
+	image="/images/kategorier/laddare.svg"
 	seoTitle="Laddare – Jämför USB-C och snabbladdare"
 	seoDescription="Hitta rätt mobilladdare. Lär dig om USB-C, snabbladdning, watt, trådlös laddning och hur du väljer rätt laddare."
 	title="Hitta rätt"
@@ -59,6 +59,4 @@ const products = [
 		title: 'Välj laddare med rätt kunskap.',
 		description: 'Förstå tekniken och hitta en laddare som passar dina behov.',
 	}}
->
-	<ChargerArt slot="visual" />
-</CategoryLanding>
+/>

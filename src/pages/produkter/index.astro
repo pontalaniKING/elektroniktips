@@ -1,44 +1,45 @@
 ---
+import Icon from '../../components/Icon.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const categories = [
 	{
-		icon: '📱',
+		image: '/images/kategorier/mobiler.svg',
 		title: 'Mobiler',
 		description: 'Jämför iPhone, Samsung och andra smartphones innan du köper.',
 		href: '/produkter/mobiler/',
 		label: 'Mobiltelefoner',
 	},
 	{
-		icon: '💻',
+		image: '/images/kategorier/datorer.svg',
 		title: 'Datorer',
 		description: 'Laptops, stationära datorer och tillbehör för arbete och fritid.',
 		href: '/produkter/datorer/',
 		label: 'Datorer & teknik',
 	},
 	{
-		icon: '🏠',
+		image: '/images/kategorier/smarta-hem.svg',
 		title: 'Smarta hemmet',
 		description: 'Upptäck smart belysning, kameror och uppkopplade produkter.',
 		href: '/produkter/smarta-hem/',
 		label: 'Smarta hem',
 	},
 	{
-		icon: '🔌',
+		image: '/images/kategorier/laddare.svg',
 		title: 'Laddare',
 		description: 'Hitta rätt laddare till mobilen, surfplattan och datorn.',
 		href: '/produkter/laddare/',
 		label: 'Batteri & laddning',
 	},
 	{
-		icon: '🔋',
+		image: '/images/kategorier/powerbanks.svg',
 		title: 'Powerbanks',
 		description: 'Extra batteri när du är på språng. Jämför kapacitet, laddhastighet och storlek.',
 		href: '/produkter/powerbanks/',
 		label: 'Batteri & laddning',
 	},
 	{
-		icon: '🎧',
+		image: '/images/kategorier/mobiltillbehor.svg',
 		title: 'Mobiltillbehör',
 		description: 'Hörlurar, mobilskal, skärmskydd och smarta tillbehör.',
 		href: '/produkter/mobiltillbehor/',
@@ -79,9 +80,9 @@ const categories = [
 			<div class="hero-visual hero-art" aria-hidden="true">
 				<div class="art-circle circle-one"></div>
 				<div class="art-circle circle-two"></div>
-				<div class="device device-phone">📱</div>
-				<div class="device device-laptop">💻</div>
-				<div class="device device-battery">🔋</div>
+				<img class="device device-phone" src="/images/kategorier/mobiler.svg" alt="" width="480" height="320" />
+				<img class="device device-laptop" src="/images/kategorier/datorer.svg" alt="" width="480" height="320" />
+				<img class="device device-battery" src="/images/kategorier/powerbanks.svg" alt="" width="480" height="320" />
 				<div class="image-note">
 					<span class="note-check">✓</span>
 					<div>
@@ -112,7 +113,7 @@ const categories = [
 					</div>
 
 					<div class="category-visual" aria-hidden="true">
-						<span>{category.icon}</span>
+						<img src={category.image} alt="" width="480" height="320" loading="lazy" />
 					</div>
 
 					<div class="card-content">
@@ -127,7 +128,7 @@ const categories = [
 
 	<section class="help-section">
 		<div class="help-inner">
-			<div class="help-icon">💡</div>
+			<div class="help-icon"><Icon name="bulb" size={32} /></div>
 			<div class="help-copy">
 				<span class="eyebrow">OSÄKER PÅ VAD DU SKA VÄLJA?</span>
 				<h2>Vi hjälper dig att jämföra.</h2>
@@ -173,37 +174,29 @@ const categories = [
 	.device {
 		position: absolute;
 		z-index: 2;
-		display: grid;
-		place-items: center;
-		background: var(--surface);
-		border-radius: 22px;
+		height: auto;
+		border-radius: 18px;
 		box-shadow: 0 20px 45px #17203320;
 	}
 
 	.device-phone {
-		width: 105px;
-		height: 170px;
-		font-size: 58px;
-		transform: rotate(-12deg);
-		left: 16%;
-		top: 24%;
+		width: 46%;
+		transform: rotate(-7deg);
+		left: 4%;
+		top: 9%;
 	}
 
 	.device-laptop {
-		width: 150px;
-		height: 105px;
-		font-size: 65px;
-		transform: rotate(7deg);
-		right: 13%;
-		top: 22%;
+		width: 48%;
+		transform: rotate(6deg);
+		right: 4%;
+		top: 14%;
 	}
 
 	.device-battery {
-		width: 105px;
-		height: 105px;
-		font-size: 55px;
-		bottom: 17%;
-		left: 42%;
+		width: 42%;
+		bottom: 16%;
+		left: 8%;
 	}
 
 	.section-heading {
@@ -269,19 +262,20 @@ const categories = [
 		height: 175px;
 		margin: 15px 18px 0;
 		border-radius: 10px;
-		background: linear-gradient(140deg, #edf3fd, #f7f9fd);
-		display: grid;
-		place-items: center;
+		overflow: hidden;
+		background: #eaf1fd;
 	}
 
-	.category-visual span {
-		font-size: 76px;
-		filter: drop-shadow(0 10px 12px #17203315);
+	.category-visual img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
 		transition: transform .2s ease;
 	}
 
-	.category-card:hover .category-visual span {
-		transform: scale(1.08);
+	.category-card:hover .category-visual img {
+		transform: scale(1.06);
 	}
 
 	.card-content {
@@ -335,7 +329,7 @@ const categories = [
 		place-items: center;
 		background: var(--surface);
 		border-radius: 15px;
-		font-size: 32px;
+		color: var(--blue);
 	}
 
 	.help-copy {
