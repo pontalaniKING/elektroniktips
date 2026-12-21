@@ -1,320 +1,103 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
+import { Picture } from 'astro:assets';
+import heroImage from '../assets/images/elektronik-hero.png';
+import { categories } from '../config/navigation';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
-const title = 'Elektroniktips – Hitta rätt teknik och smartare produkter';
-const description =
-  'Jämför teknikprodukter, läs köpguider och hitta rätt laddare, powerbank, mobil och andra smarta produkter.';
-
-const categories = [
-  {
-    name: 'Powerbanks',
-    href: '/produkter/powerbanks/',
-    image: 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=600&q=85',
-    alt: 'Powerbank',
-  },
-  {
-    name: 'Laddare',
-    href: '/produkter/laddare/',
-    image: 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=600&q=85',
-    alt: 'Mobilladdare',
-  },
-  {
-    name: 'Mobiltillbehör',
-    href: '/produkter/mobiltillbehor/',
-    image: 'https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=600&q=85',
-    alt: 'Mobiltillbehör',
-  },
-  {
-    name: 'Smarta hemmet',
-    href: '/produkter/smarta-hem/',
-    image: 'https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=600&q=85',
-    alt: 'Smarta hem-produkter',
-  },
-  {
-    name: 'Mobiler',
-    href: '/produkter/mobiler/',
-    image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=85',
-    alt: 'Smartphone',
-  },
-  {
-    name: 'Datorer',
-    href: '/produkter/datorer/',
-    image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=85',
-    alt: 'Laptop',
-  },
-];
 ---
 
-<!doctype html>
-<html lang="sv">
-  <head>
-    <BaseHead title={title} description={description} />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-  </head>
-  <body>
-    <Header />
-
-    <main>
-      <section class="hero">
-        <div class="hero-inner">
-          <div class="hero-content">
-            <span class="eyebrow">SMARTARE TEKNIKVAL</span>
-            <h1>Hitta rätt teknik.<br /><span>Utan krångel.</span></h1>
-            <p>
-              Vi hjälper dig att hitta rätt produkter med jämförelser,
-              köpguider och lättförståeliga teknikguider.
-            </p>
-            <div class="hero-buttons">
-              <a href="/jamfor/" class="button primary">
-                Jämför produkter <span aria-hidden="true">→</span>
-              </a>
-              <a href="/kopguider/" class="button secondary">Utforska köpguider</a>
-            </div>
-          </div>
-
-          <div class="hero-visual">
-            <img
-              src="/images/elektronik-hero.png"
-              alt="Laptop, mobil, hörlurar, powerbank och andra teknikprodukter på ett ljust skrivbord"
-              fetchpriority="high"
-              width="1672"
-              height="941"
-            />
-            <div class="image-note">
-              <span class="note-check" aria-hidden="true">✓</span>
-              <span><strong>Smartare köp</strong><small>Kunskap före köp</small></span>
-            </div>
-          </div>
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <span class="eyebrow">SMARTARE TEKNIKVAL</span>
+        <h1>Hitta rätt teknik.<br /><span>Utan krångel.</span></h1>
+        <p>
+          Vi hjälper dig att hitta rätt produkter med jämförelser,
+          köpguider och lättförståeliga teknikguider.
+        </p>
+        <div class="hero-buttons">
+          <a href="/produkter/" class="button primary">
+            Utforska produkter <span aria-hidden="true">→</span>
+          </a>
+          <a href="/produkter/mobiler/" class="button secondary">Hitta rätt mobil</a>
         </div>
+      </div>
 
-        <nav class="quick-categories" id="kategorier" aria-label="Produktkategorier">
-          {categories.map((category) => (
-            <a href={category.href} class="quick-card">
-              <span class="quick-image">
-                <img src={category.image} alt={category.alt} loading="lazy" />
-              </span>
-              <span class="quick-label">{category.name}<b aria-hidden="true">→</b></span>
-            </a>
-          ))}
-        </nav>
-      </section>
-
-      <section class="trust-strip">
-        <div class="trust-inner">
-          <div><span>✓</span> Tydliga jämförelser</div>
-          <div><span>✓</span> Enkla förklaringar</div>
-          <div><span>✓</span> Smartare köpbeslut</div>
+      <div class="hero-visual home-visual">
+        <Picture
+          src={heroImage}
+          alt="Laptop, mobil, hörlurar, powerbank och andra teknikprodukter på ett ljust skrivbord"
+          formats={['avif', 'webp']}
+          fallbackFormat="jpg"
+          widths={[480, 800, 1200]}
+          sizes="(max-width: 850px) 100vw, 560px"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="image-note">
+          <span class="note-check" aria-hidden="true">✓</span>
+          <span><strong>Smartare köp</strong><small>Kunskap före köp</small></span>
         </div>
-      </section>
+      </div>
+    </div>
 
-      <section class="info-section">
-        <div class="info-inner">
-          <div>
-            <span class="eyebrow">GÖR ETT SMARTARE VAL</span>
-            <h2>Det handlar inte alltid om att köpa dyrast.</h2>
-          </div>
-          <p>
-            Rätt produkt är den som passar dina behov och din budget.
-            Vi hjälper dig att förstå skillnaderna så att du kan fatta
-            ett genomtänkt beslut innan du handlar.
-          </p>
-        </div>
-      </section>
+    <nav class="quick-categories" id="kategorier" aria-label="Produktkategorier">
+      {categories.map((category) => (
+        <a href={category.href} class="quick-card">
+          <span class="quick-image">
+            <img src={category.image} alt="" width="480" height="320" loading="lazy" />
+          </span>
+          <span class="quick-label">{category.label}<b aria-hidden="true">→</b></span>
+        </a>
+      ))}
+    </nav>
+  </section>
 
-      <section class="final-cta">
-        <span class="eyebrow">ELEKTRONIKTIPS</span>
-        <h2>Teknik ska vara enkelt.</h2>
-        <p>Börja utforska våra produktkategorier och hitta rätt information inför ditt nästa köp.</p>
-        <a href="/produkter/" class="button primary">Hitta rätt produkt →</a>
-      </section>
-    </main>
+  <section class="trust-strip">
+    <div class="trust-inner">
+      <div><span>✓</span> Tydliga jämförelser</div>
+      <div><span>✓</span> Enkla förklaringar</div>
+      <div><span>✓</span> Smartare köpbeslut</div>
+    </div>
+  </section>
 
-    <Footer />
-  </body>
-</html>
+  <section class="info-section">
+    <div class="info-inner">
+      <div>
+        <span class="eyebrow">GÖR ETT SMARTARE VAL</span>
+        <h2>Det handlar inte alltid om att köpa dyrast.</h2>
+      </div>
+      <p>
+        Rätt produkt är den som passar dina behov och din budget.
+        Vi hjälper dig att förstå skillnaderna så att du kan fatta
+        ett genomtänkt beslut innan du handlar.
+      </p>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <span class="eyebrow">ELEKTRONIKTIPS</span>
+    <h2>Teknik ska vara enkelt.</h2>
+    <p>Börja utforska våra produktkategorier och hitta rätt information inför ditt nästa köp.</p>
+    <a href="/produkter/" class="button primary">Hitta rätt produkt →</a>
+  </section>
+</BaseLayout>
 
 <style>
-  :global(*) {
-    box-sizing: border-box;
+  .home-visual {
+    height: clamp(350px, 34vw, 460px);
+    box-shadow: var(--shadow-m);
   }
 
-  :global(html),
-  :global(body) {
-    width: 100%;
-    max-width: none;
-    margin: 0;
-  }
-
-  :global(body) {
-    font-family: Arial, Helvetica, sans-serif;
-    color: #172033;
-    background: #fff;
-    overflow-x: hidden;
-  }
-
-  :global(main) {
-    display: block;
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  :global(a) {
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .hero {
-    width: 100%;
-    padding: 54px clamp(22px, 5vw, 84px) 34px;
-    background: linear-gradient(110deg, #f1f6ff 0%, #fff 48%, #eaf2ff 100%);
-  }
-
-  .hero-inner {
-    width: 100%;
-    max-width: 1500px;
-    min-height: 480px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-    align-items: center;
-    gap: clamp(30px, 4vw, 68px);
-  }
-
-  .hero-content {
-    min-width: 0;
-    max-width: 650px;
-    padding: 24px 0 36px;
-  }
-
-  .eyebrow {
-    color: #1760d5;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 2px;
-  }
-
-  .hero h1 {
-    margin: 24px 0 22px;
-    color: #101827;
-    font-size: clamp(44px, 4.5vw, 72px);
-    line-height: 1.04;
-    letter-spacing: -2.8px;
-  }
-
-  .hero h1 span {
-    color: #1760d5;
-  }
-
-  .hero-content > p {
-    max-width: 570px;
-    margin: 0;
-    color: #52627a;
-    font-size: clamp(17px, 1.35vw, 20px);
-    line-height: 1.65;
-  }
-
-  .hero-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin-top: 30px;
-  }
-
-  .button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    min-height: 56px;
-    padding: 15px 25px;
-    border-radius: 10px;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 15px;
-    transition: background .2s ease, transform .2s ease, border-color .2s ease;
-  }
-
-  .primary {
-    color: #fff;
-    background: #0860df;
-  }
-
-  .primary:hover {
-    background: #064eb8;
-    transform: translateY(-2px);
-  }
-
-  .secondary {
-    color: #172033;
-    background: #fff;
-    border: 1px solid #d5deeb;
-  }
-
-  .secondary:hover {
-    border-color: #1760d5;
-  }
-
-  .hero-visual {
-    position: relative;
-    min-width: 0;
-    height: clamp(350px, 34vw, 490px);
-    overflow: hidden;
-    border-radius: 22px;
-    background: #eaf2ff;
-    box-shadow: 0 20px 50px #193b7018;
-  }
-
-  .hero-visual > img {
-    display: block;
+  .home-visual :global(img) {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: 68% center;
-  }
-
-  .image-note {
-    position: absolute;
-    right: 20px;
-    bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 13px 17px;
-    border-radius: 13px;
-    background: rgba(255, 255, 255, .96);
-    box-shadow: 0 8px 25px #17203320;
-  }
-
-  .note-check {
-    display: grid;
-    width: 42px;
-    height: 42px;
-    place-items: center;
-    border-radius: 50%;
-    color: #16803c;
-    background: #e6f5eb;
-    font-size: 25px;
-    font-weight: 800;
-  }
-
-  .image-note strong,
-  .image-note small {
-    display: block;
-    white-space: nowrap;
-  }
-
-  .image-note strong {
-    color: #172033;
-    font-size: 14px;
-  }
-
-  .image-note small {
-    margin-top: 4px;
-    color: #68758a;
-    font-size: 12px;
   }
 
   .quick-categories {
@@ -324,8 +107,9 @@ const categories = [
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 16px;
     width: 100%;
-    max-width: 1500px;
-    margin: 32px auto 0;
+    max-width: calc(var(--page) + 2 * var(--gutter));
+    margin: 40px auto 0;
+    padding: 0 var(--gutter);
   }
 
   .quick-card {
@@ -333,11 +117,11 @@ const categories = [
     min-width: 0;
     flex-direction: column;
     overflow: hidden;
-    border: 1px solid #e1e8f2;
+    border: 1px solid var(--border);
     border-radius: 15px;
-    background: #fff;
+    background: var(--surface);
     text-decoration: none;
-    color: #172033;
+    color: var(--ink);
     box-shadow: 0 8px 24px #1720330b;
     transition: transform .2s ease, box-shadow .2s ease;
   }
@@ -353,7 +137,7 @@ const categories = [
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    background: #f5f7fb;
+    background: var(--surface-soft);
   }
 
   .quick-image img {
@@ -371,7 +155,7 @@ const categories = [
     min-height: 49px;
     padding: 10px 8px;
     color: #fff;
-    background: #0860df;
+    background: var(--blue);
     font-size: clamp(12px, 1vw, 15px);
     font-weight: 700;
     text-align: center;
@@ -383,35 +167,35 @@ const categories = [
   }
 
   .trust-strip {
-    border-bottom: 1px solid #edf0f5;
+    border-bottom: 1px solid var(--border);
   }
 
   .trust-inner {
-    max-width: 1100px;
+    max-width: var(--page);
     margin: auto;
     padding: 23px;
     display: flex;
     justify-content: space-around;
     gap: 20px;
     flex-wrap: wrap;
-    color: #536078;
+    color: var(--text);
     font-size: 14px;
     font-weight: 600;
   }
 
   .trust-inner span {
-    color: #1760d5;
+    color: var(--blue);
     margin-right: 7px;
-    font-weight: 800;
+    font-weight: 700;
   }
 
   .info-section {
-    padding: 70px 24px;
-    background: #f5f7fb;
+    padding: 70px var(--gutter);
+    background: var(--surface-soft);
   }
 
   .info-inner {
-    max-width: 1100px;
+    max-width: var(--page);
     margin: auto;
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -427,34 +211,12 @@ const categories = [
   }
 
   .info-inner > p {
-    color: #657187;
+    color: var(--text);
     line-height: 1.9;
     font-size: 16px;
   }
 
-  .final-cta {
-    text-align: center;
-    padding: 80px 24px 90px;
-  }
-
-  .final-cta h2 {
-    margin: 14px 0;
-    font-size: clamp(30px, 4vw, 42px);
-  }
-
-  .final-cta p {
-    max-width: 550px;
-    margin: 0 auto 25px;
-    color: #758096;
-    line-height: 1.7;
-  }
-
   @media (max-width: 1050px) {
-    .hero-inner {
-      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-      gap: 28px;
-    }
-
     .quick-categories {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -462,76 +224,26 @@ const categories = [
     .quick-image {
       height: 145px;
     }
-
-    .quick-label {
-      font-size: 14px;
-    }
   }
 
   @media (max-width: 680px) {
-    .hero {
-      padding: 34px 16px 24px;
-    }
-
-    .hero-inner {
-      grid-template-columns: 1fr;
-      gap: 24px;
-      min-height: auto;
-    }
-
-    .hero-content {
-      padding: 8px 0 0;
-    }
-
-    .hero h1 {
-      margin: 18px 0;
-      font-size: clamp(40px, 11vw, 54px);
-      letter-spacing: -1.8px;
-    }
-
-    .hero-content > p {
-      font-size: 16px;
-    }
-
-    .hero-visual {
+    .home-visual {
       height: 300px;
-      border-radius: 15px;
+      min-height: 0;
     }
 
-    .image-note {
-      right: 10px;
-      bottom: 10px;
-      padding: 9px 11px;
-    }
-
-    .note-check {
-      width: 34px;
-      height: 34px;
-      font-size: 20px;
-    }
-
-    .hero-buttons {
-      gap: 10px;
-      margin-top: 22px;
-    }
-
-    .button {
+    .hero-buttons .button {
       width: 100%;
     }
 
     .quick-categories {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
-      margin-top: 22px;
+      margin-top: 26px;
     }
 
     .quick-image {
       height: 120px;
-    }
-
-    .quick-label {
-      min-height: 44px;
-      font-size: 13px;
     }
 
     .trust-inner {
@@ -540,7 +252,7 @@ const categories = [
     }
 
     .info-section {
-      padding: 50px 20px;
+      padding: 50px var(--gutter);
     }
 
     .info-inner {

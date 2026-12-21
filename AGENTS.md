@@ -1,3 +1,13 @@
+## Regler för projektet
+
+- Arbeta på en utvecklingsgren. Ändra inte `master`.
+- Gör ingen commit, push, merge eller deploy utan uttryckligt godkännande.
+- Hitta inte på priser, specifikationer, betyg eller tillgänglighet. Skriv "Uppgift saknas".
+- Ge aldrig intryck av att en produkt är fysiskt testad om den inte är det.
+- Bygg inget betygssystem (ERS) förrän specifikationen är levererad.
+- Använd variablerna i `src/styles/global.css` i stället för egna färger och typsnitt.
+- Kör `npm run build` och `npm run check` efter ändringar.
+
 ## Development
 
 When starting the dev server, use background mode:

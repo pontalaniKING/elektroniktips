@@ -8,6 +8,12 @@ import { defineConfig, fontProviders } from 'astro/config';
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://elektroniktips.com',
+	// Svenska utan prefix. Engelska förbereds under /en/ men inga sidor publiceras ännu.
+	i18n: {
+		defaultLocale: 'sv',
+		locales: ['sv', 'en'],
+		routing: { prefixDefaultLocale: false },
+	},
 	integrations: [mdx(), sitemap()],
 	fonts: [
 		{

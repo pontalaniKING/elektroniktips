@@ -1,0 +1,168 @@
+<div class="charger-art" aria-hidden="true">
+	<div class="charger-device">
+		<div class="charger-top">
+			<div class="charger-port"></div>
+			<div class="charger-port"></div>
+		</div>
+		<div class="charger-body">
+			<span class="charger-mark">⚡</span>
+			<strong>USB-C</strong>
+			<small>FAST CHARGE</small>
+		</div>
+		<div class="charger-prongs">
+			<span></span>
+			<span></span>
+		</div>
+	</div>
+	<div class="charge-circle">⚡</div>
+	<div class="art-caption">
+		<span>🔌</span>
+		<div>
+			<strong>Rätt laddning</strong>
+			<small>Effekt för dina enheter</small>
+		</div>
+	</div>
+</div>
+
+<style>
+	.charger-art {
+		position: relative;
+		width: 300px;
+		height: 340px;
+		display: grid;
+		place-items: center;
+	}
+
+	.charger-device {
+		width: 185px;
+		height: 240px;
+		position: relative;
+		transform: rotate(-8deg);
+		filter: drop-shadow(18px 22px 22px #17203330);
+	}
+
+	.charger-body {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 195px;
+		border-radius: 25px 25px 30px 30px;
+		background: linear-gradient(145deg, #ffffff, #dce5f3);
+		border: 2px solid #cbd6e8;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		color: #304b77;
+	}
+
+	.charger-mark {
+		font-size: 37px;
+		color: var(--blue);
+	}
+
+	.charger-body strong {
+		font-size: 16px;
+	}
+
+	.charger-body small {
+		font-size: 11px;
+		letter-spacing: 2px;
+		color: var(--muted);
+	}
+
+	.charger-top {
+		position: absolute;
+		top: 0;
+		left: 45px;
+		width: 95px;
+		height: 48px;
+		border-radius: 14px 14px 0 0;
+		background: #b7c8df;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 18px;
+	}
+
+	.charger-port {
+		width: 9px;
+		height: 17px;
+		border-radius: 5px;
+		background: #607797;
+	}
+
+	.charger-prongs {
+		position: absolute;
+		bottom: -30px;
+		left: 60px;
+		display: flex;
+		gap: 25px;
+	}
+
+	.charger-prongs span {
+		width: 8px;
+		height: 34px;
+		border-radius: 0 0 4px 4px;
+		background: #8a9db7;
+	}
+
+	.charge-circle {
+		position: absolute;
+		top: 35px;
+		right: 15px;
+		width: 60px;
+		height: 60px;
+		border-radius: 50%;
+		background: white;
+		color: var(--blue);
+		font-size: 28px;
+		display: grid;
+		place-items: center;
+		box-shadow: 0 10px 30px #17203315;
+	}
+
+	.art-caption {
+		position: absolute;
+		bottom: 10px;
+		left: -30px;
+		padding: 14px 18px;
+		border-radius: 12px;
+		background: white;
+		box-shadow: 0 10px 30px #17203318;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.art-caption > span {
+		font-size: 25px;
+	}
+
+	.art-caption strong,
+	.art-caption small {
+		display: block;
+	}
+
+	.art-caption strong {
+		font-size: 13px;
+	}
+
+	.art-caption small {
+		color: var(--muted);
+		font-size: 12px;
+		margin-top: 4px;
+	}
+
+	@media (max-width: 600px) {
+		.charger-art {
+			transform: scale(.85);
+		}
+
+		.art-caption {
+			left: -5px;
+		}
+	}
+</style>

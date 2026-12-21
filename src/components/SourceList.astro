@@ -1,0 +1,33 @@
+---
+import { getEntry } from 'astro:content';
+import { formatDate } from '../i18n';
+
+interface Props {
+	items: { source: string; title: string; url: string; checkedAt: Date }[];
+}
+
+const items = await Promise.all(
+	Astro.props.items.map(async (item) => {
+		const source = await getEntry('sources', item.source);
+		if (!source) throw new Error(`Okänd källa: ${item.source}`);
+		return { ...item, publisher: source.data.publisher };
+	}),
+);
+---
+
+<div class="sources">
+	<h3>Källor</h3>
+	<ul>
+		{items.map((item) => (
+			<li>
+				<a href={item.url} rel="noopener">{item.title}</a>, {item.publisher}. Kontrollerad {formatDate(item.checkedAt)}.
+			</li>
+		))}
+	</ul>
+</div>
+
+<style>
+	.sources { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); }
+	h3 { font-size: 15px; }
+	ul { margin: 8px 0 0; padding-left: 20px; }
+</style>

@@ -1,0 +1,24 @@
+---
+import { categories } from '../config/navigation';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Sidan hittades inte | Elektroniktips" description="Sidan du söker finns inte." noindex>
+	<section class="section">
+		<span class="eyebrow">404</span>
+		<h1>Sidan finns inte.</h1>
+		<p>Den kan ha flyttats eller inte vara publicerad ännu. Prova en av våra kategorier i stället.</p>
+		<ul>
+			{categories.map((category) => <li><a href={category.href}>{category.label}</a></li>)}
+		</ul>
+		<a href="/" class="button primary">Till startsidan →</a>
+	</section>
+</BaseLayout>
+
+<style>
+	h1 { margin: 14px 0 16px; font-size: clamp(36px, 6vw, 56px); }
+	p { max-width: 560px; color: var(--text); }
+	ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 34px; padding: 0; list-style: none; }
+	li a { display: block; padding: 10px 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-s); text-decoration: none; }
+	li a:hover { border-color: var(--blue); }
+</style>

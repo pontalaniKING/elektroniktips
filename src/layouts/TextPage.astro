@@ -1,0 +1,28 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+	title: string;
+	heading: string;
+	description: string;
+}
+
+const { title, heading, description } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+	<article class="section">
+		<nav class="breadcrumb" aria-label="Brödsmulor">
+			<a href="/">Hem</a><span aria-hidden="true">/</span><span>{heading}</span>
+		</nav>
+		<div class="prose">
+			<h1>{heading}</h1>
+			<slot />
+		</div>
+	</article>
+</BaseLayout>
+
+<style>
+	.section { padding-top: 45px; }
+	h1 { margin-bottom: 24px; font-size: clamp(34px, 5vw, 48px); letter-spacing: -1px; }
+</style>

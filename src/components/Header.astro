@@ -1,3 +1,9 @@
+---
+import { categories, mainNav } from '../config/navigation';
+
+const path = Astro.url.pathname;
+const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href)) || undefined;
+---
 
 <header class="site-header">
 	<div class="header-inner">
@@ -7,26 +13,26 @@
 		</a>
 
 		<nav class="desktop-nav" aria-label="Huvudmeny">
-			<div class="nav-dropdown">
-				<a href="/produkter/" class="nav-link">Produkter <span class="chevron">⌄</span></a>
-				<div class="dropdown-menu">
-					<a href="/produkter/powerbanks/">Powerbanks</a>
-					<a href="/produkter/laddare/">Laddare</a>
-					<a href="/produkter/mobiler/">Mobiler</a>
-					<a href="/produkter/mobiltillbehor/">Mobiltillbehör</a>
-					<a href="/produkter/datorer/">Datorer</a>
-					<a href="/produkter/smarta-hem/">Smarta hemmet</a>
-				</div>
-			</div>
-
-			<a href="/jamfor/">Jämför</a>
-			<a href="/kopguider/">Köpguider</a>
-			<a href="/guider/">Teknikguider</a>
-			<a href="/kurser/">Kurser</a>
+			{mainNav.map((item) =>
+				item.href === '/produkter/' ? (
+					<div class="nav-dropdown">
+						<a href={item.href} class="nav-link" aria-current={current(item.href)}>
+							{item.label} <span class="chevron" aria-hidden="true">⌄</span>
+						</a>
+						<div class="dropdown-menu">
+							{categories.map((category) => (
+								<a href={category.href} aria-current={current(category.href)}>{category.label}</a>
+							))}
+						</div>
+					</div>
+				) : (
+					<a href={item.href} aria-current={current(item.href)}>{item.label}</a>
+				),
+			)}
 		</nav>
 
 		<a href="/produkter/" class="header-cta">
-			Hitta rätt produkt <span>→</span>
+			Hitta rätt produkt <span aria-hidden="true">→</span>
 		</a>
 
 		<details class="mobile-menu">
@@ -37,18 +43,11 @@
 			</summary>
 
 			<nav aria-label="Mobilmeny">
-				<a href="/produkter/">Alla produkter</a>
-				<a href="/produkter/powerbanks/">Powerbanks</a>
-				<a href="/produkter/laddare/">Laddare</a>
-				<a href="/produkter/mobiler/">Mobiler</a>
-				<a href="/produkter/mobiltillbehor/">Mobiltillbehör</a>
-				<a href="/produkter/datorer/">Datorer</a>
-				<a href="/produkter/smarta-hem/">Smarta hemmet</a>
+				{mainNav.map((item) => <a href={item.href} aria-current={current(item.href)}>{item.label}</a>)}
 				<div class="mobile-divider"></div>
-				<a href="/jamfor/">Jämför</a>
-				<a href="/kopguider/">Köpguider</a>
-				<a href="/guider/">Teknikguider</a>
-				<a href="/kurser/">Kurser</a>
+				{categories.map((category) => (
+					<a href={category.href} aria-current={current(category.href)}>{category.label}</a>
+				))}
 			</nav>
 		</details>
 	</div>
@@ -64,9 +63,9 @@
 	}
 
 	.header-inner {
-		max-width: 1160px;
+		max-width: calc(var(--page) + 2 * var(--gutter));
 		height: 82px;
-		padding: 0 24px;
+		padding: 0 var(--gutter);
 		margin: auto;
 		display: flex;
 		align-items: center;
@@ -79,7 +78,7 @@
 		align-items: center;
 		gap: 10px;
 		text-decoration: none;
-		color: #172033;
+		color: var(--ink);
 		flex-shrink: 0;
 	}
 
@@ -89,20 +88,20 @@
 		display: grid;
 		place-items: center;
 		border-radius: 10px;
-		background: #3867c8;
+		background: var(--blue);
 		color: white;
 		font-size: 24px;
-		font-weight: 800;
+		font-weight: 700;
 	}
 
 	.logo-text {
 		font-size: 21px;
-		font-weight: 800;
+		font-weight: 700;
 		letter-spacing: -0.8px;
 	}
 
 	.logo-text span {
-		color: #3867c8;
+		color: var(--blue);
 	}
 
 	.desktop-nav {
@@ -112,15 +111,20 @@
 	}
 
 	.desktop-nav a {
-		color: #536078;
+		color: var(--text);
 		font-size: 14px;
 		font-weight: 600;
 		text-decoration: none;
 		transition: color .2s ease;
 	}
 
+	.desktop-nav a[aria-current],
+	.mobile-menu nav a[aria-current] {
+		color: var(--blue);
+	}
+
 	.desktop-nav a:hover {
-		color: #3867c8;
+		color: var(--blue);
 	}
 
 	.nav-dropdown {
@@ -160,7 +164,7 @@
 	.dropdown-menu a {
 		padding: 12px;
 		border-radius: 7px;
-		font-size: 13px;
+		font-size: 14px;
 	}
 
 	.dropdown-menu a:hover {
@@ -173,9 +177,9 @@
 		gap: 10px;
 		padding: 14px 18px;
 		border-radius: 8px;
-		background: #3867c8;
+		background: var(--blue);
 		color: white;
-		font-size: 13px;
+		font-size: 14px;
 		font-weight: 700;
 		text-decoration: none;
 		white-space: nowrap;
@@ -183,7 +187,7 @@
 	}
 
 	.header-cta:hover {
-		background: #2853a9;
+		background: var(--blue-dark);
 	}
 
 	.mobile-menu {
@@ -212,7 +216,7 @@
 	.mobile-menu summary span {
 		width: 19px;
 		height: 2px;
-		background: #172033;
+		background: var(--ink);
 		border-radius: 2px;
 	}
 
@@ -235,7 +239,7 @@
 
 	.mobile-menu nav a {
 		padding: 11px 13px;
-		color: #536078;
+		color: var(--text);
 		font-size: 14px;
 		font-weight: 600;
 		text-decoration: none;
@@ -244,7 +248,7 @@
 
 	.mobile-menu nav a:hover {
 		background: #f3f6fc;
-		color: #3867c8;
+		color: var(--blue);
 	}
 
 	.mobile-divider {

@@ -1,0 +1,77 @@
+// Kontrollerar det färdiga bygget i dist/. Kör "npm run build" först.
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative, sep } from 'node:path';
+
+const root = process.argv[2] ?? 'dist';
+if (!existsSync(join(root, 'index.html'))) {
+	console.error(`Hittar inget bygge i ${root}/. Kör "npm run build" först.`);
+	process.exit(1);
+}
+
+const errors = [];
+const files = readdirSync(root, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.html'));
+const isFile = (p) => existsSync(p) && statSync(p).isFile();
+const target = (path) => [join(root, path), join(root, path, 'index.html')].find(isFile);
+const all = (html, re) => [...html.matchAll(re)].map((m) => m[1]);
+const ids = new Map();
+const idsIn = (file) => {
+	if (!ids.has(file)) ids.set(file, new Set(all(readFileSync(file, 'utf8'), /\sid="([^"]+)"/g)));
+	return ids.get(file);
+};
+const seen = { title: new Map(), description: new Map() };
+
+const feed = join(root, 'rss.xml');
+const emptyFeed = isFile(feed) && !readFileSync(feed, 'utf8').includes('<item>');
+
+for (const file of files) {
+	const full = join(root, file);
+	const html = readFileSync(full, 'utf8');
+	const page = '/' + relative(root, full).split(sep).join('/').replace(/index\.html$/, '');
+	const fail = (message) => errors.push(`${page}: ${message}`);
+
+	if (!/<html[^>]*\slang="(sv|en)"/.test(html)) fail('saknar språk');
+	if (all(html, /(<h1[\s>])/g).length !== 1) fail('ska ha exakt en h1');
+	if (all(html, /(name="viewport")/g).length !== 1) fail('ska ha exakt en viewport-tagg');
+	if (/lorem ipsum|Astro Blog/i.test(html)) fail('innehåller demotext');
+
+	const meta = {
+		title: all(html, /<title>([^<]*)<\/title>/g)[0],
+		description: all(html, /<meta name="description" content="([^"]*)"/g)[0],
+	};
+	for (const [key, value] of Object.entries(meta)) {
+		if (!value) fail(`saknar ${key}`);
+		else if (seen[key].has(value)) fail(`har samma ${key} som ${seen[key].get(value)}`);
+		else seen[key].set(value, page);
+	}
+
+	const pageIds = all(html, /\sid="([^"]+)"/g);
+	for (const id of new Set(pageIds.filter((id, i) => pageIds.indexOf(id) !== i))) fail(`id "${id}" används flera gånger`);
+
+	const srcset = all(html, /\ssrcset="([^"]+)"/g).flatMap((s) => s.split(',').map((x) => x.trim().split(' ')[0]));
+	for (const link of new Set([...all(html, /\s(?:href|src)="([^"]*)"/g), ...srcset])) {
+		if (/^https?:/.test(link)) continue;
+		if (/^(mailto|tel|data):/.test(link)) continue;
+		const [path, hash] = link.replace(/&#38;|&amp;/g, '&').split('#');
+		const found = path === '' ? full : target(decodeURIComponent(path.split('?')[0]));
+		if (!found) fail(`trasig länk: ${link}`);
+		else if (hash && !idsIn(found).has(hash)) fail(`ankaret finns inte: ${link}`);
+	}
+	for (const src of all(html, /<(?:img|source|script|iframe)\b[^>]*?\s(?:src|srcset)="(https?:\/\/[^/"]+)/g)) {
+		fail(`laddar en extern resurs från ${src}`);
+	}
+	if (emptyFeed && /href="[^"]*rss\.xml/.test(html)) fail('länkar till ett tomt RSS-flöde');
+}
+
+if (!isFile(join(root, '404.html'))) errors.push('404.html saknas');
+if (isFile(join(root, '_redirects'))) {
+	for (const line of readFileSync(join(root, '_redirects'), 'utf8').split('\n')) {
+		if (!line.trim() || line.startsWith('#')) continue;
+		const [from, to] = line.trim().split(/\s+/);
+		if (target(from)) errors.push(`_redirects: ${from} har en riktig sida, ta bort raden`);
+		if (to.startsWith('/') && !target(to)) errors.push(`_redirects: målet ${to} finns inte`);
+	}
+}
+
+for (const error of errors) console.error(`Fel      ${error}`);
+console.log(`${files.length} sidor kontrollerade, ${errors.length} fel.`);
+process.exit(errors.length ? 1 : 0);

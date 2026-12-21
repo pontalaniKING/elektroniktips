@@ -1,0 +1,10 @@
+# Tillfälliga omdirigeringar (302) för adresser som tidigare länkades men aldrig har funnits.
+# Ta bort raden när den riktiga sidan publiceras. "npm run check" stoppar om båda finns.
+/jamfor/ /produkter/ 302
+/jamfor /produkter/ 302
+/kopguider/ /produkter/ 302
+/kopguider /produkter/ 302
+/kopguider/mobilladdare/ /produkter/laddare/ 302
+/kopguider/mobilladdare /produkter/laddare/ 302
+/kopguider/valja-powerbank/ /produkter/powerbanks/ 302
+/kopguider/valja-powerbank /produkter/powerbanks/ 302
