@@ -1,5 +1,7 @@
 # build output
 dist/
+# datafil till Workern, byggs om varje gång
+worker/generated/
 # generated types
 .astro/
 

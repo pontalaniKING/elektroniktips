@@ -121,7 +121,7 @@ export async function buildDemo(): Promise<string> {
 		content(`products/${p.id}`, key === 'draft' ? { ...item, status: 'draft' } : item);
 	}
 	content(`prices/${IDS.x}/2026-10-01-butik`, {
-		product: IDS.x, amount: SECRETS.amount, currency: 'SEK', retailer: 'Fiktiva Butiken', market: 'SE',
+		product: IDS.x, variant: 'gb128', amount: SECRETS.amount, currency: 'SEK', retailer: 'Fiktiva Butiken', market: 'SE',
 		url: 'https://butik.localhost/x', verifiedAt: '2026-10-01',
 	});
 	const scores = { camera: 8, battery: 7, display: 9, performance: 8, software: 8, build: 7, usability: 8, value: 6 };

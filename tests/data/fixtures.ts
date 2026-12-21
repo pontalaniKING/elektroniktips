@@ -104,6 +104,7 @@ export function fictionalCatalog(): Catalog {
 				'test-telefon/2026-10-01-test-butik',
 				{
 					product: 'test-telefon',
+					variant: 'stor',
 					amount: 1,
 					currency: 'SEK',
 					retailer: 'PÅHITTAD butik',

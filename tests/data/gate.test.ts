@@ -21,7 +21,7 @@ const errors = (c: Catalog) => validateCatalog(c, TODAY).errors.filter((e) => !e
 
 test('giltigt underlag ger pris, prisvärdhet och totalbetyg', () => {
 	const values = gatedValues(fictionalCatalog(), PHONE, TODAY)!;
-	assert.equal(values.value, 6);
+	assert.equal(values.value!.score, 6);
 	assert.deepEqual(values.total, { score: 7.7, label: 'Bra' });
 });
 
