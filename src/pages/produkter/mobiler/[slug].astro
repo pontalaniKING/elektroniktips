@@ -1,0 +1,100 @@
+---
+import type { GetStaticPaths } from 'astro';
+import ConfidenceLabel from '../../../components/product/ConfidenceLabel.astro';
+import ErsBreakdown from '../../../components/product/ErsBreakdown.astro';
+import ErsScore from '../../../components/product/ErsScore.astro';
+import PriceNote from '../../../components/product/PriceNote.astro';
+import ProductSources from '../../../components/product/ProductSources.astro';
+import SpecTable from '../../../components/product/SpecTable.astro';
+import TestingTypeNotice from '../../../components/product/TestingTypeNotice.astro';
+import { formatDate } from '../../../i18n';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { siteCatalog } from '../../../lib/data/site';
+import { productView, type ProductView } from '../../../lib/product-page';
+
+export const getStaticPaths = (() => {
+	const catalog = siteCatalog();
+	return [...catalog.products]
+		.filter(([, p]) => p.category === 'mobiler')
+		.map(([slug]) => ({ params: { slug }, props: { view: productView(catalog, slug)! } }));
+}) satisfies GetStaticPaths;
+
+const { view } = Astro.props as { view: ProductView };
+const { assessment } = view;
+---
+
+<BaseLayout
+	title={`${view.name} – specifikationer och bedömning | Elektroniktips`}
+	description={`${view.name}: specifikationer, bedömning och källor.`}
+>
+	<article class="section product-page">
+		<nav class="breadcrumb" aria-label="Brödsmulor">
+			<a href="/">Hem</a><span aria-hidden="true">/</span>
+			<a href="/produkter/">Produkter</a><span aria-hidden="true">/</span>
+			<a href="/produkter/mobiler/">Mobiler</a><span aria-hidden="true">/</span>
+			<span>{view.name}</span>
+		</nav>
+		<header>
+			<span class="eyebrow">{view.brand}</span>
+			<h1>{view.name}</h1>
+			{view.updated && <p class="updated">Uppdaterad {formatDate(new Date(view.updated))}</p>}
+		</header>
+
+		<div class="top">
+			{view.image && <img src={view.image.src} alt={view.image.alt} width="400" height="400" />}
+			<div>
+				{assessment ? (
+					<>
+						<TestingTypeNotice type={assessment.testing} />
+						<ErsScore missing={assessment.missing} />
+					</>
+				) : (
+					<p>Vi har inte bedömt den här mobilen ännu.</p>
+				)}
+				{view.hasPrice && <PriceNote />}
+			</div>
+		</div>
+
+		{assessment && (
+			<section aria-labelledby="bedomning">
+				<h2 id="bedomning">Bedömning</h2>
+				<p class="notice">{assessment.notice} Senast kontrollerad {formatDate(new Date(assessment.lastVerified))}.</p>
+				<ConfidenceLabel {...assessment.confidence} />
+				<ErsBreakdown assessment={assessment} />
+				<p><a href="/sa-bedomer-vi/">Så bedömer vi produkter</a></p>
+			</section>
+		)}
+
+		<section aria-labelledby="specifikationer">
+			<h2 id="specifikationer">Specifikationer</h2>
+			<SpecTable rows={view.specifications} caption={view.name} />
+			{view.variants.map((v) =>
+				v.specifications.length > 0 && <SpecTable rows={v.specifications} caption={`Variant: ${v.name}`} />,
+			)}
+			{view.variants.length > 0 && view.variants.every((v) => !v.specifications.length) && (
+				<p>Varianter: {view.variants.map((v) => v.name).join(', ')}.</p>
+			)}
+		</section>
+
+		{(view.sources.length > 0 || !!assessment?.ownTests.length) && (
+			<section aria-labelledby="kallor">
+				<h2 id="kallor">Källor</h2>
+				<ProductSources sources={view.sources} ownTests={assessment?.ownTests ?? []} />
+			</section>
+		)}
+	</article>
+</BaseLayout>
+
+<style>
+	.product-page { max-width: 820px; padding-top: 35px; }
+	h1 { margin: 8px 0; font-size: clamp(30px, 6vw, 44px); letter-spacing: -1px; overflow-wrap: anywhere; }
+	.updated, .notice { color: var(--muted); font-size: 14px; }
+	.top { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; align-items: start; margin: 22px 0 10px; }
+	.top img { width: 100%; height: auto; }
+	.top > div:only-child { grid-column: 1 / -1; }
+	section { margin-top: 42px; }
+	@media (max-width: 600px) {
+		.top { grid-template-columns: 1fr; }
+		.top img { max-width: 260px; margin: 0 auto; }
+	}
+</style>

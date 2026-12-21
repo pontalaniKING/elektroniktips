@@ -1,0 +1,146 @@
+// Bygger sajten på riktigt med fiktiv data i en tillfällig kopia och granskar resultatet.
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { cpSync, existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { join } from 'node:path';
+import { after, before, test } from 'node:test';
+import { buildDemo, IDS, SECRETS } from './demo.ts';
+
+let dir = '';
+before(async () => (dir = await buildDemo()), { timeout: 180_000 });
+after(() => dir && rmSync(dir, { recursive: true, force: true }));
+
+const dist = (path: string) => join(dir, 'dist', path);
+const page = (id: string) => readFileSync(dist(`produkter/mobiler/${id}/index.html`), 'utf8');
+const files = () =>
+	readdirSync(dist(''), { recursive: true, encoding: 'utf8' }).filter((f) => statSync(dist(f)).isFile());
+const sha = (path: string) => createHash('sha256').update(readFileSync(path)).digest('hex');
+const check = () =>
+	spawnSync(process.execPath, ['scripts/check-site.mjs'], { cwd: dir, encoding: 'utf8' });
+
+test('bara publicerade, inte avpublicerade produkter får en sida', () => {
+	assert(existsSync(dist(`produkter/mobiler/${IDS.x}/index.html`)));
+	assert(existsSync(dist(`produkter/mobiler/${IDS.y}/index.html`)));
+	for (const id of [IDS.draft, IDS.withdrawn]) assert(!existsSync(dist(`produkter/mobiler/${id}`)), id);
+	for (const f of files().filter((f) => /\.(html|xml)$/.test(f))) {
+		const text = readFileSync(dist(f), 'utf8');
+		assert(!text.includes(IDS.draft) && !text.includes(IDS.withdrawn), f);
+	}
+});
+
+test('pris, prisvärdhet, totalbetyg och interna anteckningar finns inte i någon byggd fil', () => {
+	for (const f of files().filter((f) => /\.(html|xml|js|json|txt|css)$/.test(f))) {
+		const text = readFileSync(dist(f), 'utf8');
+		for (const secret of [String(SECRETS.amount), '5 437', '5\u00a0437', SECRETS.valueMotivation, 'Rivalmobil', 'Fiktiva Butiken', SECRETS.note, SECRETS.reason]) {
+			assert(!text.includes(secret), `${f}: ${secret}`);
+		}
+		if (f.endsWith('.html')) assert(!/>\s*7,7\s*</.test(text), f);
+	}
+	const html = page(IDS.x);
+	const slots = [...html.matchAll(/data-gated="(\w+)"[^>]*>([^<]*)</g)].map((m) => [m[1], m[2]]);
+	assert.deepEqual(slots.sort(), [['price', 'Visas inte'], ['total', 'Visas inte'], ['value', 'Visas inte']]);
+});
+
+test('sidan visar källor med namn, typ, datum och länk, uppdelade efter underlag', () => {
+	const html = page(IDS.x);
+	for (const expected of [
+		'Oberoende tester', 'Tillverkarens uppgifter', 'Fiktiva Testlabbet', 'Testlabb', 'Fiktiv AB', 'Tillverkare',
+		'href="https://fiktivt-testlabb.localhost/fiktivt-mobiltest"', 'Kontrollerad 1 oktober 2026',
+		'Researchbaserad bedömning', 'Uppdaterad ',
+	]) {
+		assert(html.includes(expected), expected);
+	}
+});
+
+test('flera källor per specifikation och område länkar var för sig till rätt källa', () => {
+	const html = page(IDS.x);
+	const sources = new Map(
+		[...html.matchAll(/<li id="(kalla-\d+)"[^>]*>([\s\S]*?)<\/li>/g)].map((m) => [m[1], m[2]]),
+	);
+	// Numren följer visningsordningen: oberoende tester först, sedan tillverkaren.
+	assert.deepEqual(
+		[...sources].map(([id, li]) => [id, li.match(/\[(\d+)\]/)![1], li.match(/<strong[^>]*>([^<]+)</)![1]]),
+		[
+			['kalla-1', '1', 'Fiktiva Testlabbet'],
+			['kalla-2', '2', 'Fiktiva Redaktionen'],
+			['kalla-3', '3', 'Fiktiv AB'],
+		],
+	);
+	// Varje synligt nummer pekar på ankaret med samma nummer.
+	for (const [, anchor, label] of html.matchAll(/href="#kalla-(\d+)"[^>]*>\[(\d+)\]/g)) assert.equal(anchor, label);
+	const refs = (from: string, to: string) => {
+		const part = html.slice(html.indexOf(from), html.indexOf(to, html.indexOf(from)));
+		return [...part.matchAll(/href="#(kalla-\d+)"/g)].map((m) => {
+			assert(sources.has(m[1]), m[1]);
+			return sources.get(m[1])!.match(/<strong[^>]*>([^<]+)</)![1];
+		});
+	};
+	const all = ['Fiktiv AB', 'Fiktiva Redaktionen', 'Fiktiva Testlabbet'];
+	assert.deepEqual(refs('>Skärmstorlek<', '</tr>').sort(), all);
+	assert.deepEqual(refs('>Kamera <', '</li>').sort(), all);
+	assert.deepEqual(refs('>Batteri <', '</li>'), ['Fiktiva Testlabbet']);
+	assert.deepEqual(refs('>Batterikapacitet<', '</tr>'), ['Fiktiv AB']);
+	assert.deepEqual(refs('>Vikt<', '</tr>'), ['Fiktiva Testlabbet']);
+	assert.deepEqual(refs('>Lagring<', '</tr>'), ['Fiktiv AB']); // varianttabellen
+});
+
+test('variantuppgifter visas en enda gång', () => {
+	const html = page(IDS.x);
+	assert.equal(html.match(/128 GB/g)!.length, 2); // rubriken "Variant: 128 GB" och värdet
+	assert(html.includes('Variant: 128 GB') && !html.includes('Varianter:'));
+	assert(!/>Lagring</.test(html.slice(0, html.indexOf('Variant: 128 GB'))));
+});
+
+test('otillräckligt underlag ger "Totalbetyg saknas" utan plats att fylla i', () => {
+	const html = page(IDS.y);
+	assert(html.includes('Totalbetyg saknas') && html.includes('Uppgift saknas'));
+	assert(!html.includes('data-gated') && !html.includes('Uppdaterad '));
+});
+
+test('produktlistan visar namn, bild och testtyp men inga betyg eller priser', () => {
+	const html = readFileSync(dist('produkter/mobiler/index.html'), 'utf8');
+	const list = html.slice(html.indexOf('id="mobiler"'), html.indexOf('id="eu-markning"'));
+	for (const expected of ['Fiktiv Exempelmobil X', `/media/produkter/${IDS.x}.png`, 'Researchbaserad bedömning']) {
+		assert(list.includes(expected), expected);
+	}
+	assert(!/Betyg|Totalbetyg|\bPris\b|\bkr\b|\d,\d/i.test(list.replace(/<[^>]+>/g, ' ')));
+});
+
+test('utkastbilder och avpublicerade bilder saknas och kan inte hämtas på direktadress', async () => {
+	const hidden = [IDS.draft, IDS.withdrawn];
+	const hashes = new Set(hidden.map((id) => sha(join(dir, 'src/product-images', `${id}.png`))));
+	for (const f of files()) assert(!hashes.has(sha(dist(f))), f);
+
+	const server = createServer((req, res) => {
+		const path = dist(req.url!);
+		if (existsSync(path) && statSync(path).isFile()) res.end(readFileSync(path));
+		else res.writeHead(404).end();
+	});
+	await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
+	const { port } = server.address() as { port: number };
+	const status = async (path: string) => (await fetch(`http://127.0.0.1:${port}${path}`)).status;
+	try {
+		assert.equal(await status(`/media/produkter/${IDS.x}.png`), 200);
+		for (const id of hidden) {
+			for (const path of [`/media/produkter/${id}.png`, `/images/${id}.png`, `/product-images/${id}.png`, `/src/product-images/${id}.png`]) {
+				assert.equal(await status(path), 404, path);
+			}
+		}
+	} finally {
+		server.close();
+	}
+});
+
+test('byggkontrollen godkänner bygget och stoppar en insmugglad bild eller ett ifyllt värde', () => {
+	const clean = check();
+	assert.equal(clean.status, 0, clean.stderr);
+	cpSync(join(dir, 'src/product-images', `${IDS.draft}.png`), dist('smyg.png'));
+	const file = dist(`produkter/mobiler/${IDS.x}/index.html`);
+	writeFileSync(file, page(IDS.x).replace(/(data-gated="total"[^>]*>)Visas inte/, '$17,7'));
+	const dirty = check();
+	assert.equal(dirty.status, 1);
+	assert.match(dirty.stderr, /smyg\.png: bild som inte får publiceras/);
+	assert.match(dirty.stderr, /prisberoende plats är ifylld/);
+});

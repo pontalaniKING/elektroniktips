@@ -1,7 +1,7 @@
 // Läser src/content/ från disk. Inget annat läses, så testdata i tests/ kan inte följa med.
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, sep } from 'node:path';
+import { basename, join, sep } from 'node:path';
 import { author, source } from '../schemas.ts';
 import * as schemas from './schemas.ts';
 import type { Catalog, CollectionName } from './types.ts';
@@ -34,7 +34,7 @@ function frontmatter(raw: string): unknown {
 
 export function loadCatalog(
 	contentDir: string,
-	publicDir = join(contentDir, '..', '..', 'public'),
+	imageDir = join(contentDir, '..', 'product-images'),
 ): { catalog: Catalog; errors: string[] } {
 	const errors: string[] = [];
 	const catalog = Object.fromEntries(
@@ -77,7 +77,7 @@ export function loadCatalog(
 	for (const product of catalog.products.values()) {
 		const src = product.image?.src;
 		if (!src) continue;
-		const file = join(publicDir, src);
+		const file = join(imageDir, basename(src));
 		if (existsSync(file) && statSync(file).isFile()) {
 			catalog.images.set(src, createHash('sha256').update(readFileSync(file)).digest('hex'));
 		}

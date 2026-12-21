@@ -27,8 +27,24 @@ export function findLeaks(files: { path: string; text: string }[], catalog: Cata
 	const allowed = new Set(visible.flatMap((item) => item.strings));
 	const hidden = textsOf(catalog).filter((item) => !names.has(item.what));
 
+	// Aldrig publikt, oavsett om posten det hör till syns.
+	const internal = [
+		...[...catalog.history.values()].map((r) => r.note).filter((n) => n !== 'Första publiceringen'),
+		...[...catalog.products.values()].flatMap((p) => p.revisionNote ?? []),
+		...[...catalog.withdrawals.values()].map((w) => w.reason),
+	];
+	/** Prisvärdhetens motivering beror på priset och får inte ligga i byggda filer. */
+	const gated = [...catalog.assessments.values()].flatMap((a) =>
+		a.areas.value.status === 'assessed' ? [a.areas.value.motivation] : [],
+	);
+
 	const errors: string[] = [];
 	for (const { path, text } of files) {
+		if (internal.some((s) => !allowed.has(s) && text.includes(s))) errors.push(`${path}: innehåller intern anteckning.`);
+		if (gated.some((s) => text.includes(s))) errors.push(`${path}: innehåller prisberoende text.`);
+		for (const [, content] of text.matchAll(/<(?:span|strong)\b[^>]*\sdata-gated="[^"]*"[^>]*>([^<]*)</g)) {
+			if (content !== 'Visas inte') errors.push(`${path}: en prisberoende plats är ifylld i det statiska bygget.`);
+		}
 		if (isTestData(text)) errors.push(`${path}: innehåller testdata.`);
 		for (const item of hidden) {
 			const inPath = item.segment !== undefined && path.split('/').includes(item.segment);
@@ -39,4 +55,17 @@ export function findLeaks(files: { path: string; text: string }[], catalog: Cata
 		}
 	}
 	return errors;
+}
+
+/** Produktbilder i bygget, på innehåll och adress: bara publika produkters bilder får finnas. */
+export function findImageLeaks(files: { path: string; sha256: string }[], catalog: Catalog): string[] {
+	const live = [...publicCatalog(catalog).products.values()].flatMap((p) => (p.image ? [p.image.src] : []));
+	const paths = new Set(live.map((src) => src.slice(1)));
+	const allowed = new Set(live.map((src) => catalog.images.get(src)));
+	const hidden = new Set([...catalog.images.values()].filter((sha) => !allowed.has(sha)));
+	return files.flatMap(({ path, sha256 }) =>
+		hidden.has(sha256) || (path.startsWith('media/') && !paths.has(path))
+			? [`${path}: bild som inte får publiceras.`]
+			: [],
+	);
 }

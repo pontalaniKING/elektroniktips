@@ -185,5 +185,5 @@ rejects('produkten som egen konkurrent', /egen konkurrent/, (_, a) => {
 	value(a).motivation += ` ${c.name}`;
 });
 rejects('saknad bildfil', /bildfilen .* finns inte/, (c) => {
-	product(c).image = { src: '/images/saknas.png', alt: 'a', rights: { holder: 'h', basis: 'b' } };
+	product(c).image = { src: '/media/produkter/saknas.png', alt: 'a', rights: { holder: 'h', basis: 'b' } };
 });

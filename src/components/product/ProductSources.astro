@@ -1,0 +1,42 @@
+---
+import { formatDate } from '../../i18n';
+import { EVIDENCE_GROUPS, type ProductView } from '../../lib/product-page';
+
+const { sources, ownTests } = Astro.props as {
+	sources: ProductView['sources'];
+	ownTests: NonNullable<ProductView['assessment']>['ownTests'];
+};
+const groups = Object.entries(EVIDENCE_GROUPS)
+	.map(([id, title]) => ({ title, items: sources.filter((s) => s.group === id) }))
+	.filter((g) => g.items.length);
+---
+
+{groups.map((group) => (
+	<>
+		<h3>{group.title}</h3>
+		<ul>
+			{group.items.map((s) => (
+				<li id={`kalla-${s.number}`}>
+					<span class="number">[{s.number}]</span> <strong>{s.publisher}</strong> ({s.sourceType}):{' '}
+					<a href={s.url} rel="noopener">{s.title}</a>. Kontrollerad {formatDate(new Date(s.checkedAt))}.
+				</li>
+			))}
+		</ul>
+	</>
+))}
+{ownTests.length > 0 && (
+	<>
+		<h3>Elektroniktips egna tester</h3>
+		<ul>
+			{ownTests.map((t) => <li><strong>{t.reference}</strong>: {t.method} Testare: {t.tester}. Period: {t.period}.</li>)}
+		</ul>
+	</>
+)}
+
+<style>
+	h3 { margin: 20px 0 8px; font-size: 17px; }
+	ul { margin: 0; padding: 0; list-style: none; font-size: 15px; }
+	li { margin-bottom: 10px; overflow-wrap: anywhere; }
+	li:target { background: var(--blue-soft); }
+	.number { color: var(--muted); }
+</style>

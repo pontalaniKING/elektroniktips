@@ -11,7 +11,7 @@ import type { Catalog } from '../../src/lib/data/types.ts';
 import { validateCatalog } from '../../src/lib/data/validate.ts';
 import { fictionalCatalog, TODAY } from './fixtures.ts';
 
-const SRC = '/images/produkter/test.png';
+const SRC = '/media/produkter/test.png';
 const root = mkdtempSync(join(tmpdir(), 'bild-'));
 after(() => rmSync(root, { recursive: true }));
 const sha = (text: string) => createHash('sha256').update(text).digest('hex');
@@ -26,10 +26,10 @@ function load(imageContent: string | null) {
 	mkdirSync(join(dir, 'content/products'), { recursive: true });
 	writeFileSync(join(dir, 'content/products/test-telefon.json'), JSON.stringify(product));
 	if (imageContent !== null) {
-		mkdirSync(join(dir, 'public/images/produkter'), { recursive: true });
-		writeFileSync(join(dir, 'public', SRC), imageContent);
+		mkdirSync(join(dir, 'product-images'), { recursive: true });
+		writeFileSync(join(dir, 'product-images/test.png'), imageContent);
 	}
-	return loadCatalog(join(dir, 'content'), join(dir, 'public'));
+	return loadCatalog(join(dir, 'content'), join(dir, 'product-images'));
 }
 
 function catalogWithImage(content: string) {
@@ -79,12 +79,12 @@ test('en bildfil som saknas stoppas', () => {
 	assert.match(validateCatalog(catalog, TODAY).errors.join(), /bildfilen .* finns inte/);
 });
 
-test('bildsökvägen måste vara en bildfil under /images/', () => {
+test('bildsökvägen måste vara en bildfil under /media/produkter/', () => {
 	const base = fictionalCatalog().products.get('test-telefon')!;
 	const parse = (src: string) =>
 		productSchema.safeParse({ ...base, image: { src, alt: 'a', rights: { holder: 'h', basis: 'b' } } }).success;
 	assert(parse(SRC));
-	for (const src of ['/images/../../x.png', '/images/x.txt', 'https://example.com/x.png', '/bilder/x.png']) {
+	for (const src of ['/media/produkter/../x.png', '/media/produkter/x.svg', 'https://example.com/x.png', '/images/x.png']) {
 		assert(!parse(src), src);
 	}
 });

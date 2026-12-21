@@ -6,6 +6,7 @@ import { testingType } from '../ers/testing-type.ts';
 import type { AreaId, Assessment, ErsModel, Evidence } from '../ers/types.ts';
 import { isRecorded } from './history.ts';
 import { isTestData } from './markers.ts';
+import { compact, slugify } from './slugs.ts';
 import type { AssessmentRecord, Catalog, VersionedKind } from './types.ts';
 import { isWithdrawn } from './withdrawals.ts';
 
@@ -15,8 +16,14 @@ const MODELS: Record<string, ErsModel> = { 'mobiler@ERS-1.0': smartphone10 };
 const PRICE_WARNING_DAYS = 50;
 const VERIFICATION_WARNING_DAYS = 180;
 
-/** Utgivartyper som inte kan räknas som oberoende. */
-const NOT_INDEPENDENT = ['manufacturer', 'retailer', 'leak'];
+/** Vilka utgivartyper som får styrka varje underlagstyp, så att läsaren aldrig vilseleds. */
+const ALLOWED_SOURCES: Record<string, string[]> = {
+	independent: ['test_lab', 'media', 'authority'],
+	manufacturer: ['manufacturer', 'official'],
+	authority: ['authority', 'official'],
+};
+/** Ett pris i fri text skulle ligga kvar i den statiska sidan efter 60 dagar. */
+const PRICE_IN_TEXT = /\d[\d\s.,]*\s?(kr\b|kronor|sek\b|:-)/i;
 
 /** Översätter en sparad bedömning till ERS-kärnans form. */
 export function toErsAssessment(record: AssessmentRecord, catalog: Catalog): Assessment {
@@ -76,19 +83,50 @@ export function validateCatalog(catalog: Catalog, today: string): { errors: stri
 	) => {
 		const source = sources.get(c.source);
 		if (!source) return void errors.push(`${where}: okänd källa ${c.source}.`);
-		if (c.evidenceType === 'independent' && NOT_INDEPENDENT.includes(source.type)) {
-			errors.push(`${where}: ${c.source} (${source.type}) kan inte vara en oberoende källa.`);
-		}
 		if (published && source.type === 'leak') errors.push(`${where}: läckor får inte styrka publicerade uppgifter.`);
+		else if (!ALLOWED_SOURCES[c.evidenceType].includes(source.type)) {
+			const what = c.evidenceType === 'independent' ? 'vara en oberoende källa' : `styrka underlagstypen ${c.evidenceType}`;
+			errors.push(`${where}: ${c.source} (${source.type}) kan inte ${what}.`);
+		}
 		if (c.checkedAt > latest) errors.push(`${where}: källan är kontrollerad efter ${latest}.`);
 	};
+
+	const staticText = (where: string, texts: unknown[]) => {
+		if (texts.some((t) => typeof t === 'string' && PRICE_IN_TEXT.test(t))) {
+			errors.push(`${where}: skriv inga priser i fri text. Priset visas bara ur prisnoteringen.`);
+		}
+	};
+
+	// Adresser: <varumärke>-<modell>, unika även när bara bindestreck eller skiljetecken skiljer.
+	const taken = new Map<string, string>();
+	const claim = (key: string, where: string) => {
+		const other = taken.get(key);
+		if (other && other !== where) errors.push(`${where}: dubblett av ${other}.`);
+		taken.set(key, where);
+	};
+	for (const [id, brand] of brands) claim(`brand:${compact(brand.name)}`, `brands/${id}`);
+	for (const [id, product] of products) {
+		const where = `products/${id}`;
+		claim(`address:${compact(id)}`, where);
+		claim(`model:${product.brand}:${compact(product.model)}`, where);
+		const expected = `${product.brand}-${slugify(product.model)}`;
+		// Efter publicering ligger adressen fast, även om modellnamnet rättas.
+		const locked = [...catalog.history.values()].some((r) => r.kind === 'products' && r.item === id);
+		if (locked ? !id.startsWith(`${product.brand}-`) : id !== expected) {
+			errors.push(`${where}: filnamnet ska vara ${expected}.json (varumärke och modell).`);
+		}
+	}
 
 	for (const [id, product] of products) {
 		const where = `products/${id}`;
 		approval(where, product);
+		if (product.status === 'published') {
+			const specs = [product, ...product.variants].flatMap((x) => x.specifications);
+			staticText(where, [product.name, product.image?.alt, ...specs.map((s) => s.value)]);
+		}
 		if (!brands.has(product.brand)) errors.push(`${where}: okänt varumärke ${product.brand}.`);
 		if (product.image && !catalog.images.has(product.image.src) && !isWithdrawn(catalog, 'products', id)) {
-			errors.push(`${where}: bildfilen ${product.image.src} finns inte i public/.`);
+			errors.push(`${where}: bildfilen ${product.image.src} finns inte i src/product-images/.`);
 		}
 		const category = categories.get(product.category);
 		if (!category) {
@@ -138,6 +176,15 @@ export function validateCatalog(catalog: Catalog, today: string): { errors: stri
 			errors.push(`${where}: lastVerified måste ligga mellan reviewDate och idag.`);
 		}
 
+		if (published) {
+			const texts = Object.entries(record.areas).flatMap(([areaId, area]) => {
+				if (area.status === 'not_evaluated') return [area.reason];
+				if (areaId === 'value') return [];
+				return [area.motivation, 'updatePromise' in area ? area.updatePromise : undefined];
+			});
+			staticText(where, [...texts, record.confidence.reason]);
+		}
+
 		const independent = new Set<string>();
 		for (const [areaId, area] of Object.entries(record.areas)) {
 			if (area.status !== 'assessed') continue;
@@ -167,6 +214,11 @@ export function validateCatalog(catalog: Catalog, today: string): { errors: stri
 			continue;
 		}
 
+		for (const w of catalog.withdrawals.values()) {
+			if (published && w.kind === 'prices' && w.item === record.priceRef && record.reviewDate > w.date) {
+				errors.push(`${where}: prisnoteringen ${record.priceRef} är avpublicerad ${w.date}.`);
+			}
+		}
 		const price = record.priceRef ? prices.get(record.priceRef) : undefined;
 		if (record.priceRef && !price) errors.push(`${where}: prisnoteringen ${record.priceRef} finns inte.`);
 		if (price) {
@@ -248,7 +300,8 @@ export function validateCatalog(catalog: Catalog, today: string): { errors: stri
 		const name = `${w.kind}/${w.item}`;
 		if (!authors.has(w.approvedBy)) errors.push(`${where}: okänd godkännare ${w.approvedBy}.`);
 		if (w.date > today) errors.push(`${where}: datumet ligger i framtiden.`);
-		if (catalog[w.kind].get(w.item)?.status !== 'published') errors.push(`${where}: ${name} är inte publicerad.`);
+		const published = w.kind === 'prices' ? prices.has(w.item) : catalog[w.kind].get(w.item)?.status === 'published';
+		if (!published) errors.push(`${where}: ${name} är inte publicerad.`);
 		if (withdrawn.has(name)) errors.push(`${where}: ${name} är redan avpublicerad.`);
 		withdrawn.add(name);
 	}

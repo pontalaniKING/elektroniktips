@@ -33,6 +33,8 @@ export const product = z
 		...localized,
 		...publication,
 		name: text,
+		/** Modellnamnet utan varumärke. Ger adressen <varumärke>-<modell>. */
+		model: text,
 		brand: slug,
 		category: slug,
 		/** Krävs när publicerade fakta ändras: vad som ändrades och varför. */
@@ -43,8 +45,8 @@ export const product = z
 			.default([]),
 		image: z
 			.object({
-				// Inga punkter i mappnamn, så sökvägen kan inte peka utanför public/images/.
-				src: z.string().regex(/^\/images\/([A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.(png|jpe?g|webp|avif|svg)$/),
+				// Filen ligger i src/product-images/ och byggs bara för publicerade produkter.
+				src: z.string().regex(/^\/media\/produkter\/[a-z0-9-]+\.(png|jpe?g|webp|avif)$/),
 				alt: text,
 				rights: z.object({ holder: text, basis: text }).strict(),
 			})
@@ -151,9 +153,9 @@ export const revision = z
 /** Avpublicering. Den avpublicerade filen ändras inte. */
 export const withdrawal = z
 	.object({
-		kind: z.enum([...versionedKind.options, 'assessments']),
-		/** Filnamnet utan ändelse. För bedömningar "produkt/ÅÅÅÅ-MM-DD". */
-		item: z.string().regex(/^[a-z0-9-]+(\/\d{4}-\d{2}-\d{2})?$/),
+		kind: z.enum([...versionedKind.options, 'assessments', 'prices']),
+		/** Filnamnet utan ändelse, för bedömningar "produkt/ÅÅÅÅ-MM-DD", för priser med "-butik" sist. */
+		item: z.string().regex(/^[a-z0-9-]+(\/\d{4}-\d{2}-\d{2}(-[a-z0-9-]+)?)?$/),
 		date: day,
 		approvedBy: slug,
 		reason: text,

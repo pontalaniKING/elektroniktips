@@ -1,0 +1,43 @@
+---
+import type { ProductView } from '../../lib/product-page';
+
+const { assessment } = Astro.props as { assessment: NonNullable<ProductView['assessment']> };
+const number = (score: number) => score.toLocaleString('sv-SE', { minimumFractionDigits: 1 });
+---
+
+<ul class="areas">
+	{assessment.areas.map((area) => (
+		<li>
+			<div class="head">
+				<h3>{area.label} <small>vikt {area.weight} %</small></h3>
+				{area.state === 'assessed' && <strong>{number(area.score)}</strong>}
+				{area.state === 'not_evaluated' && <strong>Ej utvärderat</strong>}
+				{area.state === 'gated' && <strong data-gated="value" data-nosnippet>Visas inte</strong>}
+			</div>
+			{area.state === 'not_evaluated' && area.reason && <p>{area.reason}</p>}
+			{area.state === 'assessed' && (
+				<>
+					<p>{area.motivation}</p>
+					{area.updatePromise && <p><b>Uppdateringslöfte:</b> {area.updatePromise}</p>}
+					<p class="basis">
+						Underlag:
+						{area.refs.map((n) => <a href={`#kalla-${n}`}>[{n}]</a>)}
+						{area.tests.map((t) => <span> eget test {t}</span>)}
+					</p>
+				</>
+			)}
+		</li>
+	))}
+</ul>
+
+<style>
+	.areas { margin: 0; padding: 0; list-style: none; }
+	li { padding: 18px 0; border-bottom: 1px solid var(--border); }
+	.head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+	h3 { margin: 0; font-size: 18px; }
+	small { color: var(--muted); font-size: 13px; font-weight: 400; }
+	.head strong { font-size: 20px; white-space: nowrap; }
+	p { margin: 8px 0 0; }
+	.basis { color: var(--muted); font-size: 14px; }
+	.basis a { margin-left: 4px; }
+</style>

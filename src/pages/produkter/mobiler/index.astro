@@ -1,6 +1,9 @@
 ---
 import CategoryLanding from '../../../components/CategoryLanding.astro';
+import ProductCard from '../../../components/product/ProductCard.astro';
 import SourceList from '../../../components/SourceList.astro';
+import { siteCatalog } from '../../../lib/data/site';
+import { productList } from '../../../lib/product-page';
 
 const features = [
 	{ icon: 'phone' as const, title: 'iPhone', description: 'Lär dig om Apples modeller, funktioner och skillnader.', link: '#valj-ratt' },
@@ -46,6 +49,8 @@ const products = [
 	{ icon: 'phone' as const, title: 'Bästa Android-mobil', description: 'Jämför Android-mobiler från olika tillverkare.' },
 	{ icon: 'camera' as const, title: 'Bästa kameramobil', description: 'Hitta mobiler med intressanta kamerafunktioner.' },
 ];
+
+const mobiles = productList(siteCatalog()); // visas bara när minst en mobil är publicerad
 ---
 
 <CategoryLanding
@@ -63,6 +68,18 @@ const products = [
 	checks={checks}
 	products={products}
 >
+	{mobiles.length > 0 && (
+		<section class="section" slot="extra" id="mobiler">
+			<div class="section-heading">
+				<span class="eyebrow">VÅRA PRODUKTSIDOR</span>
+				<h2>Mobiler vi har gått igenom</h2>
+			</div>
+			<div class="product-grid">
+				{mobiles.map((product) => <ProductCard product={product} />)}
+			</div>
+		</section>
+	)}
+
 	<section class="band" slot="extra" id="eu-markning">
 		<div class="section">
 			<div class="section-heading">
@@ -112,6 +129,7 @@ const products = [
 </CategoryLanding>
 
 <style>
+	.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 18px; }
 	.label-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; margin: 0; }
 	.label-grid > div { padding: 22px; border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--surface); }
 	dt { font-size: 18px; font-weight: 700; line-height: 1.3; }

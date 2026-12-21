@@ -35,7 +35,11 @@
 
 - Data ligger i `src/content/`, scheman i `src/lib/data/schemas.ts`, ERS-kod i `src/lib/ers/`.
 - Sidor läser produktdata via `src/lib/data/published.ts`, aldrig med `getCollection` eller `getEntry`.
-- Testdata ligger bara i `tests/` och är märkta som påhittade.
+- Testdata ligger bara i `tests/` och är märkta som påhittade. `npm run demo` bygger en tillfällig kopia med fiktiv data.
+- Produktfiler heter `<varumärke>-<modell>.json`. Adressen ändras aldrig efter publicering.
+- Produktsidor och listor får aldrig bygga in pris, prisvärdhet, totalbetyg eller interna anteckningar. Värdena märks `data-gated` och visar ”Visas inte”; `src/lib/price-gate.ts` avgör vad 2A-3b får fylla i.
+- Produktbilder ligger i `src/product-images/`, aldrig i `public/`.
+- Skriv inga priser i fri text.
 
 ## Development
 

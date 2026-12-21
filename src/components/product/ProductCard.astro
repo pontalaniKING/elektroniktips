@@ -1,0 +1,21 @@
+---
+import type { ProductView } from '../../lib/product-page';
+
+const { product } = Astro.props as { product: Pick<ProductView, 'url' | 'name' | 'image' | 'testing'> };
+---
+
+<a class="product" href={product.url}>
+	{product.image
+		? <img src={product.image.src} alt={product.image.alt} width="300" height="300" loading="lazy" />
+		: <span class="no-image">Bild saknas</span>}
+	<h3>{product.name}</h3>
+	<p>{product.testing}</p>
+</a>
+
+<style>
+	.product { display: block; padding: 18px; border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--surface); color: inherit; text-decoration: none; }
+	img, .no-image { width: 100%; height: auto; aspect-ratio: 1; max-height: 280px; object-fit: contain; }
+	.no-image { display: grid; place-items: center; color: var(--muted); background: var(--blue-soft); }
+	h3 { margin: 12px 0 4px; font-size: 18px; }
+	p { margin: 0; color: var(--muted); font-size: 14px; }
+</style>

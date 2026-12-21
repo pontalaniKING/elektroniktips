@@ -1,0 +1,13 @@
+---
+const { level, reason } = Astro.props as { level: string; reason: string };
+---
+
+<div class="confidence">
+	<p><strong>Underlagets tillförlitlighet: {level}</strong></p>
+	<p>{reason}</p>
+</div>
+
+<style>
+	.confidence { font-size: 15px; color: var(--muted); }
+	p { margin: 0 0 4px; }
+</style>

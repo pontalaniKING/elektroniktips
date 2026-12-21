@@ -1,0 +1,24 @@
+---
+// Totalbetyget beror på priset och finns därför aldrig i den byggda sidan.
+const { missing } = Astro.props as { missing: string[] };
+---
+
+<div class="total">
+	{missing.length ? (
+		<>
+			<strong>Totalbetyg saknas</strong>
+			<p>Underlaget räcker inte för: {missing.join(', ').toLowerCase()}.</p>
+		</>
+	) : (
+		<>
+			<strong>Totalbetyg: <span data-gated="total" data-nosnippet>Visas inte</span></strong>
+			<p>Betyg som beror på priset visas inte ännu.</p>
+		</>
+	)}
+</div>
+
+<style>
+	.total { padding: 22px; border: 1px solid var(--border); border-radius: var(--radius-m); }
+	strong { font-size: 22px; }
+	p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+</style>

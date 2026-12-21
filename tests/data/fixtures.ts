@@ -63,10 +63,11 @@ function assessment(): AssessmentRecord {
 
 /** En komplett och giltig katalog. Varje anrop ger en ny kopia. */
 export function fictionalCatalog(): Catalog {
-	const product = (name: string) => ({
+	const product = (name: string, model: string) => ({
 		...base,
 		name,
-		brand: 'test-marke',
+		model,
+		brand: 'test',
 		category: 'mobiler',
 		specifications: [{ key: 'weight', value: 1, citations: [citation('test-tillverkare', 'manufacturer')] }],
 		variants: [{ id: 'stor', name: 'Stor', specifications: [] }],
@@ -87,13 +88,13 @@ export function fictionalCatalog(): Catalog {
 			['test-lacka', source('PÅHITTAD läcka', 'leak')],
 			['test-butik', source('PÅHITTAD butik', 'retailer')],
 		]),
-		brands: new Map([['test-marke', { name: 'PÅHITTAT märke' }]]),
+		brands: new Map([['test', { name: 'PÅHITTAT märke' }]]),
 		categories: new Map([
 			['mobiler', { name: 'Mobiltelefoner', ersVersion: 'ERS-1.0', specTemplate: [{ key: 'weight', label: 'Vikt' }] }],
 		]),
 		products: new Map([
-			['test-telefon', product('PÅHITTAD telefon A')],
-			['test-telefon-2', product('PÅHITTAD telefon B')],
+			['test-telefon', product('PÅHITTAD telefon A', 'Telefon')],
+			['test-telefon-2', product('PÅHITTAD telefon B', 'Telefon 2')],
 		]),
 		history: new Map(),
 		withdrawals: new Map(),

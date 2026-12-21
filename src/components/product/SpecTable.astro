@@ -1,0 +1,29 @@
+---
+import type { ProductView } from '../../lib/product-page';
+
+const { rows, caption } = Astro.props as { rows: ProductView['specifications']; caption: string };
+---
+
+<table>
+	<caption>{caption}</caption>
+	<tbody>
+		{rows.map((row) => (
+			<tr>
+				<th scope="row">{row.label}</th>
+				<td>
+					{row.value ?? <span class="missing">Uppgift saknas</span>}
+					{row.refs.map((n) => <a href={`#kalla-${n}`} aria-label={`Källa ${n}`}>[{n}]</a>)}
+				</td>
+			</tr>
+		))}
+	</tbody>
+</table>
+
+<style>
+	table { width: 100%; margin-bottom: 24px; border-collapse: collapse; font-size: 15px; }
+	caption { padding-bottom: 8px; text-align: left; font-weight: 700; }
+	th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+	th { width: 45%; font-weight: 400; color: var(--muted); }
+	td a { margin-left: 5px; font-size: 13px; }
+	.missing { color: var(--muted); font-style: italic; }
+</style>

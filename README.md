@@ -12,6 +12,7 @@ Svensk konsumentportal för teknik, [elektroniktips.com](https://elektroniktips.
 | `npm test` | Kör testerna för ERS och datamodellen |
 | `npm run lock` | Sparar godkända versioner och låser dem, nya priser, bedömningar och avpubliceringar mot ändringar |
 | `npm run history` | Intern granskning av versioner och avpubliceringar |
+| `npm run demo` | Bygger en tillfällig kopia med fiktiv data för granskning |
 | `npm run check` | Kontrollerar bygget: länkar, ankare, titlar, demotext, omdirigeringar, testdata och utkast |
 
 ## Struktur
@@ -28,6 +29,8 @@ Svensk konsumentportal för teknik, [elektroniktips.com](https://elektroniktips.
 | `src/lib/data/` | Produktmodellen: scheman, validering, historiklås och utkastfilter |
 | `src/lib/ers/` | ERS-modeller och beräkning |
 | `src/content/` | Varumärken, kategorier, produkter, priser, bedömningar och redaktionellt innehåll |
+| `docs/DEVELOPMENT-ROADMAP.md` | Steg, status och krav |
+| `src/product-images/` | Produktbilder, byggs bara för publicerade produkter |
 | `docs/ers/` | Bedömningsanvisningar (utkast) |
 | `tests/` | Tester med påhittade testdata |
 | `src/i18n/` | Språkinställningar. Svenska är standard utan prefix |

@@ -38,7 +38,7 @@ export function publicCatalog(catalog: Catalog): Catalog {
 		...catalog,
 		...shown,
 		assessments,
-		prices: only(catalog.prices, (p) => visible(p.product)),
+		prices: only(catalog.prices, (p, id) => visible(p.product) && !isWithdrawn(catalog, 'prices', id)),
 		history: only(catalog.history, (r) => shown[r.kind].has(r.item)),
 		withdrawals: new Map(), // anledningar och godkännare är interna
 	};

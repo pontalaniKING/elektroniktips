@@ -1,7 +1,8 @@
 // Kontrollerar det färdiga bygget i dist/. Kör "npm run build" först.
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
-import { findLeaks } from '../src/lib/data/leaks.ts';
+import { findImageLeaks, findLeaks } from '../src/lib/data/leaks.ts';
 import { loadCatalog } from '../src/lib/data/load.ts';
 
 const root = process.argv[2] ?? 'dist';
@@ -78,7 +79,15 @@ if (isFile(join(root, '_redirects'))) {
 const texts = readdirSync(root, { recursive: true, encoding: 'utf8' })
 	.filter((f) => /\.(html|xml|json|js|txt|webmanifest)$/.test(f))
 	.map((f) => ({ path: f.split(sep).join('/'), text: readFileSync(join(root, f), 'utf8') }));
-errors.push(...findLeaks(texts, loadCatalog('src/content').catalog));
+const { catalog } = loadCatalog('src/content');
+errors.push(...findLeaks(texts, catalog));
+const binaries = readdirSync(root, { recursive: true, encoding: 'utf8' })
+	.filter((f) => isFile(join(root, f)))
+	.map((f) => ({
+		path: f.split(sep).join('/'),
+		sha256: createHash('sha256').update(readFileSync(join(root, f))).digest('hex'),
+	}));
+errors.push(...findImageLeaks(binaries, catalog));
 
 for (const error of errors) console.error(`Fel      ${error}`);
 console.log(`${files.length} sidor kontrollerade, ${errors.length} fel.`);

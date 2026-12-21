@@ -1,0 +1,17 @@
+---
+import type { TestingType } from '../../lib/ers/testing-type';
+import { TESTING_LABELS } from '../../lib/product-page';
+
+const { type } = Astro.props as { type: TestingType };
+const explanation = {
+	full: 'Vi har själva testat kamera, batteri, skärm, prestanda och användarvänlighet.',
+	partial: 'Vi har själva testat delar av mobilen. Resten bygger på angivna källor.',
+	research: 'Vi har inte testat mobilen själva. Bedömningen bygger på angivna källor.',
+}[type];
+---
+
+<p class="testing"><strong>{TESTING_LABELS[type]}.</strong> {explanation}</p>
+
+<style>
+	.testing { padding: 16px 20px; border-left: 4px solid var(--blue); border-radius: var(--radius-m); background: var(--blue-soft); }
+</style>

@@ -54,6 +54,7 @@ function productFacts(catalog: Catalog, id: string) {
 		});
 	return {
 		name: product.name,
+		model: product.model,
 		brand: catalog.brands.get(product.brand)?.name,
 		category: product.category,
 		specifications: specs(product.specifications),

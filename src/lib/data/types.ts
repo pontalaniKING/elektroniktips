@@ -24,5 +24,5 @@ export interface Catalog {
 
 export type CollectionName = Exclude<keyof Catalog, 'images'>;
 export type VersionedKind = 'products' | 'reviews' | 'comparisons' | 'guides';
-export type WithdrawalKind = VersionedKind | 'assessments';
+export type WithdrawalKind = VersionedKind | 'assessments' | 'prices';
 export type AssessmentRecord = z.infer<typeof schemas.assessment>;

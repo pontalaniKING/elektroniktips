@@ -82,7 +82,7 @@ test('ändrade fakta stoppar tills en ny version med anteckning är godkänd', (
 		['källans namn', (c) => (c.sources.get('test-tillverkare')!.publisher = 'PÅHITTAT namn')],
 		['källans typ', (c) => (c.sources.get('test-tillverkare')!.type = 'media')],
 		['enheten', (c) => (c.categories.get('mobiler')!.specTemplate[0].unit = 'kg')],
-		['varumärket', (c) => (c.brands.get('test-marke')!.name = 'PÅHITTAT annat')],
+		['varumärket', (c) => (c.brands.get('test')!.name = 'PÅHITTAT annat')],
 		['borttagen specifikation', (c) => (phone(c).specifications = [])],
 	];
 	for (const [what, change] of changes) {
