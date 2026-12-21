@@ -1,0 +1,21 @@
+{
+	"name": "Mobiltelefoner",
+	"ersVersion": "ERS-1.0",
+	"specTemplate": [
+		{ "key": "released", "label": "Lanserad" },
+		{ "key": "screen-size", "label": "Skärmstorlek", "unit": "tum" },
+		{ "key": "resolution", "label": "Upplösning", "unit": "pixlar" },
+		{ "key": "refresh-rate", "label": "Uppdateringsfrekvens", "unit": "Hz" },
+		{ "key": "chipset", "label": "Processor" },
+		{ "key": "ram", "label": "Arbetsminne", "unit": "GB" },
+		{ "key": "storage", "label": "Lagring", "unit": "GB" },
+		{ "key": "main-camera", "label": "Huvudkamera", "unit": "MP" },
+		{ "key": "battery-capacity", "label": "Batterikapacitet", "unit": "mAh" },
+		{ "key": "wired-charging", "label": "Trådladdning", "unit": "W" },
+		{ "key": "wireless-charging", "label": "Trådlös laddning" },
+		{ "key": "water-resistance", "label": "Kapslingsklass" },
+		{ "key": "weight", "label": "Vikt", "unit": "g" },
+		{ "key": "operating-system", "label": "Operativsystem" },
+		{ "key": "update-years", "label": "Utlovade uppdateringar", "unit": "år" }
+	]
+}

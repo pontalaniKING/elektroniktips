@@ -4,11 +4,38 @@
 - Gör ingen commit, push, merge eller deploy utan uttryckligt godkännande.
 - Hitta inte på priser, specifikationer, betyg eller tillgänglighet. Skriv "Uppgift saknas".
 - Ge aldrig intryck av att en produkt är fysiskt testad om den inte är det.
-- Bygg inget betygssystem (ERS) förrän specifikationen är levererad.
+- Betyg följer den godkända specifikationen ERS 1.0, se nedan.
 - Sajten körs som en Cloudflare Worker (statiska filer), inte Pages. Ändra inte `name` i `wrangler.jsonc` och lägg inte till `routes`.
 - Använd inga emojier som bilder. Använd `Icon.astro` eller illustrationerna i `public/images/kategorier/`.
 - Använd variablerna i `src/styles/global.css` i stället för egna färger och typsnitt.
-- Kör `npm run build` och `npm run check` efter ändringar.
+- Kör `npm test`, `npm run build` och `npm run check` efter ändringar.
+
+## ERS 1.0 (godkänd)
+
+- Skala 1,0–10,0. Etiketter: 9,0–10 Exceptionell, 8,0–8,9 Mycket bra, 7,0–7,9 Bra, 6,0–6,9 Godkänd, 5,0–5,9 Genomsnittlig, 3,0–4,9 Svag, 1,0–2,9 Mycket svag.
+- Smartphones: kamera 15, batteri 15, skärm 15, prestanda 15, mjukvara 15, byggkvalitet 10, användarvänlighet 5, prisvärdhet 10 (%). Varje kategori får egna versionerade modeller. Ändra aldrig en publicerad modell.
+- Delbetyg har högst två decimaler. Bara totalen avrundas (en decimal, halva uppåt).
+- Saknar ett område underlag: "Ej utvärderat" och inget totalbetyg. Vikterna räknas aldrig om.
+- Tillverkaruppgifter räcker inte ensamma för något av områdena kamera, batteri, skärm, prestanda, mjukvara, byggkvalitet eller användarvänlighet. Mjukvarans uppdateringslöfte motiveras skilt från kvaliteten.
+- Område 1–7 jämförs med hela den svenska mobilmarknaden oavsett pris. Priset påverkar bara prisvärdhet.
+- Prisvärdhet får vara researchbaserad men kräver komplett prisnotering (högst 60 dagar gammal), produktunderlag från annan källa än priskällan, minst 4 övriga bedömda områden, minst 2 namngivna konkurrenter och prisklass (under 3 000, 3 000–5 999, 6 000–9 999, från 10 000 kr). Priset ensamt räcker aldrig.
+- Fullständigt fysiskt testad kräver egna tester av kamera, batteri, skärm, prestanda och användarvänlighet. Annars delvis testad eller researchbaserad.
+- Konfidens (High, Medium, Low) sätts redaktionellt med motivering utifrån kvalitet, oberoende, aktualitet, täckning, samstämmighet och egna tester. Koden varnar bara.
+- Varje betyg visas med bedömningsdatum, ERS-version och upplysningen i `assessmentNotice()`.
+- Historiska priser, publicerade bedömningar, godkända versioner av produkter och texter (`src/content/history/`) och avpubliceringar (`src/content/withdrawals/`) ändras aldrig. Ändrat publicerat innehåll, även en utbytt bildfil, kräver ny `revisionNote` och `npm run lock`.
+- Avpublicera genom en ny post i `src/content/withdrawals/`. Radera inte filen och gör den inte till utkast. Posten kräver `approvedBy`, datum och anledning; skapa den bara efter uttryckligt godkännande. Intern historik: `npm run history`.
+- Konkurrenter i en prisvärdhetsbedömning anges med namn, prisklass, `verifiedBy` och `verifiedAt`. En människa ska ha kontrollerat klassen. Skriv inga konkurrentpriser.
+- Ett betyg finns bara i den centrala bedömningen. Recensioner, jämförelser och guider får inga egna.
+- Affiliateuppgifter hålls helt utanför produktdata och ERS.
+- Inga ERS-betyg i strukturerade data i Phase 2A.
+- Publicering kräver mänskligt godkännande (`approvedBy`). Sätt aldrig `status: published` eller `approvedBy`, och kör inte `npm run lock`, utan uttryckligt godkännande.
+- Bedömningsanvisningarna i `docs/ers/` är utkast tills de har godkänts. Sätt inga riktiga betyg innan dess.
+
+## Produktdata
+
+- Data ligger i `src/content/`, scheman i `src/lib/data/schemas.ts`, ERS-kod i `src/lib/ers/`.
+- Sidor läser produktdata via `src/lib/data/published.ts`, aldrig med `getCollection` eller `getEntry`.
+- Testdata ligger bara i `tests/` och är märkta som påhittade.
 
 ## Development
 

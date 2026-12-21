@@ -8,8 +8,11 @@ Svensk konsumentportal för teknik, [elektroniktips.com](https://elektroniktips.
 | :-- | :-- |
 | `npm install` | Installerar beroenden |
 | `npm run dev` | Startar lokal server på `localhost:4321` |
-| `npm run build` | Bygger webbplatsen till `dist/` |
-| `npm run check` | Kontrollerar bygget: länkar, ankare, titlar, demotext och omdirigeringar |
+| `npm run build` | Validerar produktdata och bygger webbplatsen till `dist/` |
+| `npm test` | Kör testerna för ERS och datamodellen |
+| `npm run lock` | Sparar godkända versioner och låser dem, nya priser, bedömningar och avpubliceringar mot ändringar |
+| `npm run history` | Intern granskning av versioner och avpubliceringar |
+| `npm run check` | Kontrollerar bygget: länkar, ankare, titlar, demotext, omdirigeringar, testdata och utkast |
 
 ## Struktur
 
@@ -22,6 +25,11 @@ Svensk konsumentportal för teknik, [elektroniktips.com](https://elektroniktips.
 | `src/components/Icon.astro` | Lokala linjeikoner. Inga emojier som bilder |
 | `public/images/kategorier/` | Egna kategoriillustrationer (SVG) |
 | `src/lib/schemas.ts` | Modeller för skribenter, källor och språk |
+| `src/lib/data/` | Produktmodellen: scheman, validering, historiklås och utkastfilter |
+| `src/lib/ers/` | ERS-modeller och beräkning |
+| `src/content/` | Varumärken, kategorier, produkter, priser, bedömningar och redaktionellt innehåll |
+| `docs/ers/` | Bedömningsanvisningar (utkast) |
+| `tests/` | Tester med påhittade testdata |
 | `src/i18n/` | Språkinställningar. Svenska är standard utan prefix |
 | `public/_redirects` | Omdirigeringar i Cloudflare |
 | `wrangler.jsonc` | Inställningar för bygge och publicering i Cloudflare |
@@ -40,4 +48,4 @@ Innan `develop` slås ihop med `master` första gången, kontrollera i panelen:
 
 ## Arbetssätt
 
-Arbeta på `develop`, aldrig direkt på `master`. Kör `npm run build` och `npm run check` före granskning.
+Arbeta på `develop`, aldrig direkt på `master`. Kör `npm test`, `npm run build` och `npm run check` före granskning.
