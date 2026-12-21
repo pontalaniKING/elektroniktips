@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { findImageLeaks, findLeaks } from '../src/lib/data/leaks.ts';
 import { loadCatalog } from '../src/lib/data/load.ts';
+import { findGatedDataErrors } from '../src/lib/gated-data.ts';
 
 const root = process.argv[2] ?? 'dist';
 if (!existsSync(join(root, 'index.html'))) {
@@ -88,6 +89,8 @@ const binaries = readdirSync(root, { recursive: true, encoding: 'utf8' })
 		sha256: createHash('sha256').update(readFileSync(join(root, f))).digest('hex'),
 	}));
 errors.push(...findImageLeaks(binaries, catalog));
+const gatedFile = 'worker/generated/gated-data.json';
+errors.push(...findGatedDataErrors(isFile(gatedFile) ? readFileSync(gatedFile, 'utf8') : null, catalog));
 
 for (const error of errors) console.error(`Fel      ${error}`);
 console.log(`${files.length} sidor kontrollerade, ${errors.length} fel.`);

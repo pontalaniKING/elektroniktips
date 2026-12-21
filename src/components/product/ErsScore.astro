@@ -12,7 +12,7 @@ const { missing } = Astro.props as { missing: string[] };
 	) : (
 		<>
 			<strong>Totalbetyg: <span data-gated="total" data-nosnippet>Visas inte</span></strong>
-			<p>Betyg som beror på priset visas inte ännu.</p>
+			<p>Totalbetyget beror på priset och visas bara när priskontrollen är högst 60 dagar gammal.</p>
 		</>
 	)}
 </div>

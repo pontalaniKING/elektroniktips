@@ -1,7 +1,9 @@
 <div class="price">
 	<strong>Pris: <span data-gated="price" data-nosnippet>Visas inte</span></strong>
+	<div data-detail="price" data-nosnippet hidden></div>
 </div>
 
 <style>
 	.price { margin-top: 12px; padding: 16px 22px; border: 1px solid var(--border); border-radius: var(--radius-m); }
+	.price [data-detail] :global(p) { margin: 6px 0 0; font-size: 15px; overflow-wrap: anywhere; }
 </style>

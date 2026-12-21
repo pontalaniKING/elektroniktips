@@ -154,7 +154,9 @@ export function validateCatalog(catalog: Catalog, today: string): { errors: stri
 		const [folder, file] = id.split('/');
 		const product = products.get(price.product);
 		if (!product) errors.push(`${where}: okänd produkt ${price.product}.`);
-		else if (price.variant && !product.variants.some((v) => v.id === price.variant)) {
+		else if (!price.variant) {
+			errors.push(`${where}: variant saknas. Ange vilken av produktens varianter priset gäller.`);
+		} else if (!product.variants.some((v) => v.id === price.variant)) {
 			errors.push(`${where}: okänd variant ${price.variant}.`);
 		}
 		if (folder !== price.product || !file.startsWith(`${price.verifiedAt}-`)) {

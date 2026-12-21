@@ -142,6 +142,7 @@ export async function buildDemo(): Promise<string> {
 	});
 	run('scripts/validate-data.ts', '--lock');
 	run('scripts/validate-data.ts');
+	run('scripts/generate-gated-data.ts');
 	run('node_modules/astro/bin/astro.mjs', 'build');
 	return dir;
 }

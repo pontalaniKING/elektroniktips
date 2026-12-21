@@ -45,6 +45,9 @@ export function findLeaks(files: { path: string; text: string }[], catalog: Cata
 		for (const [, content] of text.matchAll(/<(?:span|strong)\b[^>]*\sdata-gated="[^"]*"[^>]*>([^<]*)</g)) {
 			if (content !== 'Visas inte') errors.push(`${path}: en prisberoende plats är ifylld i det statiska bygget.`);
 		}
+		for (const [, content] of text.matchAll(/<div\b[^>]*\sdata-detail="[^"]*"[^>]*>([\s\S]*?)<\/div>/g)) {
+			if (content.trim() !== '') errors.push(`${path}: en prisberoende plats är ifylld i det statiska bygget.`);
+		}
 		if (isTestData(text)) errors.push(`${path}: innehåller testdata.`);
 		for (const item of hidden) {
 			const inPath = item.segment !== undefined && path.split('/').includes(item.segment);

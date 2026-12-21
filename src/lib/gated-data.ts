@@ -26,6 +26,18 @@ export function gatedData(catalog: Catalog, today: string): { data: GatedData; w
 	return { data: { version: 1, generated: today, products }, withheld };
 }
 
+/** Kontrollerar att den skrivna filen är exakt den som publicerat innehåll ger. */
+export function findGatedDataErrors(json: string | null, catalog: Catalog): string[] {
+	if (json === null) return ['Datafilen till Workern saknas. Kör "npm run build".'];
+	try {
+		const { generated } = JSON.parse(json) as GatedData;
+		if (json === serializeGatedData(gatedData(catalog, generated).data)) return [];
+	} catch (error) {
+		return [`Datafilen till Workern godkänns inte: ${(error as Error).message}`];
+	}
+	return ['Datafilen till Workern stämmer inte med det publicerade innehållet.'];
+}
+
 /** Sista spärren innan filen skrivs: testdata får aldrig nå en riktig Worker. */
 export function serializeGatedData(data: GatedData): string {
 	const json = JSON.stringify(data, null, '\t') + '\n';

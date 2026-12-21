@@ -96,7 +96,8 @@ test('variantuppgifter visas en enda gång', () => {
 test('otillräckligt underlag ger "Totalbetyg saknas" utan plats att fylla i', () => {
 	const html = page(IDS.y);
 	assert(html.includes('Totalbetyg saknas') && html.includes('Uppgift saknas'));
-	assert(!html.includes('data-gated') && !html.includes('Uppdaterad '));
+	const markup = html.replace(/<script[\s\S]*?<\/script>/g, ''); // skriptet nämner platsernas namn
+	assert(!markup.includes('data-gated') && !markup.includes('Uppdaterad '));
 });
 
 test('produktlistan visar namn, bild och testtyp men inga betyg eller priser', () => {
@@ -143,4 +144,20 @@ test('byggkontrollen godkänner bygget och stoppar en insmugglad bild eller ett 
 	assert.equal(dirty.status, 1);
 	assert.match(dirty.stderr, /smyg\.png: bild som inte får publiceras/);
 	assert.match(dirty.stderr, /prisberoende plats är ifylld/);
+});
+
+test('byggkontrollen stoppar en ändrad eller saknad datafil och en ifylld detaljruta', () => {
+	const data = join(dir, 'worker/generated/gated-data.json');
+	const original = readFileSync(data, 'utf8');
+	writeFileSync(data, JSON.stringify({ ...JSON.parse(original), products: { smyg: {} } }));
+	assert.match(check().stderr, /stämmer inte med det publicerade innehållet/);
+	rmSync(data);
+	assert.match(check().stderr, /Datafilen till Workern saknas/);
+	writeFileSync(data, original);
+	const file = dist(`produkter/mobiler/${IDS.x}/index.html`);
+	const before = page(IDS.x);
+	const filled = before.replace(/(<div[^>]*data-detail="price"[^>]*>)/, '$1smyg');
+	assert.notEqual(filled, before);
+	writeFileSync(file, filled);
+	assert.match(check().stderr, /prisberoende plats är ifylld/);
 });

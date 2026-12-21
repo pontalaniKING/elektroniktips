@@ -50,6 +50,8 @@ rejects('okänd källa', /okänd källa/, (c) => (product(c).specifications[0].c
 rejects('läcka som källa', /läckor/, (c) => (product(c).specifications[0].citations[0].source = 'test-lacka'));
 rejects('dubbla varianter', /samma id/, (c) => product(c).variants.push(product(c).variants[0]));
 rejects('pris för okänd variant', /okänd variant/, (c) => (c.prices.get(PRICE)!.variant = 'liten'));
+rejects('pris utan variant', /variant saknas/, (c) => delete c.prices.get(PRICE)!.variant);
+rejects('pris på en produkt utan varianter', /okänd variant/, (c) => (c.products.get('test-telefon')!.variants = []));
 rejects('pris i fel mapp eller med fel datum', /ska ligga som/, (c) => (c.prices.get(PRICE)!.verifiedAt = '2026-09-30'));
 rejects('pris från framtiden', /framtiden/, (c) => (c.prices.get(PRICE)!.verifiedAt = '2026-10-03'));
 rejects('bedömning med fel filnamn', /ska ligga som/, (_, a) => (a.reviewDate = '2026-09-30'));

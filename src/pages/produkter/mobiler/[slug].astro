@@ -27,7 +27,7 @@ const { assessment } = view;
 	title={`${view.name} – specifikationer och bedömning | Elektroniktips`}
 	description={`${view.name}: specifikationer, bedömning och källor.`}
 >
-	<article class="section product-page">
+	<article class="section product-page" data-product={Astro.params.slug}>
 		<nav class="breadcrumb" aria-label="Brödsmulor">
 			<a href="/">Hem</a><span aria-hidden="true">/</span>
 			<a href="/produkter/">Produkter</a><span aria-hidden="true">/</span>
@@ -84,6 +84,11 @@ const { assessment } = view;
 		)}
 	</article>
 </BaseLayout>
+
+<script>
+	import { start } from '../../../lib/gated-client';
+	start(document, window);
+</script>
 
 <style>
 	.product-page { max-width: 820px; padding-top: 35px; }

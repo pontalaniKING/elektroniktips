@@ -14,6 +14,7 @@ const number = (score: number) => score.toLocaleString('sv-SE', { minimumFractio
 				{area.state === 'not_evaluated' && <strong>Ej utvärderat</strong>}
 				{area.state === 'gated' && <strong data-gated="value" data-nosnippet>Visas inte</strong>}
 			</div>
+			{area.state === 'gated' && <div data-detail="value" data-nosnippet hidden />}
 			{area.state === 'not_evaluated' && area.reason && <p>{area.reason}</p>}
 			{area.state === 'assessed' && (
 				<>
@@ -40,4 +41,6 @@ const number = (score: number) => score.toLocaleString('sv-SE', { minimumFractio
 	p { margin: 8px 0 0; }
 	.basis { color: var(--muted); font-size: 14px; }
 	.basis a { margin-left: 4px; }
+	[data-detail] { overflow-wrap: anywhere; }
+	[data-detail] :global(ul) { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
 </style>
