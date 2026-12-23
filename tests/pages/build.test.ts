@@ -103,7 +103,7 @@ test('otillräckligt underlag ger "Totalbetyg saknas" utan plats att fylla i', (
 test('produktlistan visar namn, bild och testtyp men inga betyg eller priser', () => {
 	const html = readFileSync(dist('produkter/mobiler/index.html'), 'utf8');
 	const list = html.slice(html.indexOf('id="mobiler"'), html.indexOf('id="eu-markning"'));
-	for (const expected of ['>Exempelmodell X</h3>', `/media/produkter/${IDS.x}.webp`, 'Researchbaserad bedömning']) {
+	for (const expected of ['>Fiktiv</span>', '>Exempelmodell X</h3>', `/media/produkter/${IDS.x}.webp`, 'Researchbaserad bedömning']) {
 		assert(list.includes(expected), expected);
 	}
 	assert(!/Betyg|Totalbetyg|\bPris\b|\bkr\b|\d,\d/i.test(list.replace(/<[^>]+>/g, ' ')));
@@ -139,6 +139,35 @@ test('utkastbilder och avpublicerade bilder saknas och kan inte hämtas på dire
 	}
 });
 
+test('ett utkast med ett kortare namn blockerar inte de publicerade mobilerna', () => {
+	const draft = JSON.parse(readFileSync(join(dir, `src/content/products/${IDS.x}.json`), 'utf8'));
+	delete draft.image;
+	const file = join(dir, 'src/content/products/fiktiv-exempelmodell.json');
+	writeFileSync(file, JSON.stringify({ ...draft, name: 'Exempelmodell', model: 'Exempelmodell', status: 'draft' }));
+	try {
+		const result = check();
+		assert.equal(result.status, 0, result.stderr);
+	} finally {
+		rmSync(file);
+	}
+});
+
+test('ett utkast från ett annat märke med samma namn blockerar inte den publicerade mobilen', () => {
+	const product = JSON.parse(readFileSync(join(dir, `src/content/products/${IDS.x}.json`), 'utf8'));
+	delete product.image;
+	const brand = join(dir, 'src/content/brands/annat.json');
+	const draft = join(dir, 'src/content/products/annat-exempelmodell-x.json');
+	writeFileSync(brand, JSON.stringify({ name: 'Annat' }));
+	writeFileSync(draft, JSON.stringify({ ...product, brand: 'annat', status: 'draft' }));
+	try {
+		const result = check();
+		assert.equal(result.status, 0, result.stderr);
+	} finally {
+		rmSync(brand);
+		rmSync(draft);
+	}
+});
+
 test('byggkontrollen godkänner bygget och stoppar en insmugglad bild eller ett ifyllt värde', () => {
 	const clean = check();
 	assert.equal(clean.status, 0, clean.stderr);
@@ -165,4 +194,32 @@ test('byggkontrollen stoppar en ändrad eller saknad datafil och en ifylld detal
 	assert.notEqual(filled, before);
 	writeFileSync(file, filled);
 	assert.match(check().stderr, /prisberoende plats är ifylld/);
+});
+
+test('mobil utan produktbild visar den neutrala illustrationen, på kort och produktsida', () => {
+	const src = '/images/illustrationer/smartfon.svg';
+	assert(existsSync(dist(src)));
+	const list = readFileSync(dist('produkter/mobiler/index.html'), 'utf8');
+	const cards = [...list.matchAll(/<a[^>]*class="product"[^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0]);
+	const card = (id: string) => cards.find((c) => c.includes(`/produkter/mobiler/${id}/`))!;
+	for (const html of [card(IDS.y), page(IDS.y)]) {
+		assert(html.includes(`src="${src}"`) && html.includes('alt="Neutral illustration av en mobil"'));
+		assert(!html.includes('<figcaption'));
+	}
+	for (const html of [card(IDS.x), page(IDS.x)]) {
+		assert(html.includes(`/media/produkter/${IDS.x}.webp`) && !html.includes(src));
+		// Angivelsen följer med bilden. Övriga rättighetsuppgifter stannar i produktfilen.
+		assert(html.includes('Fiktiv bildangivelse') && !html.includes('Egen illustration'));
+	}
+	// Kategoribilden är oförändrad och illustrationen används bara i korten.
+	const outsideCards = cards.reduce((html, c) => html.replace(c, ''), list);
+	assert(outsideCards.includes('/images/kategorier/mobiler.svg') && !outsideCards.includes(src));
+});
+
+test('märket visas en gång för sig, och sidtiteln har hela namnet', () => {
+	const html = page(IDS.x);
+	assert(/<h1[^>]*>Exempelmodell X<\/h1>/.test(html) && /class="eyebrow"[^>]*>Fiktiv</.test(html));
+	assert(html.includes('<title>Fiktiv Exempelmodell X – specifikationer'));
+	const list = readFileSync(dist('produkter/mobiler/index.html'), 'utf8');
+	assert(!/<h3[^>]*>Fiktiv /.test(list));
 });

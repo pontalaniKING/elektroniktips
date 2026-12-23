@@ -10,6 +10,7 @@ import TestingTypeNotice from '../../../components/product/TestingTypeNotice.ast
 import { formatDate } from '../../../i18n';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { siteCatalog } from '../../../lib/data/site';
+import ProductImage from '../../../components/product/ProductImage.astro';
 import { productView, type ProductView } from '../../../lib/product-page';
 
 export const getStaticPaths = (() => {
@@ -24,8 +25,8 @@ const { assessment } = view;
 ---
 
 <BaseLayout
-	title={`${view.name} – specifikationer och bedömning | Elektroniktips`}
-	description={`${view.name}: specifikationer, bedömning och källor.`}
+	title={`${view.fullName} – specifikationer och bedömning | Elektroniktips`}
+	description={`${view.fullName}: specifikationer, bedömning och källor.`}
 >
 	<article class="section product-page" data-product={Astro.params.slug}>
 		<nav class="breadcrumb" aria-label="Brödsmulor">
@@ -35,13 +36,15 @@ const { assessment } = view;
 			<span>{view.name}</span>
 		</nav>
 		<header>
-			<span class="eyebrow">{view.brand}</span>
+			{view.brand && <span class="eyebrow">{view.brand}</span>}
 			<h1>{view.name}</h1>
 			{view.updated && <p class="updated">Uppdaterad {formatDate(new Date(view.updated))}</p>}
 		</header>
 
 		<div class="top">
-			{view.image && <img src={view.image.src} alt={view.image.alt} width="400" height="400" />}
+			<div class="media">
+				<ProductImage image={view.image} />
+			</div>
 			<div>
 				{assessment ? (
 					<>
@@ -95,11 +98,9 @@ const { assessment } = view;
 	h1 { margin: 8px 0; font-size: clamp(30px, 6vw, 44px); letter-spacing: -1px; overflow-wrap: anywhere; }
 	.updated, .notice { color: var(--muted); font-size: 14px; }
 	.top { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; align-items: start; margin: 22px 0 10px; }
-	.top img { width: 100%; height: auto; }
-	.top > div:only-child { grid-column: 1 / -1; }
 	section { margin-top: 42px; }
 	@media (max-width: 600px) {
 		.top { grid-template-columns: 1fr; }
-		.top img { max-width: 260px; margin: 0 auto; }
+		.media { width: 100%; max-width: 260px; margin: 0 auto; }
 	}
 </style>

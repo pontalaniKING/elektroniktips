@@ -186,6 +186,16 @@ rejects('produkten som egen konkurrent', /egen konkurrent/, (_, a) => {
 	c.name = 'PÅHITTAD telefon A';
 	value(a).motivation += ` ${c.name}`;
 });
+rejects('produkten som egen konkurrent, angiven med märket', /egen konkurrent/, (c, a) => {
+	const competitor = value(a).competitors[0];
+	competitor.name = `${c.brands.get('test')!.name} ${product(c).name}`;
+	value(a).motivation += ` ${competitor.name}`;
+});
+rejects('produkten som egen konkurrent, med andra versaler och bindestreck', /egen konkurrent/, (c, a) => {
+	const competitor = value(a).competitors[0];
+	competitor.name = product(c).name.toUpperCase().replaceAll(' ', '-');
+	value(a).motivation += ` ${competitor.name}`;
+});
 rejects('saknad bildfil', /bildfilen .* finns inte/, (c) => {
 	product(c).image = { src: '/media/produkter/saknas.png', alt: 'a', rights: { holder: 'h', basis: 'b' } };
 });

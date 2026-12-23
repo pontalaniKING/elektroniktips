@@ -9,6 +9,8 @@ import { isTestData } from './markers.ts';
 import { compact, slugify } from './slugs.ts';
 import type { AssessmentRecord, Catalog, VersionedKind } from './types.ts';
 import { isWithdrawn } from './withdrawals.ts';
+import { fullName } from '../product-name.ts';
+import { nameKey } from './product-mentions.ts';
 
 /** Vilken modell som gäller för en kategori och ERS-version. */
 const MODELS: Record<string, ErsModel> = { 'mobiler@ERS-1.0': smartphone10 };
@@ -278,7 +280,10 @@ export function validateCatalog(catalog: Catalog, today: string): { errors: stri
 				if (checked.state !== 'current') {
 					errors.push(`${where}: value: kontrollen av ${c.name} gällde inte på bedömningsdagen.`);
 				}
-				if (c.name.trim().toLowerCase() === product.name.trim().toLowerCase()) {
+				// Konkurrenten får inte vara produkten själv, med eller utan märket framför.
+				const brand = brands.get(product.brand)?.name ?? '';
+				const own = [product.name, fullName(brand, product.name)].map(nameKey);
+				if (own.includes(nameKey(c.name))) {
 					errors.push(`${where}: value: produkten kan inte vara sin egen konkurrent.`);
 				}
 			}

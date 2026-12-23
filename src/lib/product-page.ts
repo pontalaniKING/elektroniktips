@@ -6,6 +6,7 @@ import { getCurrentAssessment, assessmentNotice, publicCatalog } from './data/pu
 import { productPath } from './data/slugs.ts';
 import type { Catalog } from './data/types.ts';
 import { toErsAssessment } from './data/validate.ts';
+import { brandLabel, fullName } from './product-name.ts';
 
 export const TESTING_LABELS: Record<TestingType, string> = {
 	full: 'Fullständigt fysiskt testad',
@@ -44,20 +45,26 @@ const testingTypeOf = (live: Catalog, id: string) => {
 	return record ? testingType(toErsAssessment(record, live)) : undefined;
 };
 
+/** Det enda om bilden som når sidan. Av rättighetsuppgifterna följer bara angivelsen med. */
+const publicImage = ({ image }: NonNullable<ReturnType<Catalog['products']['get']>>) =>
+	image && { src: image.src, alt: image.alt, credit: image.rights.credit };
+
 const card = (live: Catalog, id: string) => {
 	const product = live.products.get(id)!;
 	const type = testingTypeOf(live, id);
 	return {
 		url: productPath(id),
+		brand: brandLabel(live.brands.get(product.brand)!.name, product.name),
 		name: product.name,
-		image: product.image && { src: product.image.src, alt: product.image.alt },
+		fullName: fullName(live.brands.get(product.brand)!.name, product.name),
+		image: publicImage(product),
 		testing: type ? TESTING_LABELS[type] : 'Ännu inte bedömd',
 	};
 };
 
 export function productList(catalog: Catalog) {
 	const live = publicCatalog(catalog);
-	return [...live.products.keys()].map((id) => card(live, id)).sort((a, b) => a.name.localeCompare(b.name, 'sv'));
+	return [...live.products.keys()].map((id) => card(live, id)).sort((a, b) => a.fullName.localeCompare(b.fullName, 'sv'));
 }
 
 /** Null för utkast, avpublicerade och okända produkter. */
@@ -177,7 +184,6 @@ export function productView(catalog: Catalog, id: string) {
 
 	return {
 		...card(live, id),
-		brand: live.brands.get(product.brand)!.name,
 		/** Bara datumet, aldrig ändringsanteckningen. */
 		updated: latest && latest.revision > 1 ? latest.recordedAt : undefined,
 		specifications,
