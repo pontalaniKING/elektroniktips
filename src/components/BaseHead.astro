@@ -1,8 +1,6 @@
 ---
 import '../styles/global.css';
-import type { ImageMetadata } from 'astro';
-import { Font, getImage } from 'astro:assets';
-import shareImage from '../assets/images/elektronik-hero.png';
+import { Font } from 'astro:assets';
 import { SITE_NAME } from '../consts';
 import { localeMeta, type Locale } from '../i18n';
 
@@ -10,13 +8,13 @@ interface Props {
 	title: string;
 	description: string;
 	locale: Locale;
-	image?: ImageMetadata;
+	/** En färdig bild på 1200 × 630 i public/, listad i src/config/site-images.json. */
+	image?: string;
 	noindex?: boolean;
 }
 
-const { title, description, locale, image = shareImage, noindex = false } = Astro.props;
+const { title, description, locale, image = '/images/start/hero-delning.jpg', noindex = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const share = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 78 });
 ---
 
 <meta charset="utf-8" />
@@ -38,7 +36,7 @@ const share = await getImage({ src: image, width: 1200, height: 630, fit: 'cover
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(share.src, Astro.site)} />
+<meta property="og:image" content={new URL(image, Astro.site)} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />

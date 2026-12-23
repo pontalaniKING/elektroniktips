@@ -7,6 +7,7 @@
 - Betyg följer den godkända specifikationen ERS 1.0, se nedan.
 - Sajten körs som en Cloudflare Worker (statiska filer), inte Pages. Ändra inte `name` i `wrangler.jsonc` och lägg inte till `routes`.
 - Använd inga emojier som bilder. Använd `Icon.astro` eller illustrationerna i `public/images/kategorier/`.
+- En mobil utan godkänd produktbild visar den egna illustrationen via `ProductImage.astro`. Beskär aldrig en produktbild.
 - Använd variablerna i `src/styles/global.css` i stället för egna färger och typsnitt.
 - Kör `npm test`, `npm run build` och `npm run check` efter ändringar.
 
@@ -37,9 +38,13 @@
 - Sidor läser produktdata via `src/lib/data/published.ts`, aldrig med `getCollection` eller `getEntry`.
 - Testdata ligger bara i `tests/` och är märkta som påhittade. `npm run demo` bygger en tillfällig kopia med fiktiv data.
 - Produktfiler heter `<varumärke>-<modell>.json`. Adressen ändras aldrig efter publicering.
+- `name` skrivs utan märket (Apple / iPhone 15), se `src/lib/product-name.ts`.
+- Den neutrala mobilillustrationen är standard. Hämta eller lägg inte in riktiga produktbilder utan separat beslut.
 - Produktsidor och listor får aldrig bygga in pris, prisvärdhet, totalbetyg eller interna anteckningar. Värdena märks `data-gated` och visar ”Visas inte”; `src/lib/price-gate.ts` avgör vad 2A-3b får fylla i.
 - Produktbilder ligger i `src/product-images/`, aldrig i `public/`.
 - Skriv inga priser i fri text.
+- Recensioner, jämförelser och guider har en enklare läckagekontroll än produkter. Skärp den innan de
+  första sidorna byggs, se `docs/DEVELOPMENT-ROADMAP.md`.
 
 ## Development
 
@@ -63,3 +68,11 @@ Consult these guides before working on related tasks:
 - [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+
+## Bildfiler i bygget
+
+- En ny sajtbild (inte produktbild) listas i `src/config/site-images.json` med SHA-256, användning, källa och rättighetsstatus. Reglerna står i `src/lib/data/site-images.ts`.
+- Skriv inte `egen`, `licens` eller `ai-genererad` utan underlag. `confirmedBy` fylls bara i när en människa har bekräftat ursprunget.
+- Startsidans fotorealistiska bild behålls. Illustrationerna är reservbilder och ersätter den inte.
+- Använd inte `<Image>`, `<Picture>` eller `getImage` från `astro:assets`, och importera inga bilder. Spara färdiga varianter i stället.
+- Listan får aldrig användas för produktbilder, och bildskyddet får inte stängas av för att få ett bygge att gå igenom.

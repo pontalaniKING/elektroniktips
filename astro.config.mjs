@@ -4,6 +4,7 @@
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
+import { imageGuard } from './src/lib/data/dist-images.ts';
 
 // https://astro.build/config
 export default defineConfig({
@@ -14,7 +15,8 @@ export default defineConfig({
 		locales: ['sv', 'en'],
 		routing: { prefixDefaultLocale: false },
 	},
-	integrations: [mdx(), sitemap()],
+	// Bildskyddet ska vara sist, så att det ser allt som hamnat i dist/.
+	integrations: [mdx(), sitemap(), imageGuard()],
 	fonts: [
 		{
 			provider: fontProviders.local(),

@@ -1,6 +1,4 @@
 ---
-import { Picture } from 'astro:assets';
-import heroImage from '../assets/images/elektronik-hero.png';
 import { categories } from '../config/navigation';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -26,16 +24,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
 
       <div class="hero-visual home-visual">
-        <Picture
-          src={heroImage}
-          alt="Laptop, mobil, hörlurar, powerbank och andra teknikprodukter på ett ljust skrivbord"
-          formats={['avif', 'webp']}
-          fallbackFormat="jpg"
-          widths={[480, 800, 1200]}
-          sizes="(max-width: 850px) 100vw, 560px"
-          loading="eager"
-          fetchpriority="high"
-        />
+        {/* Färdiga filer: bygget skapar aldrig egna bildfiler. Se src/config/site-images.json. */}
+        <picture>
+          <source type="image/avif" srcset="/images/start/hero-480.avif 480w, /images/start/hero-800.avif 800w, /images/start/hero-1200.avif 1200w" sizes="(max-width: 850px) 100vw, 560px" />
+          <source type="image/webp" srcset="/images/start/hero-480.webp 480w, /images/start/hero-800.webp 800w, /images/start/hero-1200.webp 1200w" sizes="(max-width: 850px) 100vw, 560px" />
+          <img
+            src="/images/start/hero-original.jpg"
+            srcset="/images/start/hero-480.jpg 480w, /images/start/hero-800.jpg 800w, /images/start/hero-1200.jpg 1200w"
+            sizes="(max-width: 850px) 100vw, 560px"
+            alt="Laptop, mobil, hörlurar, powerbank och andra teknikprodukter på ett ljust skrivbord"
+            width="1672"
+            height="941"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
         <div class="image-note">
           <span class="note-check" aria-hidden="true">✓</span>
           <span><strong>Smartare köp</strong><small>Kunskap före köp</small></span>

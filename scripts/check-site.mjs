@@ -2,8 +2,10 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { findUnapprovedFiles, textFiles } from '../src/lib/data/dist-images.ts';
 import { findImageLeaks, findLeaks } from '../src/lib/data/leaks.ts';
 import { loadCatalog } from '../src/lib/data/load.ts';
+import { findProductLookalikes } from '../src/lib/data/site-images.ts';
 import { findGatedDataErrors } from '../src/lib/gated-data.ts';
 
 const root = process.argv[2] ?? 'dist';
@@ -77,9 +79,7 @@ if (isFile(join(root, '_redirects'))) {
 }
 
 // Testdata och utkast får aldrig följa med i bygget.
-const texts = readdirSync(root, { recursive: true, encoding: 'utf8' })
-	.filter((f) => /\.(html|xml|json|js|txt|webmanifest)$/.test(f))
-	.map((f) => ({ path: f.split(sep).join('/'), text: readFileSync(join(root, f), 'utf8') }));
+const texts = textFiles(root);
 const { catalog } = loadCatalog('src/content');
 errors.push(...findLeaks(texts, catalog));
 const binaries = readdirSync(root, { recursive: true, encoding: 'utf8' })
@@ -89,6 +89,7 @@ const binaries = readdirSync(root, { recursive: true, encoding: 'utf8' })
 		sha256: createHash('sha256').update(readFileSync(join(root, f))).digest('hex'),
 	}));
 errors.push(...findImageLeaks(binaries, catalog));
+errors.push(...findUnapprovedFiles(root, '.'), ...(await findProductLookalikes('.')));
 const gatedFile = 'worker/generated/gated-data.json';
 errors.push(...findGatedDataErrors(isFile(gatedFile) ? readFileSync(gatedFile, 'utf8') : null, catalog));
 

@@ -1,0 +1,244 @@
+[
+	{
+		"file": "public/favicon.ico",
+		"sha256": "a4d4ee302ef5bcacec18e0e40c00888dbc86536b2671cb4ec243db6106956871",
+		"use": "ikon",
+		"source": "Ritad för Elektroniktips (Git: 448b9fd, 2026-12-21).",
+		"rights": {
+			"status": "egen",
+			"basis": "Egen ikon."
+		}
+	},
+	{
+		"file": "public/favicon.svg",
+		"sha256": "974d97ba4d147b2e7f0287edb3c81cd8d4cc6988e9963b20b885d935fbc8da7e",
+		"use": "ikon",
+		"source": "Ritad för Elektroniktips (Git: 448b9fd, 2026-12-21).",
+		"rights": {
+			"status": "egen",
+			"basis": "Egen ikon."
+		}
+	},
+	{
+		"file": "public/images/illustrationer/smartfon.svg",
+		"sha256": "32ee8ad1b92fc3ea143ff6a2b1b7ce44aaa4ae5350d320d51fa349f3a4d00872",
+		"use": "reservbild",
+		"source": "Ritad för Elektroniktips, godkänd 2026-12-22 (src/assets/illustrationer/README.md).",
+		"rights": {
+			"status": "egen",
+			"basis": "Egen illustration."
+		}
+	},
+	{
+		"file": "public/images/kategorier/datorer.svg",
+		"sha256": "78313ffa7b1981533d0d3e63eb5e220a8660efca41e2e252fcd712691da9a012",
+		"use": "kategori",
+		"source": "Ritad för Elektroniktips (Git: 448b9fd, 2026-12-21).",
+		"rights": {
+			"status": "egen",
+			"basis": "Egen illustration."
+		}
+	},
+	{
+		"file": "public/images/kategorier/laddare.svg",
+		"sha256": "5e992b283a3f7bf0d3a9ebb6a29ef2cf457d4c9518344e5417888be97fb8afdd",
+		"use": "kategori",
+		"source": "Ritad för Elektroniktips (Git: 448b9fd, 2026-12-21).",
+		"rights": {
+			"status": "egen",
+			"basis": "Egen illustration."
+		}
+	},
+	{
+		"file": "public/images/kategorier/mobiler.svg",
+		"sha256": "913a8aef25f4282548b66f6f48c991812caa036e454b23280177ccea81b02b67",
+		"use": "kategori",
+		"source": "Ritad för Elektroniktips (Git: 448b9fd, 2026-12-21).",
+		"rights": {
+			"status": "egen",
+			"basis": "Egen illustration."
+		}
+	},
+	{
+		"file": "public/images/kategorier/mobiltillbehor.svg",
+		"sha256": "7ac19042164a57d5bb276cf4d002cc3be86da777ec93781cec63f2b638269776",
+		"use": "kategori",
+		"source": "Ritad för Elektroniktips (Git: 448b9fd, 2026-12-21).",
+		"rights": {
+			"status": "egen",
+			"basis": "Egen illustration."
+		}
+	},
+	{
+		"file": "public/images/kategorier/powerbanks.svg",
+		"sha256": "cfa7d16594638c7f80e9690e8c634e724c5d0368b0c5f8500b1261ec73333db5",
+		"use": "kategori",
+		"source": "Ritad för Elektroniktips (Git: 448b9fd, 2026-12-21).",
+		"rights": {
+			"status": "egen",
+			"basis": "Egen illustration."
+		}
+	},
+	{
+		"file": "public/images/kategorier/smarta-hem.svg",
+		"sha256": "6ee56e73a0892ac822d82560d762f97bb632918645323da883bb37ba8fc43a7c",
+		"use": "kategori",
+		"source": "Ritad för Elektroniktips (Git: 448b9fd, 2026-12-21).",
+		"rights": {
+			"status": "egen",
+			"basis": "Egen illustration."
+		}
+	},
+	{
+		"file": "public/images/start/hero-1200.avif",
+		"sha256": "a0e1165b6f93875dc786ba6db30664035a4796a72b720732fa9147be22a3e4fe",
+		"use": "startsida",
+		"source": "AI-genererad. Filens metadata (C2PA) anger ChatGPT som bildmodell och 2026-12-02 som datum; signaturen har inte verifierats kryptografiskt. Variant av src/assets/images/elektronik-hero.png.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
+		"file": "public/images/start/hero-1200.jpg",
+		"sha256": "429664c83c6101535ce1cd65058c79ca3b98c9c062f7e7c17ee8cb73a868872f",
+		"use": "startsida",
+		"source": "AI-genererad. Filens metadata (C2PA) anger ChatGPT som bildmodell och 2026-12-02 som datum; signaturen har inte verifierats kryptografiskt. Variant av src/assets/images/elektronik-hero.png.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
+		"file": "public/images/start/hero-1200.webp",
+		"sha256": "eed6ba71b71cb6219d94d1175a88109ea74dbcc4e135d8fb1d6d241093f41446",
+		"use": "startsida",
+		"source": "AI-genererad. Filens metadata (C2PA) anger ChatGPT som bildmodell och 2026-12-02 som datum; signaturen har inte verifierats kryptografiskt. Variant av src/assets/images/elektronik-hero.png.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
+		"file": "public/images/start/hero-480.avif",
+		"sha256": "8eb7641ea9ce02f6419cc472d9a2451aa0b657d43057391b5ee5b1b2d01fb7da",
+		"use": "startsida",
+		"source": "AI-genererad. Filens metadata (C2PA) anger ChatGPT som bildmodell och 2026-12-02 som datum; signaturen har inte verifierats kryptografiskt. Variant av src/assets/images/elektronik-hero.png.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
+		"file": "public/images/start/hero-480.jpg",
+		"sha256": "486987143cb0580d93fd61e7b1790c1f0deaf0fa7e42650d39cbf7091fa22b95",
+		"use": "startsida",
+		"source": "AI-genererad. Filens metadata (C2PA) anger ChatGPT som bildmodell och 2026-12-02 som datum; signaturen har inte verifierats kryptografiskt. Variant av src/assets/images/elektronik-hero.png.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
+		"file": "public/images/start/hero-480.webp",
+		"sha256": "205e37c65c51a870581b84eefee654b0b4bb33c8b679c8ac6e2489939ae212e6",
+		"use": "startsida",
+		"source": "AI-genererad. Filens metadata (C2PA) anger ChatGPT som bildmodell och 2026-12-02 som datum; signaturen har inte verifierats kryptografiskt. Variant av src/assets/images/elektronik-hero.png.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
+		"file": "public/images/start/hero-800.avif",
+		"sha256": "ad2640e13839ba1b951f9a0067a489f2427f4718d349454e089edbb4486afacf",
+		"use": "startsida",
+		"source": "AI-genererad. Filens metadata (C2PA) anger ChatGPT som bildmodell och 2026-12-02 som datum; signaturen har inte verifierats kryptografiskt. Variant av src/assets/images/elektronik-hero.png.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
+		"file": "public/images/start/hero-800.jpg",
+		"sha256": "0334b255942695e1d51512b9e943669ee59c5e9acfd46bef50cfc45430a34d08",
+		"use": "startsida",
+		"source": "AI-genererad. Filens metadata (C2PA) anger ChatGPT som bildmodell och 2026-12-02 som datum; signaturen har inte verifierats kryptografiskt. Variant av src/assets/images/elektronik-hero.png.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
+		"file": "public/images/start/hero-800.webp",
+		"sha256": "e0e5cb21a184aa06c524339f33687688f14f3b6f618cd1193974f3e9a25ad5c8",
+		"use": "startsida",
+		"source": "AI-genererad. Filens metadata (C2PA) anger ChatGPT som bildmodell och 2026-12-02 som datum; signaturen har inte verifierats kryptografiskt. Variant av src/assets/images/elektronik-hero.png.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
+		"file": "public/images/start/hero-delning.jpg",
+		"sha256": "e2e933fcba9197c980ac11fb611e956c508b4e8fa05072a0a6c54fd8ea90e993",
+		"use": "startsida",
+		"source": "AI-genererad. Filens metadata (C2PA) anger ChatGPT som bildmodell och 2026-12-02 som datum; signaturen har inte verifierats kryptografiskt. Variant av src/assets/images/elektronik-hero.png.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
+		"file": "public/images/start/hero-original.jpg",
+		"sha256": "9ecf5b9f32cd88f3739a7622bc93a38969d3c21ce0ae6fd798e92b81605ced42",
+		"use": "startsida",
+		"source": "AI-genererad. Filens metadata (C2PA) anger ChatGPT som bildmodell och 2026-12-02 som datum; signaturen har inte verifierats kryptografiskt. Variant av src/assets/images/elektronik-hero.png.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
+		"file": "src/assets/fonts/atkinson-bold.woff",
+		"sha256": "f0de8ccb0af6e50fd1b51d50d5032c6824adc0f1b435345919fca1d9b72b3623",
+		"use": "typsnitt",
+		"source": "Atkinson Hyperlegible 1.002 från Braille Institute.",
+		"rights": {
+			"status": "licens",
+			"basis": "Licenstexten i filen: fri även kommersiellt, utan ändringar av typsnittet."
+		}
+	},
+	{
+		"file": "src/assets/fonts/atkinson-regular.woff",
+		"sha256": "b51d2e16226a56e304ab9ba67d22f504afc5bdceab1caefe386063a26ee4bc0b",
+		"use": "typsnitt",
+		"source": "Atkinson Hyperlegible 1.002 från Braille Institute.",
+		"rights": {
+			"status": "licens",
+			"basis": "Licenstexten i filen: fri även kommersiellt, utan ändringar av typsnittet."
+		}
+	}
+]
