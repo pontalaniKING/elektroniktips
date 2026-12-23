@@ -6,6 +6,7 @@
 - Ge aldrig intryck av att en produkt är fysiskt testad om den inte är det.
 - Betyg följer den godkända specifikationen ERS 1.0, se nedan.
 - Sajten körs som en Cloudflare Worker (statiska filer), inte Pages. Ändra inte `name` i `wrangler.jsonc` och lägg inte till `routes`.
+- Ändra inte Wrangler-versionen utan medvetet beslut, se `README.md`.
 - Använd inga emojier som bilder. Använd `Icon.astro` eller illustrationerna i `public/images/kategorier/`.
 - En mobil utan godkänd produktbild visar den egna illustrationen via `ProductImage.astro`. Beskär aldrig en produktbild.
 - Använd variablerna i `src/styles/global.css` i stället för egna färger och typsnitt.

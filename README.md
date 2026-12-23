@@ -49,6 +49,16 @@ Innan `develop` slås ihop med `master` första gången, kontrollera i panelen:
 2. Workern har inga variabler, hemligheter eller bindningar som sajten behöver. En helt statisk Worker använder inga.
 3. Byggkommandot är `npm run build` och produktionsgrenen är `master`.
 
+## Wrangler
+
+Wrangler är låst till 4.177.0 i `package.json`. Uppdatera bara medvetet, i en egen commit:
+
+1. Läs versionsnyheterna och kör `npm install --save-dev --save-exact wrangler@<version>`.
+2. Kör `npm ci`, `npm test`, `npm run build`, `npm run check`, typkontroll och `npx --no -- wrangler versions upload --dry-run`.
+3. Pusha till `develop` och kontrollera versionen i Cloudflares bygglogg före merge.
+
+Se över versionen i början av varje fas, och direkt vid en säkerhetsvarning.
+
 ## Arbetssätt
 
 Arbeta på `develop`, aldrig direkt på `master`. Kör `npm test`, `npm run build` och `npm run check` före granskning.
