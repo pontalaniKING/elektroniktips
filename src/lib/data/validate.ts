@@ -25,6 +25,9 @@ const ALLOWED_SOURCES: Record<string, string[]> = {
 /** Ett pris i fri text skulle ligga kvar i den statiska sidan efter 60 dagar. */
 const PRICE_IN_TEXT = /\d[\d\s.,]*\s?(kr\b|kronor|sek\b|:-)/i;
 
+/** Produktbilder är kvadratiska WebP med denna sida. */
+const IMAGE_SIZE = 800;
+
 /** Översätter en sparad bedömning till ERS-kärnans form. */
 export function toErsAssessment(record: AssessmentRecord, catalog: Catalog): Assessment {
 	const areas: Assessment['areas'] = {};
@@ -49,6 +52,34 @@ export function toErsAssessment(record: AssessmentRecord, catalog: Catalog): Ass
 }
 
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+
+type ProductRecord = Catalog['products'] extends Map<string, infer P> ? P : never;
+
+/** Krav på bilden till en publik produkt: dokumenterad rätt, format och mått. */
+export function imageErrors(catalog: Catalog, where: string, image: ProductRecord['image'], today: string): string[] {
+	const errors: string[] = [];
+	if (!image) return errors;
+	const { rights } = image;
+	const missing: (keyof typeof rights)[] = (['type', 'verifiedBy', 'verifiedAt', 'allowCrop'] as const).filter(
+		(k) => rights[k] === undefined,
+	);
+	if (rights.type === 'licens') missing.push(...(['sourceUrl', 'termsUrl'] as const).filter((k) => !rights[k]));
+	if (rights.type === 'tillstand' && !rights.reference) missing.push('reference');
+	if (missing.length) errors.push(`${where}: bildrätten är inte dokumenterad. Saknas: ${missing.join(', ')}.`);
+	if (rights.verifiedBy && !catalog.authors.has(rights.verifiedBy)) {
+		errors.push(`${where}: bildrätten är kontrollerad av en okänd person ${rights.verifiedBy}.`);
+	}
+	if (rights.verifiedAt && rights.verifiedAt > today) {
+		errors.push(`${where}: bildrättens kontrolldatum ligger i framtiden.`);
+	}
+	if (!catalog.images.has(image.src)) return errors; // saknad fil har ett eget fel
+	const size = catalog.imageSizes.get(image.src);
+	if (!image.src.endsWith('.webp') || !size) errors.push(`${where}: bilden ska vara en WebP-fil.`);
+	else if (size.width !== IMAGE_SIZE || size.height !== IMAGE_SIZE) {
+		errors.push(`${where}: bilden ska vara ${IMAGE_SIZE} × ${IMAGE_SIZE} px, inte ${size.width} × ${size.height}.`);
+	}
+	return errors;
+}
 
 export function validateCatalog(catalog: Catalog, today: string): { errors: string[]; warnings: string[] } {
 	const errors: string[] = [];
@@ -122,7 +153,8 @@ export function validateCatalog(catalog: Catalog, today: string): { errors: stri
 		approval(where, product);
 		if (product.status === 'published') {
 			const specs = [product, ...product.variants].flatMap((x) => x.specifications);
-			staticText(where, [product.name, product.image?.alt, ...specs.map((s) => s.value)]);
+			staticText(where, [product.name, product.image?.alt, product.image?.rights.credit, ...specs.map((s) => s.value)]);
+			if (!isWithdrawn(catalog, 'products', id)) errors.push(...imageErrors(catalog, where, product.image, today));
 		}
 		if (!brands.has(product.brand)) errors.push(`${where}: okänt varumärke ${product.brand}.`);
 		if (product.image && !catalog.images.has(product.image.src) && !isWithdrawn(catalog, 'products', id)) {

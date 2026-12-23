@@ -5,6 +5,7 @@ import { basename, join, sep } from 'node:path';
 import { author, source } from '../schemas.ts';
 import * as schemas from './schemas.ts';
 import type { Catalog, CollectionName } from './types.ts';
+import { webpSize } from './webp.ts';
 
 const COLLECTIONS = {
 	authors: { schema: author, ext: '.json', depth: 1 },
@@ -74,12 +75,16 @@ export function loadCatalog(
 		}
 	}
 	catalog.images = new Map();
+	catalog.imageSizes = new Map();
 	for (const product of catalog.products.values()) {
 		const src = product.image?.src;
 		if (!src) continue;
 		const file = join(imageDir, basename(src));
 		if (existsSync(file) && statSync(file).isFile()) {
-			catalog.images.set(src, createHash('sha256').update(readFileSync(file)).digest('hex'));
+			const content = readFileSync(file);
+			catalog.images.set(src, createHash('sha256').update(content).digest('hex'));
+			const size = webpSize(content);
+			if (size) catalog.imageSizes.set(src, size);
 		}
 	}
 	return { catalog, errors };

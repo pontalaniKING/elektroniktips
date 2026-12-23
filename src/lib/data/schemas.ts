@@ -48,7 +48,30 @@ export const product = z
 				// Filen ligger i src/product-images/ och byggs bara för publicerade produkter.
 				src: z.string().regex(/^\/media\/produkter\/[a-z0-9-]+\.(png|jpe?g|webp|avif)$/),
 				alt: text,
-				rights: z.object({ holder: text, basis: text }).strict(),
+				/**
+				 * Underlaget för att få använda bilden. Publicering kräver att det är ifyllt,
+				 * se validate.ts. Allt här hamnar i det publika repot: spara inga brev eller avtal.
+				 */
+				rights: z
+					.object({
+						holder: text,
+						basis: text,
+						type: z.enum(['licens', 'tillstand', 'egen']).optional(),
+						/** Sidan där bilden hämtades. */
+						sourceUrl: webUrl.optional(),
+						/** Sidan med licensvillkoren. */
+						termsUrl: webUrl.optional(),
+						/** Hänvisning till ett skriftligt tillstånd som sparas utanför repot. */
+						reference: text.optional(),
+						/** Den person (en skribent) som har kontrollerat rätten, och när. */
+						verifiedBy: slug.optional(),
+						verifiedAt: day.optional(),
+						/** Angivelse som villkoren kräver, till exempel fotograf eller källa. */
+						credit: text.optional(),
+						/** Får bilden beskäras eller ändras? */
+						allowCrop: z.boolean().optional(),
+					})
+					.strict(),
 			})
 			.strict()
 			.optional(),

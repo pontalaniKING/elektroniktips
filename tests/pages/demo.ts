@@ -29,11 +29,13 @@ export const SECRETS = {
 };
 
 const PRODUCTS = {
-	x: { id: 'fiktiv-exempelmobil-x', model: 'Exempelmobil X', color: '#3867c8' },
-	y: { id: 'fiktiv-exempelmobil-y', model: 'Exempelmobil Y', color: '#2f8f6b' },
-	draft: { id: 'fiktiv-utkastmobil', model: 'Utkastmobil', color: '#b5532f' },
-	withdrawn: { id: 'fiktiv-avpublicerad', model: 'Avpublicerad', color: '#7a4fa3' },
+	x: { id: 'fiktiv-exempelmodell-x', model: 'Exempelmodell X', color: '#3867c8', file: 'fiktiv-exempelmodell-x' },
+	y: { id: 'fiktiv-exempelmodell-y', model: 'Exempelmodell Y', color: '#2f8f6b', file: 'fiktiv-exempelmodell-y' },
+	draft: { id: 'fiktiv-utkastmodell-z', model: 'Utkastmodell Z', color: '#b5532f', file: 'bild-1' },
+	withdrawn: { id: 'fiktiv-avpublicerad-modell-w', model: 'Avpublicerad modell W', color: '#7a4fa3', file: 'bild-2' },
 };
+/** Utkastets och den avpublicerades bilder har filnamn som inte säger något om produkten. */
+export const HIDDEN_IMAGES = [PRODUCTS.draft.file, PRODUCTS.withdrawn.file];
 export const IDS = Object.fromEntries(Object.entries(PRODUCTS).map(([k, p]) => [k, p.id])) as Record<keyof typeof PRODUCTS, string>;
 
 const json = (dir: string, path: string, data: unknown) => {
@@ -43,7 +45,7 @@ const json = (dir: string, path: string, data: unknown) => {
 
 const product = (model: string, image: string, weight: number | null) => ({
 	...ok,
-	name: `Fiktiv ${model}`,
+	name: model,
 	model,
 	brand: 'fiktiv',
 	category: 'mobiler',
@@ -53,7 +55,11 @@ const product = (model: string, image: string, weight: number | null) => ({
 		{ key: 'weight', value: weight, citations: weight === null ? [] : [lab] },
 	],
 	variants: [{ id: 'gb128', name: '128 GB', specifications: [{ key: 'storage', value: 128, citations: [maker] }] }],
-	image: { src: `/media/produkter/${image}.png`, alt: `Illustration av Fiktiv ${model}`, rights: { holder: 'Demo', basis: 'Egen illustration' } },
+	image: {
+		src: `/media/produkter/${image}.webp`,
+		alt: `Illustration av Fiktiv ${model}`,
+		rights: { holder: 'Demo', basis: 'Egen illustration', type: 'egen', verifiedBy: 'demo', verifiedAt: '2026-10-01', allowCrop: false, credit: 'Fiktiv bildangivelse' },
+	},
 });
 
 function assessment(productId: string, scores: Record<string, number | null>) {
@@ -96,7 +102,7 @@ function assessment(productId: string, scores: Record<string, number | null>) {
 }
 
 /** Kopierar projektet, fyller i demokatalogen, godkänner och bygger. Returnerar mappen. */
-export async function buildDemo(): Promise<string> {
+export async function buildDemo({ images = true } = {}): Promise<string> {
 	const dir = mkdtempSync(join(tmpdir(), 'demo-'));
 	for (const path of ['src', 'public', 'scripts', 'package.json', 'astro.config.mjs', 'tsconfig.json']) {
 		cpSync(join(repo, path), join(dir, path), { recursive: true });
@@ -114,10 +120,19 @@ export async function buildDemo(): Promise<string> {
 		content(`sources/${id}`, { publisher, type, homepage: `https://${id}.localhost/` });
 	}
 	mkdirSync(join(dir, 'src/product-images'), { recursive: true });
+	// Y saknar alltid bild, så att reservbilden prövas. Utan "images" saknar alla det.
+	const demoProduct = (key: keyof typeof PRODUCTS, weight: number | null) => {
+		const { image, ...item } = product(PRODUCTS[key].model, PRODUCTS[key].file, weight);
+		return images && key !== 'y' ? { ...item, image } : item;
+	};
 	for (const [key, p] of Object.entries(PRODUCTS)) {
-		const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect x="160" y="40" width="280" height="520" rx="42" fill="${p.color}"/><rect x="178" y="70" width="244" height="460" rx="20" fill="#eaf1fd"/><text x="300" y="310" font-family="sans-serif" font-size="44" text-anchor="middle" fill="${p.color}">FIKTIV</text></svg>`;
-		await sharp(Buffer.from(svg)).png().toFile(join(dir, `src/product-images/${p.id}.png`));
-		const item = product(p.model, p.id, key === 'y' ? null : 180);
+		const item = demoProduct(key as keyof typeof PRODUCTS, key === 'y' ? null : 180);
+		if ('image' in item) {
+			// Enfärgad testfil, ingen produktbild. Behövs för att pröva spärrarna för bilder.
+			await sharp({ create: { width: 800, height: 800, channels: 3, background: p.color } })
+				.webp()
+				.toFile(join(dir, `src/product-images/${p.file}.webp`));
+		}
 		content(`products/${p.id}`, key === 'draft' ? { ...item, status: 'draft' } : item);
 	}
 	content(`prices/${IDS.x}/2026-10-01-butik`, {
@@ -136,7 +151,7 @@ export async function buildDemo(): Promise<string> {
 		});
 	run('scripts/validate-data.ts', '--lock');
 	// En rättelse, så att sidan får "Uppdaterad", och en avpublicering.
-	content(`products/${IDS.x}`, { ...product(PRODUCTS.x.model, IDS.x, 181), revisionNote: SECRETS.note });
+	content(`products/${IDS.x}`, { ...demoProduct('x', 181), revisionNote: SECRETS.note });
 	content('withdrawals/2026-10-02-demo', {
 		kind: 'products', item: IDS.withdrawn, date: '2026-10-02', approvedBy: 'demo', reason: SECRETS.reason,
 	});

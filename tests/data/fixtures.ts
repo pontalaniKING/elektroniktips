@@ -99,6 +99,7 @@ export function fictionalCatalog(): Catalog {
 		history: new Map(),
 		withdrawals: new Map(),
 		images: new Map(),
+		imageSizes: new Map(),
 		prices: new Map([
 			[
 				'test-telefon/2026-10-01-test-butik',

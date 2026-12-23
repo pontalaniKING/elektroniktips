@@ -6,7 +6,7 @@ import { cpSync, existsSync, readdirSync, readFileSync, rmSync, statSync, writeF
 import { createServer } from 'node:http';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
-import { buildDemo, IDS, SECRETS } from './demo.ts';
+import { buildDemo, HIDDEN_IMAGES, IDS, SECRETS } from './demo.ts';
 
 let dir = '';
 before(async () => (dir = await buildDemo()), { timeout: 180_000 });
@@ -103,16 +103,21 @@ test('otillräckligt underlag ger "Totalbetyg saknas" utan plats att fylla i', (
 test('produktlistan visar namn, bild och testtyp men inga betyg eller priser', () => {
 	const html = readFileSync(dist('produkter/mobiler/index.html'), 'utf8');
 	const list = html.slice(html.indexOf('id="mobiler"'), html.indexOf('id="eu-markning"'));
-	for (const expected of ['Fiktiv Exempelmobil X', `/media/produkter/${IDS.x}.png`, 'Researchbaserad bedömning']) {
+	for (const expected of ['>Exempelmodell X</h3>', `/media/produkter/${IDS.x}.webp`, 'Researchbaserad bedömning']) {
 		assert(list.includes(expected), expected);
 	}
 	assert(!/Betyg|Totalbetyg|\bPris\b|\bkr\b|\d,\d/i.test(list.replace(/<[^>]+>/g, ' ')));
 });
 
 test('utkastbilder och avpublicerade bilder saknas och kan inte hämtas på direktadress', async () => {
-	const hidden = [IDS.draft, IDS.withdrawn];
-	const hashes = new Set(hidden.map((id) => sha(join(dir, 'src/product-images', `${id}.png`))));
-	for (const f of files()) assert(!hashes.has(sha(dist(f))), f);
+	const hidden = HIDDEN_IMAGES;
+	const hashes = new Set(hidden.map((id) => sha(join(dir, 'src/product-images', `${id}.webp`))));
+	assert.equal(hashes.size, 2);
+	// Varken innehållet, filnamnet eller en hänvisning får finnas någonstans i bygget.
+	for (const f of files()) {
+		assert(!hashes.has(sha(dist(f))), f);
+		assert(!hidden.some((name) => f.includes(name) || readFileSync(dist(f), 'latin1').includes(`${name}.webp`)), f);
+	}
 
 	const server = createServer((req, res) => {
 		const path = dist(req.url!);
@@ -123,9 +128,9 @@ test('utkastbilder och avpublicerade bilder saknas och kan inte hämtas på dire
 	const { port } = server.address() as { port: number };
 	const status = async (path: string) => (await fetch(`http://127.0.0.1:${port}${path}`)).status;
 	try {
-		assert.equal(await status(`/media/produkter/${IDS.x}.png`), 200);
+		assert.equal(await status(`/media/produkter/${IDS.x}.webp`), 200);
 		for (const id of hidden) {
-			for (const path of [`/media/produkter/${id}.png`, `/images/${id}.png`, `/product-images/${id}.png`, `/src/product-images/${id}.png`]) {
+			for (const path of [`/media/produkter/${id}.webp`, `/images/${id}.webp`, `/product-images/${id}.webp`, `/src/product-images/${id}.webp`]) {
 				assert.equal(await status(path), 404, path);
 			}
 		}
@@ -137,12 +142,12 @@ test('utkastbilder och avpublicerade bilder saknas och kan inte hämtas på dire
 test('byggkontrollen godkänner bygget och stoppar en insmugglad bild eller ett ifyllt värde', () => {
 	const clean = check();
 	assert.equal(clean.status, 0, clean.stderr);
-	cpSync(join(dir, 'src/product-images', `${IDS.draft}.png`), dist('smyg.png'));
+	cpSync(join(dir, 'src/product-images', `${HIDDEN_IMAGES[0]}.webp`), dist('smyg.webp'));
 	const file = dist(`produkter/mobiler/${IDS.x}/index.html`);
 	writeFileSync(file, page(IDS.x).replace(/(data-gated="total"[^>]*>)Visas inte/, '$17,7'));
 	const dirty = check();
 	assert.equal(dirty.status, 1);
-	assert.match(dirty.stderr, /smyg\.png: bild som inte får publiceras/);
+	assert.match(dirty.stderr, /smyg\.webp: bild som inte får publiceras/);
 	assert.match(dirty.stderr, /prisberoende plats är ifylld/);
 });
 
