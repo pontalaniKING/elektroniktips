@@ -5,7 +5,9 @@
 - Hitta inte på priser, specifikationer, betyg eller tillgänglighet. Skriv "Uppgift saknas".
 - Ge aldrig intryck av att en produkt är fysiskt testad om den inte är det.
 - Betyg följer den godkända specifikationen ERS 1.0, se nedan.
-- Sajten körs som en Cloudflare Worker (statiska filer), inte Pages. Ändra inte `name` i `wrangler.jsonc` och lägg inte till `routes`.
+- Sajten körs som en Cloudflare Worker (statiska filer och ett API under `/api/`), inte Pages. Ändra inte `name` i `wrangler.jsonc` och lägg inte till `routes`. Utöka inte `run_worker_first` utöver `/api/*`.
+- Aktivera inte riktiga priser eller betyg i produktion förrän ett nödstopp har verifierats. Sätt inte variabler i Cloudflares panel, se `README.md`.
+- Sätt aldrig `SHOW_VALUES`, varken i `wrangler.jsonc` eller i Cloudflare, förrän KV-kontrollen av godkänt databygge är byggd, testad och godkänd. `LOCAL_TEST` hör bara hemma i `.dev.vars`.
 - Ändra inte Wrangler-versionen utan medvetet beslut, se `README.md`.
 - Använd inga emojier som bilder. Använd `Icon.astro` eller illustrationerna i `public/images/kategorier/`.
 - En mobil utan godkänd produktbild visar den egna illustrationen via `ProductImage.astro`. Beskär aldrig en produktbild.

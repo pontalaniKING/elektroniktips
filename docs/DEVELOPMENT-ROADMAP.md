@@ -10,8 +10,8 @@ eller deploy utan uttryckligt godkännande.
 | 2A-2 | Datamodell, historik, avpublicering | Genomförd |
 | 2A-3a | Statiska produktsidor, källor, bildskydd | Genomförd |
 | 2A-3b-1 | Datafil med godkända prisberoende värden | Godkänd, på `develop` |
-| 2A-3b-2 | Worker-kod och klientskript | På `develop`, inte inkopplad |
-| 2A-3b-3 | Inkoppling i `wrangler.jsonc` och verifiering i förhandsvisning | Ej påbörjad, väntar på separat godkännande |
+| 2A-3b-2 | Worker-kod och klientskript | Godkänd, på `develop` |
+| 2A-3b-3 | Inkoppling i `wrangler.jsonc` och verifiering i förhandsvisning | Inkopplad lokalt, väntar på granskning |
 | Bild-1 | Rättighetsfält och kontroll av produktbilder | Godkänd, på `develop` |
 | Bild-2 | Neutral mobilillustration på kort och produktsidor | Godkänd, på `develop` |
 | Namnkontroll | Läckagespärren jämför hela produktnamn i stället för delsträngar | Godkänd, på `develop` |
@@ -27,6 +27,23 @@ eller deploy utan uttryckligt godkännande.
 - Bedömningsanvisningarna i `docs/ers/` är godkända.
 - ”Så bedömer vi produkter” beskriver ERS. Sidan säger i dag att inga sifferbetyg sätts.
 - 2A-3b-3 är godkänd och verifierad i en förhandsvisning.
+- Ett nödstopp för produktion är verifierat (se nedan).
+- KV-kontrollen av godkänt databygge är byggd, testad och godkänd (se nedan).
+
+## Absolut krav innan `SHOW_VALUES` får sättas: KV-kontroll
+
+Inte påbörjad, kräver separat godkännande.
+
+- Värden visas bara för det databygge som är godkänt i KV. Saknad post, fel, timeout eller avvikelse ger dolda värden.
+- Godkännandet ska gå att återkalla med en publiceringsgeneration som bara höjs, så att ett gammalt godkänt databygge inte av misstag kan aktiveras igen.
+- KV kan ge ett sparat svar i 60 sekunder eller mer efter en ändring. Det ersätter inte nödstoppet.
+
+## Olöst risk: nödstopp i produktion
+
+`HIDE_VALUES` är testad lokalt men kan ännu inte sättas i produktion på ett verifierat sätt, se
+`README.md`. Före merge till `master` måste 2A-3b-3 vara godkänd och verifierad i Cloudflares
+förhandsvisning, och nödstoppet vara verifierat. Förhandsvisningen kan inte visa att
+stoppet fungerar så länge datafilen är tom.
 
 ## Krav när recensioner, jämförelser och guider byggs (2A-4 och 2A-5)
 

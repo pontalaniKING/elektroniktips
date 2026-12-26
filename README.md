@@ -1,6 +1,6 @@
 # Elektroniktips
 
-Svensk konsumentportal för teknik, [elektroniktips.com](https://elektroniktips.com). Byggd med Astro och publicerad på Cloudflare Workers (statiska filer, se `wrangler.jsonc`).
+Svensk konsumentportal för teknik, [elektroniktips.com](https://elektroniktips.com). Byggd med Astro och publicerad på Cloudflare Workers (statiska sidor och ett litet API, se `wrangler.jsonc`).
 
 ## Kommandon
 
@@ -35,19 +35,53 @@ Svensk konsumentportal för teknik, [elektroniktips.com](https://elektroniktips.
 | `tests/` | Tester med påhittade testdata |
 | `src/i18n/` | Språkinställningar. Svenska är standard utan prefix |
 | `public/_redirects` | Omdirigeringar i Cloudflare |
+| `worker/` | API:t `/api/varden/<produkt>` för pris och prisberoende betyg |
 | `wrangler.jsonc` | Inställningar för bygge och publicering i Cloudflare |
 
 ## Cloudflare
 
-Webbplatsen körs som en Cloudflare Worker med statiska filer, inte som Cloudflare Pages. Byggen startas av Cloudflare Workers Builds när en gren pushas. `master` är produktionsgrenen. Byggkommando, förhandskommando och domän ställs in i Cloudflares panel, inte i koden.
+Webbplatsen körs som en Cloudflare Worker med statiska filer och ett litet API, inte som Cloudflare Pages. Byggen startas av Cloudflare Workers Builds när en gren pushas. `master` är produktionsgrenen. Byggkommando, förhandskommando och domän ställs in i Cloudflares panel, inte i koden.
 
 `wrangler.jsonc` pekar ut `dist/`, visar `404.html` för okända adresser och läser `public/_redirects`. Filen anger varken domän eller routes.
+
+Sidor, bilder, CSS och JavaScript levereras direkt som filer. Workern (`worker/index.ts`) anropas bara för `/api/*`. Även okända adresser besvaras direkt med `404.html` (prövat lokalt med `wrangler dev`). Som reserv lämnar Workern allt annat vidare till filerna. Når kontot sin kvot svarar `/api/*` med 429 och sidorna visar ”Visas inte”.
+
+`GET /api/varden/<produkt>` svarar med värdena eller `{"values":null}`. Värden lämnas bara ut på `elektroniktips.com` och `www.elektroniktips.com`, och bara när värdespärren är öppen (se nedan). Datafilen `worker/generated/gated-data.json` skapas vid varje bygge.
+
+### Värdespärren
+
+Spärren är stängd från början. Den är öppen för ett anrop bara när allt detta stämmer:
+
+1. Variabeln `SHOW_VALUES` är exakt `true`. Saknas den, eller har den något annat innehåll, är spärren stängd.
+2. `HIDE_VALUES` är tom. Den är ett separat nödstopp.
+3. Anropet gäller `elektroniktips.com` eller `www.elektroniktips.com`. `workers.dev`-adresser, `develop` och versionsadresser ger alltid dolda värden.
+
+Varje svar under `/api/` har rubriken `x-varden-sparr: oppen` eller `stangd`. Den säger inget om produkter eller data, och `oppen` betyder inte att det finns några värden att visa.
+
+**`SHOW_VALUES` får inte sättas förrän KV-kontrollen är byggd, testad och godkänd.** Det gäller både `wrangler.jsonc` och Cloudflares panel. KV-kontrollen finns inte ännu, och koden kan inte själv upptäcka om variabeln sätts i panelen.
+
+Lokal testning: skapa `.dev.vars` (ingår inte i Git) med nedanstående och kör `npx --no -- wrangler dev`. `LOCAL_TEST` tillåter bara `localhost` och `127.0.0.1` och får aldrig sättas i Cloudflare.
+
+```
+SHOW_VALUES=true
+LOCAL_TEST=true
+```
+
+### Nödstopp (olöst)
+
+Workern döljer alla värden när variabeln `HIDE_VALUES` har ett innehåll. Det finns ännu inget verifierat sätt att sätta den i produktion:
+
+- Cloudflares panel tar inte emot variabler för en Worker med enbart statiska filer, alltså inte före första driftsättningen av Workern.
+- En ändring av variabler i panelen kan möjligen driftsätta den senast uppladdade versionen, till exempel en från `develop`. Uppgiften är inte bekräftad. Ändra inte variabler i panelen förrän det är utrett.
+
+**Aktivera inte riktiga värden i produktion förrän ett nödstopp har verifierats.**
 
 Innan `develop` slås ihop med `master` första gången, kontrollera i panelen:
 
 1. Domänen `elektroniktips.com` ligger under Settings > Domains & Routes.
-2. Workern har inga variabler, hemligheter eller bindningar som sajten behöver. En helt statisk Worker använder inga.
+2. Workern har inga variabler eller hemligheter som sajten behöver. Den enda bindningen, `ASSETS`, anges i `wrangler.jsonc`.
 3. Byggkommandot är `npm run build` och produktionsgrenen är `master`.
+4. Nödstoppet är verifierat. Det räcker inte att riktiga priser saknas vid merge-tillfället.
 
 ## Wrangler
 

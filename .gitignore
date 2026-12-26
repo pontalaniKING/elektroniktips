@@ -16,6 +16,7 @@ pnpm-debug.log*
 
 
 # environment variables
+.dev.vars*
 .env
 .env.production
 
