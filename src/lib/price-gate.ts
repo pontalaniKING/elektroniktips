@@ -26,6 +26,7 @@ export interface GatedValues {
 	price: {
 		amount: number;
 		currency: string;
+		variantId: string;
 		variant: string;
 		retailer: string;
 		url: string;
@@ -64,14 +65,14 @@ export function gatedValues(catalog: Catalog, productId: string, today: string):
 		const status = priceStatus(price.verifiedAt, today);
 		if (status.state !== 'current') return null;
 		// Ett pris utan känd variant kan läsas som att det gäller alla varianter. Då visas inget.
-		const variant = live.products.get(productId)?.variants.find((v) => v.id === price.variant)?.name;
+		const variant = live.products.get(productId)?.variants.find((v) => v.id === price.variant);
 		if (!variant) return null;
 
 		const result = currentResult(smartphone10, toErsAssessment(record, live), today);
 		const value = result.areas.value;
 		const { amount, currency, retailer, url, verifiedAt } = price;
 		return {
-			price: { amount, currency, variant, retailer, url, verifiedAt, validThrough: status.validThrough },
+			price: { amount, currency, variantId: variant.id, variant: variant.name, retailer, url, verifiedAt, validThrough: status.validThrough },
 			value: value?.state === 'assessed' ? valueDetails(live, record, value.score) : null,
 			total: result.total === null ? null : { score: result.total, label: gradeLabel(result.total) },
 		};

@@ -28,7 +28,8 @@ const { assessment } = view;
 	title={`${view.fullName} – specifikationer och bedömning | Elektroniktips`}
 	description={`${view.fullName}: specifikationer, bedömning och källor.`}
 >
-	<article class="section product-page" data-product={Astro.params.slug}>
+	<article class="section product-page" data-product={Astro.params.slug}
+		data-variant-id={view.priceVariant?.id} data-variant={view.priceVariant?.name}>
 		<nav class="breadcrumb" aria-label="Brödsmulor">
 			<a href="/">Hem</a><span aria-hidden="true">/</span>
 			<a href="/produkter/">Produkter</a><span aria-hidden="true">/</span>

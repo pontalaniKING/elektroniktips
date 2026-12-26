@@ -6,7 +6,7 @@ Nivåbeskrivningarna är förslag och bygger inte på uppmätta branschvärden. 
 
 ## Gemensamma regler
 
-- Skala 1,0–10,0. Anvisningen beskriver 5, 7, 8 och 9. Mellanlägen används när produkten ligger mellan två nivåer.
+- Skala 1,0–10,0. Delbetyg har högst en decimal; totalbetyget avrundas till en decimal. Anvisningen beskriver 5, 7, 8 och 9. Mellanlägen används när produkten ligger mellan två nivåer.
 - **Referens:** område 1–7 jämförs med hela den svenska mobilmarknaden på bedömningsdagen, oavsett prisklass. En billig mobil får inte högre betyg för att den är billig. Priset påverkar bara området Prisvärdhet. I byggkvalitet bedöms material efter funktion, inte efter hur dyrt det känns.
 - **Jämförbarhet över tid:** sidan visar bedömningsdatum, ERS-version och att betyget jämförts med den svenska marknaden vid bedömningstillfället. Gamla betyg räknas inte om, och betyg från olika år är inte nödvändigtvis direkt jämförbara.
 - **Konfidens** sätts redaktionellt utifrån källornas kvalitet, oberoende, aktualitet, täckning, samstämmighet och egna tester. Antalet källor avgör aldrig ensamt. Motivering krävs alltid.
@@ -157,7 +157,7 @@ Testresultat från olika metoder får inte jämföras i timmar. Jämför mot and
 
 **Krav:**
 
-1. En komplett svensk prisnotering, högst 60 dagar gammal.
+1. En komplett svensk prisnotering, högst 60 dagar gammal: SEK, minst 1 och högst 100 000 kr, med https-adress till butiken. Källorna för området måste också ha https-adresser.
 2. Minst ett relevant produktunderlag från en annan källa än priskällan. Tillverkarens specifikationer får ingå.
 3. Minst fyra av de sju övriga områdena är bedömda.
 4. Minst två konkurrenter i samma prisklass namnges i motiveringen (`competitors`). En redaktör har kontrollerat varje konkurrents prisklass (`verifiedBy`, `verifiedAt`), högst 60 dagar före bedömningen.

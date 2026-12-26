@@ -1,7 +1,8 @@
 // Regler som spänner över flera filer. Ett fel här stoppar bygget.
 import { validateAssessment } from '../ers/assessment.ts';
 import { smartphone10 } from '../ers/models/smartphone-1.0.ts';
-import { priceStatus } from '../ers/price.ts';
+import { priceStatus, validatePrice } from '../ers/price.ts';
+import { isSingleLine, isText, MAX_NAME, MAX_TEXT, MAX_TITLE } from '../ers/rules.ts';
 import { testingType } from '../ers/testing-type.ts';
 import type { AreaId, Assessment, ErsModel, Evidence } from '../ers/types.ts';
 import { isRecorded } from './history.ts';
@@ -170,6 +171,11 @@ export function validateCatalog(catalog: Catalog, today: string): { errors: stri
 		const keys = new Set(category.specTemplate.map((s) => s.key));
 		const variants = product.variants.map((v) => v.id);
 		if (new Set(variants).size !== variants.length) errors.push(`${where}: två varianter har samma id.`);
+		// En avpublicerad fil får inte ändras, och dess varianter visas aldrig.
+		for (const v of isWithdrawn(catalog, 'products', id) ? [] : product.variants) {
+			if (!isText(v.name, MAX_NAME)) errors.push(`${where}: variantnamnet för ${v.id} saknas eller är längre än ${MAX_NAME} tecken.`);
+			else if (!isSingleLine(v.name)) errors.push(`${where}: variantnamnet för ${v.id} får inte innehålla radbrytningar.`);
+		}
 		for (const specs of [product.specifications, ...product.variants.map((v) => v.specifications)]) {
 			const seen = new Set<string>();
 			for (const spec of specs) {
@@ -187,8 +193,13 @@ export function validateCatalog(catalog: Catalog, today: string): { errors: stri
 		const where = `prices/${id}`;
 		const [folder, file] = id.split('/');
 		const product = products.get(price.product);
+		// En återkallad notering visas aldrig och får inte ändras. Därför stoppar dess variant eller
+		// värden inte bygget. Filen, produkten och placeringen krävs fortfarande för spårbarheten.
+		const retired = isWithdrawn(catalog, 'prices', id);
 		if (!product) errors.push(`${where}: okänd produkt ${price.product}.`);
-		else if (!price.variant) {
+		else if (retired) {
+			// Inget mer att pröva här.
+		} else if (!price.variant) {
 			errors.push(`${where}: variant saknas. Ange vilken av produktens varianter priset gäller.`);
 		} else if (!product.variants.some((v) => v.id === price.variant)) {
 			errors.push(`${where}: okänd variant ${price.variant}.`);
@@ -196,7 +207,10 @@ export function validateCatalog(catalog: Catalog, today: string): { errors: stri
 		if (folder !== price.product || !file.startsWith(`${price.verifiedAt}-`)) {
 			errors.push(`${where}: ska ligga som ${price.product}/${price.verifiedAt}-<butik>.json.`);
 		}
-		if (price.verifiedAt > today) errors.push(`${where}: verifieringsdatumet ligger i framtiden.`);
+		// Varje prisnotering prövas, också om ingen prisvärdhet bedöms.
+		if (!retired) {
+			errors.push(...validatePrice(price, today).map((e) => `${where}: ${e}`));
+		}
 	}
 
 	for (const [id, record] of assessments) {
@@ -238,6 +252,33 @@ export function validateCatalog(catalog: Catalog, today: string): { errors: stri
 			}
 		}
 
+		const price = record.priceRef ? prices.get(record.priceRef) : undefined;
+		// Gäller bara publicerade bedömningar som inte är nyare än återkallelsen.
+		const withdrawal = [...catalog.withdrawals.values()].find((w) => w.kind === 'prices' && w.item === record.priceRef);
+		const priceWithdrawn = published && !!price && !!withdrawal && record.reviewDate <= withdrawal.date;
+		if (priceWithdrawn && isCurrent(id, record)) {
+			warnings.push(`${where}: prisnoteringen ${record.priceRef} är avpublicerad ${withdrawal.date}. Prisvärdhet och totalbetyg döljs.`);
+		}
+
+		// Prisvärdhetens texter skickas till läsaren och har samma gränser där.
+		if (record.areas.value?.status === 'assessed' && !priceWithdrawn) {
+			const limit = (name: string, value: unknown, max: number) => {
+				if (!isText(value, max)) errors.push(`${where}: value: ${name} saknas eller är längre än ${max} tecken.`);
+			};
+			limit('motiveringen', record.areas.value.motivation, MAX_TEXT);
+			for (const e of record.areas.value.evidence) {
+				if (e.type === 'own_test') {
+					limit('testreferensen', e.reference, MAX_NAME);
+					limit('testperioden', e.period, MAX_NAME);
+					limit('testmetoden', e.method, MAX_TEXT);
+					limit('testarens namn', authors.get(e.tester)?.name, MAX_NAME);
+				} else {
+					limit('källans rubrik', e.citation.title, MAX_TITLE);
+					limit('utgivarens namn', sources.get(e.citation.source)?.publisher, MAX_NAME);
+				}
+			}
+		}
+
 		const product = products.get(record.product);
 		if (!product) {
 			errors.push(`${where}: okänd produkt ${record.product}.`);
@@ -255,18 +296,17 @@ export function validateCatalog(catalog: Catalog, today: string): { errors: stri
 				errors.push(`${where}: prisnoteringen ${record.priceRef} är avpublicerad ${w.date}.`);
 			}
 		}
-		const price = record.priceRef ? prices.get(record.priceRef) : undefined;
 		if (record.priceRef && !price) errors.push(`${where}: prisnoteringen ${record.priceRef} finns inte.`);
 		if (price) {
 			if (price.product !== record.product) errors.push(`${where}: priset gäller en annan produkt.`);
 			const status = priceStatus(price.verifiedAt, record.reviewDate);
-			if (status.state !== 'current') {
+			if (status.state !== 'current' && !priceWithdrawn) {
 				errors.push(`${where}: priset var inte giltigt på bedömningsdagen ${record.reviewDate}.`);
 			}
 		}
 
 		const ers = toErsAssessment(record, catalog);
-		errors.push(...validateAssessment(model, ers, today).map((e) => `${where}: ${e}`));
+		errors.push(...validateAssessment(model, ers, today, { priceWithdrawn }).map((e) => `${where}: ${e}`));
 
 		const derived = testingType(ers);
 		if (record.testingType !== derived) {
@@ -389,7 +429,7 @@ export function validateCatalog(catalog: Catalog, today: string): { errors: stri
 		if (!latest) continue;
 		const [key, record] = latest;
 		const price = record.priceRef ? prices.get(record.priceRef) : undefined;
-		if (price && record.areas.value.status === 'assessed') {
+		if (price && record.areas.value.status === 'assessed' && !isWithdrawn(catalog, 'prices', record.priceRef!)) {
 			const status = priceStatus(price.verifiedAt, today);
 			if (status.state !== 'invalid' && status.ageDays >= PRICE_WARNING_DAYS) {
 				warnings.push(`assessments/${key}: priset gäller till ${status.validThrough}.`);

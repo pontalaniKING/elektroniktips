@@ -18,7 +18,9 @@
 
 - Skala 1,0–10,0. Etiketter: 9,0–10 Exceptionell, 8,0–8,9 Mycket bra, 7,0–7,9 Bra, 6,0–6,9 Godkänd, 5,0–5,9 Genomsnittlig, 3,0–4,9 Svag, 1,0–2,9 Mycket svag.
 - Smartphones: kamera 15, batteri 15, skärm 15, prestanda 15, mjukvara 15, byggkvalitet 10, användarvänlighet 5, prisvärdhet 10 (%). Varje kategori får egna versionerade modeller. Ändra aldrig en publicerad modell.
-- Delbetyg har högst två decimaler. Bara totalen avrundas (en decimal, halva uppåt).
+- Delbetyg har högst en decimal. Totalen avrundas till en decimal (halva uppåt).
+- Priser anges i SEK, minst 1 och högst 100 000. Prisets länk och källorna för prisvärdheten måste vara https. Inget totalbetyg utan prisvärdhet.
+- Reglerna för vad som får visas finns i `src/lib/ers/rules.ts` och `src/lib/gated-validate.ts` och delas av bygget, Workern och webbläsaren.
 - Saknar ett område underlag: "Ej utvärderat" och inget totalbetyg. Vikterna räknas aldrig om.
 - Tillverkaruppgifter räcker inte ensamma för något av områdena kamera, batteri, skärm, prestanda, mjukvara, byggkvalitet eller användarvänlighet. Mjukvarans uppdateringslöfte motiveras skilt från kvaliteten.
 - Område 1–7 jämförs med hela den svenska mobilmarknaden oavsett pris. Priset påverkar bara prisvärdhet.
@@ -27,7 +29,7 @@
 - Konfidens (High, Medium, Low) sätts redaktionellt med motivering utifrån kvalitet, oberoende, aktualitet, täckning, samstämmighet och egna tester. Koden varnar bara.
 - Varje betyg visas med bedömningsdatum, ERS-version och upplysningen i `assessmentNotice()`.
 - Historiska priser, publicerade bedömningar, godkända versioner av produkter och texter (`src/content/history/`) och avpubliceringar (`src/content/withdrawals/`) ändras aldrig. Ändrat publicerat innehåll, även en utbytt bildfil, kräver ny `revisionNote` och `npm run lock`.
-- Avpublicera genom en ny post i `src/content/withdrawals/`. Radera inte filen och gör den inte till utkast. Posten kräver `approvedBy`, datum och anledning; skapa den bara efter uttryckligt godkännande. Intern historik: `npm run history`.
+- Avpublicera genom en ny post i `src/content/withdrawals/`. Radera inte filen och gör den inte till utkast. Posten kräver `approvedBy`, datum och anledning (ett felaktigt pris återkallas likadant, se `src/content/withdrawals/README.md`; variantnamn får inte innehålla radbrytningar); skapa den bara efter uttryckligt godkännande. Intern historik: `npm run history`.
 - Konkurrenter i en prisvärdhetsbedömning anges med namn, prisklass, `verifiedBy` och `verifiedAt`. En människa ska ha kontrollerat klassen. Skriv inga konkurrentpriser.
 - Ett betyg finns bara i den centrala bedömningen. Recensioner, jämförelser och guider får inga egna.
 - Affiliateuppgifter hålls helt utanför produktdata och ERS.

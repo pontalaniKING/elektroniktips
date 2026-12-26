@@ -1,6 +1,7 @@
 // Lämnar ut pris och prisberoende betyg för en produkt. Varje tveksamhet ger "inga värden".
 // Sidan själv är statisk och påverkas inte om den här koden fallerar eller når sin kvot.
-import { priceStatus, stockholmDate } from '../src/lib/ers/price.ts';
+import { stockholmDate } from '../src/lib/ers/price.ts';
+import { checkEntry } from '../src/lib/gated-validate.ts';
 import type { GatedValues } from '../src/lib/price-gate.ts';
 
 export interface Env {
@@ -29,9 +30,6 @@ const HEADERS = {
 	'x-robots-tag': 'noindex',
 };
 
-const filled = (value: unknown) => typeof value === 'string' && value.trim() !== '';
-const webLink = (value: unknown) => typeof value === 'string' && /^https?:\/\/[^\s]+$/i.test(value);
-
 /** Värdespärren. Allt måste stämma för att den ska vara öppen; vid minsta tvekan är den stängd. */
 export function isOpen(env: Env, hostname: string): boolean {
 	try {
@@ -44,17 +42,16 @@ export function isOpen(env: Env, hostname: string): boolean {
 	}
 }
 
-/** Null betyder "visa ingenting". Datumet prövas här vid varje anrop, inte bara vid bygget. */
+/**
+ * Null betyder "visa ingenting". Litar inte på att bygget har prövat filen: allt prövas
+ * om här vid varje anrop, också datumet.
+ */
 export function valuesFor(data: unknown, slug: string, today: string): GatedValues | null {
 	try {
-		const file = data as { version?: unknown; products?: Record<string, GatedValues> };
-		if (file.version !== 1 || !file.products || !Object.hasOwn(file.products, slug)) return null;
-		const { price, value, total } = file.products[slug];
-		if (priceStatus(price.verifiedAt, today).state !== 'current' || !(today <= price.validThrough)) return null;
-		if (!(price.amount > 0) || price.currency !== 'SEK') return null;
-		if (![price.variant, price.retailer].every(filled) || !webLink(price.url)) return null;
-		if (value && !value.sources.every((source) => webLink(source.url))) return null;
-		return { price, value, total };
+		const file = data as { version?: unknown; products?: Record<string, unknown> };
+		if (Object.keys(file).sort().join() !== 'generated,products,version') return null;
+		if (file.version !== 2 || !file.products || !Object.hasOwn(file.products, slug)) return null;
+		return checkEntry(slug, file.products[slug], today);
 	} catch {
 		return null;
 	}
@@ -91,7 +88,9 @@ export async function handle(request: Request, env: Env, data: unknown, now = ne
 	let body = '{"values":null}';
 	try {
 		if (open) {
-			body = JSON.stringify({ values: valuesFor(data, slug, stockholmDate(now)) });
+			const values = valuesFor(data, slug, stockholmDate(now));
+			// Med värden följer produktens adress, så att sidan kan se att svaret är dess eget.
+			if (values) body = JSON.stringify({ product: slug, values });
 		}
 	} catch {
 		body = '{"values":null}';

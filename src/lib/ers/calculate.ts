@@ -22,7 +22,10 @@ const LABELS: readonly (readonly [minTenths: number, label: string])[] = [
 	[10, 'Mycket svag'],
 ];
 
-/** Giltigt betyg: 1,0–10,0 med högst två decimaler. */
+/**
+ * Vad räknaren kan räkna med: 1,0–10,0 och hundradelar. Betyg som sparas eller visas får ha
+ * högst en decimal; det prövas med isRating i rules.ts.
+ */
 export function isValidScore(score: unknown): score is number {
 	return (
 		typeof score === 'number' &&

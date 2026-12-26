@@ -3,14 +3,15 @@
 import { isTestData } from './data/markers.ts';
 import { getCurrentAssessment, publicCatalog } from './data/published.ts';
 import type { Catalog } from './data/types.ts';
-import { gatedValues, type GatedValues } from './price-gate.ts';
+import { checkEntry, type GatedEntry } from './gated-validate.ts';
+import { gatedValues } from './price-gate.ts';
 
 export interface GatedData {
-	version: 1;
+	version: 2;
 	/** Svenskt datum då filen byggdes. */
 	generated: string;
 	/** Nyckel: produktens adress, <varumärke>-<modell>. */
-	products: Record<string, GatedValues>;
+	products: Record<string, GatedEntry>;
 }
 
 export function gatedData(catalog: Catalog, today: string): { data: GatedData; withheld: string[] } {
@@ -20,10 +21,22 @@ export function gatedData(catalog: Catalog, today: string): { data: GatedData; w
 	const withheld: string[] = [];
 	for (const id of [...live.products.keys()].sort()) {
 		const values = gatedValues(catalog, id, today);
-		if (values) products[id] = values;
-		else if (getCurrentAssessment(live, id)?.priceRef) withheld.push(id);
+		const priceRef = getCurrentAssessment(live, id)?.priceRef;
+		if (values) {
+			// Varianten hämtas ur innehållet, inte ur värdena, så att de kan jämföras.
+			const variantId = live.prices.get(priceRef!)!.variant;
+			const variant = live.products.get(id)!.variants.find((v) => v.id === variantId)!;
+			const entry = { expected: { product: id, variantId: variant.id, variant: variant.name }, values };
+			// Samma prövning som Workern och webbläsaren gör. Fel här stoppar bygget.
+			try {
+				checkEntry(id, entry, today);
+			} catch (error) {
+				throw new Error(`${id}: ${(error as Error).message}`);
+			}
+			products[id] = entry;
+		} else if (priceRef) withheld.push(id);
 	}
-	return { data: { version: 1, generated: today, products }, withheld };
+	return { data: { version: 2, generated: today, products }, withheld };
 }
 
 /** Kontrollerar att den skrivna filen är exakt den som publicerat innehåll ger. */

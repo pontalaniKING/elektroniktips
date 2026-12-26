@@ -1,4 +1,5 @@
 // 60-dagarsregeln. Fristående, så att den kan användas av både bygget och en framtida server.
+import { isAmount, isHttpsUrl, isText, MAX_AMOUNT, MAX_NAME, MIN_AMOUNT } from './rules.ts';
 import type { ErsModel, PriceObservation } from './types.ts';
 
 export const MAX_PRICE_AGE_DAYS = 60;
@@ -52,11 +53,11 @@ export function priceStatus(verifiedAt: string, today: string): PriceStatus {
 /** Kontrollerar att prisnoteringen är komplett. Åldern prövas av priceStatus. */
 export function validatePrice(price: PriceObservation, today: string): string[] {
 	const errors: string[] = [];
-	if (!(Number.isFinite(price.amount) && price.amount > 0)) errors.push('Pris saknas eller är ogiltigt.');
-	if (!/^[A-Z]{3}$/.test(price.currency ?? '')) errors.push('Valuta saknas eller är ogiltig.');
-	if (!price.retailer?.trim()) errors.push('Butik saknas.');
+	if (!isAmount(price.amount)) errors.push(`Pris saknas eller är ogiltigt (minst ${MIN_AMOUNT} och högst ${MAX_AMOUNT} kr).`);
+	if (price.currency !== 'SEK') errors.push('Valutan måste vara SEK.');
+	if (!isText(price.retailer, MAX_NAME)) errors.push(`Butik saknas eller är längre än ${MAX_NAME} tecken.`);
 	if (price.market !== 'SE') errors.push('Priset måste gälla den svenska marknaden (SE).');
-	if (!/^https?:\/\/\S+$/.test(price.url ?? '')) errors.push('Källadress saknas eller är ogiltig.');
+	if (!isHttpsUrl(price.url)) errors.push('Källadressen saknas eller är inte en giltig https-adress.');
 	const status = priceStatus(price.verifiedAt, today);
 	if (status.state === 'invalid') {
 		errors.push(

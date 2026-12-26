@@ -67,6 +67,10 @@ SHOW_VALUES=true
 LOCAL_TEST=true
 ```
 
+### Öppna sidor
+
+Sidskriptet frågar igen var 60:e sekund medan värden visas och var 5:e minut annars. Det slutar när fliken är dold, nätet saknas eller ingen har rört sidan på 5 minuter. Mus, mushjul, tangent och tryck räknas som användning, liksom att gå tillbaka till fliken eller sidan. Själva rullningen räknas inte, eftersom sidan kan utlösa den själv. Det gör inte heller fokus eller återanslutet nät. Efter ett 429 görs inga anrop på 30 minuter; tidpunkten sparas i `localStorage` (`varden-vanta-till`), inget annat.
+
 ### Nödstopp (olöst)
 
 Workern döljer alla värden när variabeln `HIDE_VALUES` har ett innehåll. Det finns ännu inget verifierat sätt att sätta den i produktion:

@@ -105,7 +105,8 @@ test('priset ensamt räcker aldrig för prisvärdhet', () => {
 function isPricePage(priceUrl: string, reference: string): boolean {
 	const assessment = withEvidence('value', [{ type: 'independent', reference }]);
 	assessment.price!.url = priceUrl;
-	const found = errors(assessment);
+	// Https-kravet på källorna prövas för sig; här gäller det bara om sidan är prisets egen.
+	const found = errors(assessment).filter((e) => !e.includes('https'));
 	assert(found.every((e) => e.includes('priset ensamt')), found.join());
 	return found.length > 0;
 }

@@ -1,6 +1,7 @@
 // Validerar en sparad bedömning och avgör vad som får visas ett visst datum.
-import { calculateErs, isValidScore, type ErsResult, type Scores } from './calculate.ts';
+import { calculateErs, type ErsResult, type Scores } from './calculate.ts';
 import { priceClass, priceStatus, validatePrice } from './price.ts';
+import { isHttpsUrl, isRating } from './rules.ts';
 import type { AreaId, Assessment, ErsArea, ErsModel, Evidence } from './types.ts';
 
 /** Så många av de sju övriga områdena måste vara bedömda för att kunna jämföra värdet. */
@@ -73,7 +74,13 @@ const toScores = (model: ErsModel, assessment: Assessment): Scores =>
  * Alla fel som ska stoppa bygget. Ett korrekt markerat "ej utvärderat" och ett
  * utgånget (historiskt) pris är inte fel.
  */
-export function validateAssessment(model: ErsModel, assessment: Assessment, today: string): string[] {
+export function validateAssessment(
+	model: ErsModel,
+	assessment: Assessment,
+	today: string,
+	/** Priset är återkallat. Prisvärdheten visas då aldrig och det som bara gäller visningen prövas inte. */
+	{ priceWithdrawn = false } = {},
+): string[] {
 	const errors: string[] = [];
 	if (assessment.ratingVersion !== model.version) {
 		errors.push(`Bedömningen gäller ${assessment.ratingVersion}, modellen är ${model.version}.`);
@@ -94,7 +101,7 @@ export function validateAssessment(model: ErsModel, assessment: Assessment, toda
 			errors.push(`${area.id}: okänd status.`);
 			continue;
 		}
-		if (!isValidScore(entry.score)) errors.push(`${area.id}: betyget måste vara 1,0–10,0.`);
+		if (!isRating(entry.score)) errors.push(`${area.id}: betyget måste vara 1,0–10,0 med högst en decimal.`);
 		if (!filled(entry.motivation)) errors.push(`${area.id}: motivering saknas.`);
 		errors.push(...validateEvidence(area, entry.evidence));
 	}
@@ -103,13 +110,21 @@ export function validateAssessment(model: ErsModel, assessment: Assessment, toda
 		const { price } = assessment;
 		if (!price) errors.push('value: prisvärdhet kräver en prisnotering.');
 		else {
-			errors.push(...validatePrice(price, today));
+			if (!priceWithdrawn) errors.push(...validatePrice(price, today));
 			// Prisets egen källa styrker priset, inte produktens egenskaper.
 			const evidence = assessment.areas.value.evidence ?? [];
 			const pricePage = pageKey(price.url ?? '');
 			if (evidence.length && evidence.every((e) => pageKey(e.reference ?? '') === pricePage)) {
 				errors.push('value: priset ensamt räcker inte. Underlag om produkten krävs.');
 			}
+		}
+	}
+
+	// Källorna för prisvärdheten skickas till läsaren tillsammans med priset.
+	const valueArea = assessment.areas.value;
+	if (valueArea?.status === 'assessed' && !priceWithdrawn) {
+		if ((valueArea.evidence ?? []).some((e) => e.type !== 'own_test' && !isHttpsUrl(e.reference))) {
+			errors.push('value: källorna måste ha https-adresser.');
 		}
 	}
 

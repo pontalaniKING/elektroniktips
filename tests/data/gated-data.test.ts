@@ -4,6 +4,7 @@ import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { loadCatalog } from '../../src/lib/data/load.ts';
+import { validateCatalog } from '../../src/lib/data/validate.ts';
 import type { Catalog, WithdrawalKind } from '../../src/lib/data/types.ts';
 import { gatedData, serializeGatedData, type GatedData } from '../../src/lib/gated-data.ts';
 import { buildDemo, IDS, SECRETS } from '../pages/demo.ts';
@@ -20,16 +21,19 @@ const changed = (change: (c: Catalog) => void) => {
 };
 const withdraw = (c: Catalog, kind: WithdrawalKind, item: string) =>
 	c.withdrawals.set(kind, { kind, item, date: TODAY, approvedBy: 'test-person', reason: 'INTERNORSAK' });
-const entry = (c: Catalog, today = TODAY) => gatedData(c, today).data.products[PHONE];
+const entry = (c: Catalog, today = TODAY) => gatedData(c, today).data.products[PHONE]?.values;
 
 test('datafilen har exakt de fält som får visas', () => {
 	const { data, withheld } = gatedData(fictionalCatalog(), TODAY);
 	assert.deepEqual(Object.keys(data), ['version', 'generated', 'products']);
 	assert.deepEqual(Object.keys(data.products), [PHONE]);
 	assert.deepEqual(withheld, []);
-	const { price, value, total } = data.products[PHONE];
+	assert.deepEqual(Object.keys(data.products[PHONE]), ['expected', 'values']);
+	assert.deepEqual(data.products[PHONE].expected, { product: PHONE, variantId: data.products[PHONE].values.price.variantId, variant: 'Stor' });
+	const { price, value, total } = data.products[PHONE].values;
+	assert.match(price.variantId, /^[a-z0-9-]+$/);
 	assert.deepEqual(price, {
-		amount: 1, currency: 'SEK', variant: 'Stor', retailer: 'PÅHITTAD butik',
+		amount: 1, currency: 'SEK', variantId: price.variantId, variant: 'Stor', retailer: 'PÅHITTAD butik',
 		url: 'https://butik.example.com/pris', verifiedAt: '2026-10-01', validThrough: '2026-11-30',
 	});
 	assert.deepEqual(Object.keys(value!), ['score', 'motivation', 'sources', 'tests']);
@@ -114,4 +118,41 @@ test('mot riktiga filer: bara publicerad produkt med giltigt pris, inget internt
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
 	}
+});
+
+test('innehållskontrollen stoppar för långa texter i varje fält', () => {
+	const long = 'x'.repeat(5001);
+	const source = (c: Catalog) => (c.assessments.get(ASSESSMENT)!.areas.value as any).evidence[0].citation;
+	const ownTest = (c: Catalog, change: object) => {
+		const value = c.assessments.get(ASSESSMENT)!.areas.value as any;
+		const tester = c.authors.keys().next().value!;
+		value.evidence.push({ type: 'own_test', reference: 'T1', tester, period: 'P', method: 'M', ...change });
+	};
+	const cases: [RegExp, (c: Catalog) => unknown][] = [
+		[/variantnamnet/, (c) => (c.products.get(PHONE)!.variants[0].name = long)],
+		[/källans rubrik/, (c) => (source(c).title = long)],
+		[/utgivarens namn/, (c) => (c.sources.get(source(c).source)!.publisher = long)],
+		[/testreferensen/, (c) => ownTest(c, { reference: long })],
+		[/testperioden/, (c) => ownTest(c, { period: long })],
+		[/testmetoden/, (c) => ownTest(c, { method: long })],
+		[/testarens namn/, (c) => (ownTest(c, {}), (c.authors.values().next().value!.name = long))],
+	];
+	for (const [message, change] of cases) {
+		const catalog = changed(change);
+		assert.match(validateCatalog(catalog, TODAY).errors.join('\n'), message);
+	}
+});
+
+test('datafilen byggs inte om ett värde bryter mot Workerns regler', () => {
+	const catalog = changed((c) => {
+		const value = c.assessments.get(ASSESSMENT)!.areas.value as any;
+		c.sources.get(value.evidence[0].citation.source)!.publisher = 'x'.repeat(201);
+	});
+	assert.throws(() => gatedData(catalog, TODAY), /test-telefon: Svaret godkänns inte/);
+});
+
+test('datafilen byggs inte med en radbrytning i variantnamnet', () => {
+	const catalog = fictionalCatalog();
+	catalog.products.get(PHONE)!.variants[0].name = 'Stor\r\nblå';
+	assert.throws(() => gatedData(catalog, TODAY), /radbrytning i varianten/);
 });

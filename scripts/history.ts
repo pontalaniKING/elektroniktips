@@ -17,4 +17,8 @@ for (const [id, a] of catalog.assessments) {
 }
 for (const w of [...catalog.withdrawals.values()].filter((w) => matches(w.kind, w.item))) {
 	console.log(`AVPUBLICERAD ${w.kind}/${w.item}  ${w.date}  godkänd av ${w.approvedBy}: ${w.reason}`);
+	if (w.kind !== 'prices') continue;
+	for (const [id, a] of catalog.assessments) {
+		if (a.priceRef === w.item) console.log(`  bedömningen assessments/${id} bygger på det återkallade priset`);
+	}
 }

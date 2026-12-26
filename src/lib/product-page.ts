@@ -123,8 +123,13 @@ export function productView(catalog: Catalog, id: string) {
 	const record = getCurrentAssessment(live, id);
 	let assessment = null;
 	let hasPrice = false;
+	/** Varianten som priset gäller. Sidskriptet godtar inget pris för en annan. */
+	let priceVariant: { id: string; name: string } | null = null;
 	if (record) {
-		hasPrice = !!record.priceRef && live.prices.has(record.priceRef);
+		const price = record.priceRef ? live.prices.get(record.priceRef) : undefined;
+		hasPrice = !!price;
+		priceVariant = product.variants.find((v) => v.id === price?.variant) ?? null;
+		if (priceVariant) priceVariant = { id: priceVariant.id, name: priceVariant.name };
 		const ownTests = new Map<string, { reference: string; tester: string; period: string; method: string }>();
 		const areas = smartphone10.areas.map(({ id: areaId, label, weight }) => {
 			const area = record.areas[areaId];
@@ -190,6 +195,7 @@ export function productView(catalog: Catalog, id: string) {
 		variants,
 		assessment,
 		hasPrice,
+		priceVariant,
 		sources: shown,
 	};
 }

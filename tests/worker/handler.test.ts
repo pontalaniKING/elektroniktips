@@ -7,12 +7,16 @@ import type { GatedData } from '../../src/lib/gated-data.ts';
 const entry = () => ({
 	price: {
 		amount: 5437, currency: 'SEK', variant: '128 GB', retailer: 'Fiktiva Butiken',
-		url: 'https://butik.localhost/x', verifiedAt: '2026-10-01', validThrough: '2026-11-30',
+		url: 'https://butik.localhost/x', verifiedAt: '2026-10-01', validThrough: '2026-11-30', variantId: 'gb128',
 	},
-	value: { score: 6, motivation: 'Fiktiv motivering', sources: [], tests: [] },
+	value: {
+		score: 6, motivation: 'Fiktiv motivering', tests: [],
+		sources: [{ group: 'independent', publisher: 'Fiktiva Labbet', title: 'Test', url: 'https://labb.localhost/t', checkedAt: '2026-10-01' }],
+	},
 	total: { score: 7.7, label: 'Bra' },
 });
-const file = (): GatedData => ({ version: 1, generated: '2026-10-02', products: { telefon: entry() } });
+const stored = () => ({ expected: { product: 'telefon', variantId: 'gb128', variant: '128 GB' }, values: entry() });
+const file = (): GatedData => ({ version: 2, generated: '2026-10-02', products: { telefon: stored() as GatedData['products'][string] } });
 const NOW = new Date('2026-10-02T12:00:00Z');
 const SITE = 'https://elektroniktips.com/api/varden/telefon';
 
@@ -33,7 +37,7 @@ test('dag 60 visas, dag 61 och framtida datum inte, enligt svensk tid', async ()
 	assert.equal(await values(SITE, { now: new Date('2026-11-30T23:00:00Z') }), null);
 	// Sommartid: midnatt är 22:00 UTC. 30 juni är dag 60 för ett pris från 1 maj.
 	const summer = file();
-	Object.assign(summer.products.telefon.price, { verifiedAt: '2027-05-01', validThrough: '2027-06-30' });
+	Object.assign(summer.products.telefon.values.price, { verifiedAt: '2027-05-01', validThrough: '2027-06-30' });
 	assert(await values(SITE, { data: summer, now: new Date('2027-06-30T21:59:59Z') }));
 	assert.equal(await values(SITE, { data: summer, now: new Date('2027-06-30T22:00:00Z') }), null);
 	assert.equal(await values(SITE, { now: new Date('2026-09-30T12:00:00Z') }), null);
@@ -41,7 +45,7 @@ test('dag 60 visas, dag 61 och framtida datum inte, enligt svensk tid', async ()
 
 test('en förlängd validThrough i filen kringgår inte 60-dagarsregeln', async () => {
 	const data = file();
-	data.products.telefon.price.validThrough = '2099-01-01';
+	data.products.telefon.values.price.validThrough = '2099-01-01';
 	assert.equal(await values(SITE, { data, now: new Date('2026-12-01T12:00:00Z') }), null);
 });
 
@@ -58,7 +62,7 @@ test('saknad eller felaktig SHOW_VALUES betyder stängt', async () => {
 	}
 	const open = await call(SITE, { env: { SHOW_VALUES: 'true' } });
 	assert.equal(gate(open), 'oppen');
-	assert.deepEqual(((await open.json()) as any).values, entry());
+	assert.deepEqual(await open.json(), { product: 'telefon', values: entry() });
 });
 
 test('bara de två domänerna får värden', async () => {
@@ -165,11 +169,11 @@ test('inget sparas och villkorade anrop ger aldrig 304', async () => {
 test('trasig eller ofullständig data ger inga värden och inget fel', async () => {
 	const broken = (change: (e: any) => void) => {
 		const data = file();
-		change(data.products.telefon);
+		change(data.products.telefon.values);
 		return data;
 	};
 	const cases: unknown[] = [
-		null, {}, 'text', { ...file(), version: 2 }, { version: 1 }, { version: 1, products: { telefon: null } },
+		null, {}, 'text', { ...file(), version: 1 }, { ...file(), extra: 1 }, { version: 2 }, { version: 2, generated: '2026-10-02', products: { telefon: null } },
 		broken((e) => delete e.price),
 		broken((e) => (e.price.verifiedAt = 'igår')),
 		broken((e) => delete e.price.validThrough),
@@ -205,4 +209,93 @@ test('andra sökvägar lämnas till de statiska filerna, även om datan är tras
 	assert.equal(await response.text(), 'statisk sida');
 	const failing: Env = { ASSETS: { fetch: async () => Promise.reject(new Error('fel')) } };
 	assert.equal((await call('https://elektroniktips.com/finns-inte', { env: failing })).status, 503);
+});
+
+// Workern prövar allt själv, även om bygget skulle ha släppt igenom något.
+const rejects = async (cases: [string, (stored: any) => void][]) => {
+	for (const [what, change] of cases) {
+		const data = file();
+		change(data.products.telefon);
+		const response = await call(SITE, { data });
+		assert.equal(response.status, 200, what);
+		assert.equal(await response.text(), '{"values":null}', what);
+	}
+};
+
+test('Workern avvisar felaktiga betyg, också när bara ett är fel', async () => {
+	const cases: [string, (s: any) => void][] = [];
+	for (const score of [7.25, 10.1, 99, 0.9, 0, '7.7', null, NaN, Infinity]) {
+		cases.push([`totalbetyg ${score}`, (s) => (s.values.total.score = score)]);
+		cases.push([`prisvärdhet ${score}`, (s) => (s.values.value.score = score)]);
+	}
+	cases.push(['fel omdöme', (s) => (s.values.total.label = 'Exceptionell')]);
+	await rejects(cases);
+});
+
+test('Workern avvisar felaktiga datum', async () => {
+	const cases: [string, (s: any) => void][] = [
+		['framtida', (s) => Object.assign(s.values.price, { verifiedAt: '2026-10-03', validThrough: '2026-12-02' })],
+		['61 dagar', (s) => Object.assign(s.values.price, { verifiedAt: '2026-08-02', validThrough: '2026-10-01' })],
+		['finns inte', (s) => (s.values.price.verifiedAt = '2026-09-31')],
+		['fel slutdag', (s) => (s.values.price.validThrough = '2026-12-01')],
+		['framtida källdatum', (s) => (s.values.value.sources[0].checkedAt = '2026-10-03')],
+		['ogiltigt källdatum', (s) => (s.values.value.sources[0].checkedAt = 'i går')],
+	];
+	await rejects(cases);
+});
+
+test('Workern avvisar felaktiga länkar och fel valuta eller belopp', async () => {
+	const cases: [string, (s: any) => void][] = [];
+	for (const url of ['http://butik.localhost/x', 'javascript:alert(1)', '/x', 'https://a:b@butik.localhost/', '']) {
+		cases.push([`butik ${url}`, (s) => (s.values.price.url = url)]);
+		cases.push([`källa ${url}`, (s) => (s.values.value.sources[0].url = url)]);
+	}
+	for (const currency of ['EUR', 'sek', '', undefined]) cases.push([`valuta ${currency}`, (s) => (s.values.price.currency = currency)]);
+	for (const amount of [0, -1, 100_001, 9.999, '5437']) cases.push([`belopp ${amount}`, (s) => (s.values.price.amount = amount)]);
+	await rejects(cases);
+});
+
+test('Workern avvisar fel produkt, fel variant och okända fält', async () => {
+	await rejects([
+		['annan produkt', (s) => (s.expected.product = 'annan')],
+		['annat variant-id', (s) => (s.values.price.variantId = 'gb256')],
+		['annat variantnamn', (s) => (s.values.price.variant = '256 GB')],
+		['förväntad variant saknas', (s) => delete s.expected.variantId],
+		['inget förväntat', (s) => delete s.expected],
+		['extra fält i posten', (s) => (s.note = 'internt')],
+		['extra fält i priset', (s) => (s.values.price.note = 'internt')],
+		['extra fält bland värdena', (s) => (s.values.draft = true)],
+		['inga värden', (s) => (s.values = null)],
+	]);
+	// Giltiga gränsvärden går igenom.
+	const data = file();
+	Object.assign(data.products.telefon.values.price, { amount: 100_000 });
+	data.products.telefon.values.total!.score = 10;
+	data.products.telefon.values.total!.label = 'Exceptionell';
+	assert(await values(SITE, { data }));
+});
+
+test('Workern lämnar inte ut totalbetyg utan prisvärdhet eller produktunderlag', async () => {
+	await rejects([
+		['prisvärdhet null', (s) => (s.values.value = null)],
+		['prisvärdhet saknas', (s) => delete s.values.value],
+		['inget underlag', (s) => (s.values.value.sources = [])],
+		['bara priskällan', (s) => (s.values.value.sources[0].url = 'https://butik.localhost/x')],
+		['pris under 1 kr', (s) => (s.values.price.amount = 0.99)],
+		['för lång butik', (s) => (s.values.price.retailer = 'x'.repeat(201))],
+		['för lång rubrik', (s) => (s.values.value.sources[0].title = 'x'.repeat(301))],
+		['för lång motivering', (s) => (s.values.value.motivation = 'x'.repeat(5001))],
+		['för lång adress', (s) => (s.values.price.url = 'https://butik.localhost/' + 'x'.repeat(2000))],
+	]);
+	const data = file();
+	data.products.telefon.values.price.amount = 1;
+	assert(await values(SITE, { data }));
+});
+
+test('en radbrytning i varianten ger inga värden, även om allt annat stämmer', async () => {
+	for (const br of ['\n', '\r\n', '\r', '\v', '\f', '\u0085', '\u2028', '\u2029']) {
+		const data = file();
+		data.products.telefon.expected.variant = data.products.telefon.values.price.variant = `128${br}GB`;
+		assert.equal(await values(SITE, { data }), null, JSON.stringify(br));
+	}
 });

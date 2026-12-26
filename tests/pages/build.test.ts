@@ -88,7 +88,9 @@ test('flera källor per specifikation och område länkar var för sig till rät
 
 test('variantuppgifter visas en enda gång', () => {
 	const html = page(IDS.x);
-	assert.equal(html.match(/128 GB/g)!.length, 2); // rubriken "Variant: 128 GB" och värdet
+	// Sidskriptet får varianten i ett attribut. Det syns inte och räknas inte här.
+	assert(html.includes('data-variant-id="gb128" data-variant="128 GB"'));
+	assert.equal(html.replace(/ data-variant="[^"]*"/, '').match(/128 GB/g)!.length, 2); // rubriken "Variant: 128 GB" och värdet
 	assert(html.includes('Variant: 128 GB') && !html.includes('Varianter:'));
 	assert(!/>Lagring</.test(html.slice(0, html.indexOf('Variant: 128 GB'))));
 });
