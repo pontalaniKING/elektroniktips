@@ -73,21 +73,74 @@ LOCAL_TEST=true
 
 Sidskriptet frågar igen var 60:e sekund medan värden visas och var 5:e minut annars. Det slutar när fliken är dold, nätet saknas eller ingen har rört sidan på 5 minuter. Mus, mushjul, tangent och tryck räknas som användning, liksom att gå tillbaka till fliken eller sidan. Själva rullningen räknas inte, eftersom sidan kan utlösa den själv. Det gör inte heller fokus eller återanslutet nät. Efter ett 429 görs inga anrop på 30 minuter; tidpunkten sparas i `localStorage` (`varden-vanta-till`), inget annat.
 
-### Nödstopp (olöst)
+### Nödstopp
 
-Workern döljer alla värden när variabeln `HIDE_VALUES` har ett innehåll. Det finns ännu inget verifierat sätt att sätta den i produktion:
+Det externa nödstoppet är en WAF-regel (Custom rule) i Cloudflare. Den blockerar alla anrop vars sökväg börjar med `/api/`, utan kodändring eller driftsättning. Regeln finns bara i panelen, inte i Git.
+
+| Inställning | Värde |
+| --- | --- |
+| Namn | `Nödstopp – blockera API` |
+| Uttryck | `starts_with(http.request.uri.path, "/api/")` |
+| Åtgärd | Block (svaret blir 403) |
+| Ordning | Först |
+| Normalläge | **Disabled** |
+
+**Aktivera (stäng API:t):**
+
+1. Öppna Cloudflare → `elektroniktips.com` → Security → Security rules.
+2. Klicka på regeln `Nödstopp – blockera API`.
+3. Välj **Active** under Status och klicka **Save**. Ändra inget annat.
+4. Kontrollera att `https://elektroniktips.com/api/varden/test` ger 403 och att startsidan fortfarande laddar.
+
+**Avaktivera (öppna API:t igen):**
+
+1. Öppna samma regel.
+2. Välj **Disabled** under Status och klicka **Save**.
+3. Kontrollera att adressen inte längre ger 403. Utan Workern i produktion ger den 404. Med Workern ska den ge `{"values":null}` så länge värdespärren är stängd.
+
+Regeln gäller bara `/api/` på zonens domäner. Den skyddar inte Preview, versionsadresser eller `workers.dev`, och inte värden som skulle hamna utanför `/api/`. Flyttas API:t måste regeln ändras. Lägg inte in en IP Access-regel med Allow: den går före WAF-regeln.
+
+**Testat 2026-12-28, utan Worker i produktion:**
+
+| Anrop | Före | Regeln Active | Regeln Disabled igen |
+| --- | --- | --- | --- |
+| `/api/varden/test` | 404 | 403 | 404 |
+| `/api/varden/test?a=1`, `//api/varden/test`, `/%61pi/varden/test`, `/api/` | inte testat | 403 | 404 |
+
+Security Events visade blockeringarna under Custom rules. Med regeln påslagen fungerade startsidan, `/produkter/`, övriga länkade sidor som svarade före testet och de fem testade bild-, CSS- och ikonfilerna. Ingen JavaScript-fil ingick. Några länkar från startsidan gav 404 både före och under testet.
+
+**Återstår att testa:**
+
+- Workern i produktion: `/api/` ska svara `stangd` med regeln av och 403 med den på.
+- Preview, som regeln inte väntas påverka.
+- Att `www` svarar 301 på API-adressen. Testet visade bara att anropet slutade på huvuddomänen med 403.
+- `/x/../api/varden/test` skickad oförändrad, till exempel med `curl --path-as-is`. Webbläsaren förenklar sökvägen före anropet.
+- Hur lång tid det tar innan aktivering och avaktivering verkar.
+
+**`SHOW_VALUES` får inte aktiveras innan testet med Workern är godkänt.** Kravet på KV-kontroll under Värdespärren gäller också.
+
+**Reserv i koden:** Workern döljer alla värden när variabeln `HIDE_VALUES` har ett innehåll. Det finns ännu inget verifierat sätt att sätta den i produktion:
 
 - Cloudflares panel tar inte emot variabler för en Worker med enbart statiska filer, alltså inte före första driftsättningen av Workern.
 - En ändring av variabler i panelen kan möjligen driftsätta den senast uppladdade versionen, till exempel en från `develop`. Uppgiften är inte bekräftad. Ändra inte variabler i panelen förrän det är utrett.
 
-**Aktivera inte riktiga värden i produktion förrän ett nödstopp har verifierats.**
+**Aktivera inte riktiga värden i produktion förrän nödstoppet har verifierats med Workern i produktion.**
 
-Innan `develop` slås ihop med `master` första gången, kontrollera i panelen:
+Innan `develop` slås ihop med `master` första gången, kontrollera:
 
 1. Både `elektroniktips.com` och `www.elektroniktips.com` ligger under Workerns flik Domains. Kontrollera dem igen efter driftsättningen, tillsammans med att produktionens `workers.dev`-adress är stängd.
 2. Workern har inga variabler eller hemligheter som sajten behöver. Den enda bindningen, `ASSETS`, anges i `wrangler.jsonc`.
 3. Byggkommandot är `npm run build` och produktionsgrenen är `master`.
-4. Nödstoppet är verifierat. Det räcker inte att riktiga priser saknas vid merge-tillfället.
+4. **Säkerhetskontroll 1, WAF utan Worker: godkänd 2026-12-28.** Det externa nödstoppet är verifierat på produktionsdomänen (se Nödstopp).
+5. `SHOW_VALUES` är inte satt, inga riktiga priser eller betyg finns och WAF-regeln står som **Disabled**.
+
+**Säkerhetskontroll 2, WAF med Workern: inte genomförd.** Den är obligatorisk och görs direkt efter första mergen och produktionsdriftsättningen:
+
+1. Med regeln **Disabled**: `https://elektroniktips.com/api/varden/test` svarar 200 med `{"values":null}` och rubriken `x-varden-sparr: stangd`.
+2. Med regeln **Active**: samma adress ger 403, medan startsidan, produktsidor, bilder, CSS och JavaScript fungerar.
+3. Med regeln **Disabled** igen: samma svar som i punkt 1.
+
+Kontrollera dessutom det som står under ”Återstår att testa”. Innan kontroll 2 är godkänd får inga riktiga värden aktiveras. Blir den inte godkänd förblir `SHOW_VALUES` avstängd tills felet är utrett. Kontroll 1 ersätter inte kontroll 2.
 
 ## Wrangler
 
