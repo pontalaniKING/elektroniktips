@@ -4,12 +4,16 @@
 //
 // Ändra försiktigt, filen styr även produktionen när den finns på master:
 // - "name" måste vara samma som Workerns namn i Cloudflare.
-// - Inga "routes": domänen hanteras i Cloudflares panel.
-// - "workers_dev" och "preview_urls" utelämnas med flit.
+// - Inga "routes": elektroniktips.com och www.elektroniktips.com hanteras i Cloudflares panel.
+//   Står någon domän här kan de som saknas i listan kopplas bort vid nästa driftsättning.
+// - "workers_dev": false stänger produktionens workers.dev-adress vid nästa driftsättning.
+// - "preview_urls" utelämnas med flit, så att befintlig inställning inte ändras.
+//   Versionsadresser styrs därifrån och stängs alltså inte av "workers_dev".
 {
 	"name": "elektroniktips",
 	"main": "worker/index.ts",
 	"compatibility_date": "2026-12-17",
+	"workers_dev": false,
 	"observability": { "enabled": true },
 	"keep_vars": true,
 	// Bygger dist/ om Workern saknar eget byggkommando i panelen.

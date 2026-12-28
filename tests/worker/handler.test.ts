@@ -152,6 +152,12 @@ test('wrangler.jsonc slår aldrig på värden eller den lokala testinställninge
 	assert.doesNotMatch(readFileSync('wrangler.jsonc', 'utf-8'), /"(SHOW_VALUES|LOCAL_TEST)"\s*:/);
 });
 
+test('wrangler.jsonc stänger workers.dev och anger inga routes', () => {
+	const config = readFileSync('wrangler.jsonc', 'utf-8').replace(/^\s*\/\/.*$/gm, '');
+	assert.match(config, /^\t"workers_dev": false,$/m);
+	assert.doesNotMatch(config, /"routes?"\s*:/);
+});
+
 test('inget sparas och villkorade anrop ger aldrig 304', async () => {
 	const conditional = { 'if-none-match': '*', 'if-modified-since': 'Fri, 01 Jan 2100 00:00:00 GMT' };
 	for (const response of [await call(), await call(SITE, { init: { headers: conditional } }), await call(SITE, { env: {} })]) {

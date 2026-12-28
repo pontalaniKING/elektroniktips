@@ -42,7 +42,9 @@ Svensk konsumentportal för teknik, [elektroniktips.com](https://elektroniktips.
 
 Webbplatsen körs som en Cloudflare Worker med statiska filer och ett litet API, inte som Cloudflare Pages. Byggen startas av Cloudflare Workers Builds när en gren pushas. `master` är produktionsgrenen. Byggkommando, förhandskommando och domän ställs in i Cloudflares panel, inte i koden.
 
-`wrangler.jsonc` pekar ut `dist/`, visar `404.html` för okända adresser och läser `public/_redirects`. Filen anger varken domän eller routes.
+`wrangler.jsonc` pekar ut `dist/`, visar `404.html` för okända adresser och läser `public/_redirects`. Filen anger varken domän eller routes. Domänerna `elektroniktips.com` och `www.elektroniktips.com` hanteras i panelen. Lägg inte in dem i filen: domäner som saknas i en sådan lista kan kopplas bort vid nästa driftsättning.
+
+`workers_dev` är `false`. Det stänger produktionens `workers.dev`-adress först när konfigurationen driftsätts, alltså inte vid en push till `develop`. `preview_urls` är utelämnad, så versionsadresser behåller inställningen i panelen och kan vara publika. De kör mot produktionens variabler och bindningar, och där är det bara värdespärren i respektive version som döljer värden.
 
 Sidor, bilder, CSS och JavaScript levereras direkt som filer. Workern (`worker/index.ts`) anropas bara för `/api/*`. Även okända adresser besvaras direkt med `404.html` (prövat lokalt med `wrangler dev`). Som reserv lämnar Workern allt annat vidare till filerna. Når kontot sin kvot svarar `/api/*` med 429 och sidorna visar ”Visas inte”.
 
@@ -82,7 +84,7 @@ Workern döljer alla värden när variabeln `HIDE_VALUES` har ett innehåll. Det
 
 Innan `develop` slås ihop med `master` första gången, kontrollera i panelen:
 
-1. Domänen `elektroniktips.com` ligger under Settings > Domains & Routes.
+1. Både `elektroniktips.com` och `www.elektroniktips.com` ligger under Workerns flik Domains. Kontrollera dem igen efter driftsättningen, tillsammans med att produktionens `workers.dev`-adress är stängd.
 2. Workern har inga variabler eller hemligheter som sajten behöver. Den enda bindningen, `ASSETS`, anges i `wrangler.jsonc`.
 3. Byggkommandot är `npm run build` och produktionsgrenen är `master`.
 4. Nödstoppet är verifierat. Det räcker inte att riktiga priser saknas vid merge-tillfället.
