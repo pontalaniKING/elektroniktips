@@ -11,7 +11,7 @@ eller deploy utan uttryckligt godkännande.
 | 2A-3a | Statiska produktsidor, källor, bildskydd | Genomförd |
 | 2A-3b-1 | Datafil med godkända prisberoende värden | Godkänd, på `develop` |
 | 2A-3b-2 | Worker-kod och klientskript | Godkänd, på `develop` |
-| 2A-3b-3 | Inkoppling i `wrangler.jsonc` och verifiering i förhandsvisning | Inkopplad lokalt, väntar på granskning |
+| 2A-3b-3 | Inkoppling i `wrangler.jsonc` och verifiering i förhandsvisning | Driftsatt 2026-12-29, värdespärren stängd |
 | Bild-1 | Rättighetsfält och kontroll av produktbilder | Godkänd, på `develop` |
 | Bild-2 | Neutral mobilillustration på kort och produktsidor | Godkänd, på `develop` |
 | Namnkontroll | Läckagespärren jämför hela produktnamn i stället för delsträngar | Godkänd, på `develop` |
@@ -22,12 +22,14 @@ eller deploy utan uttryckligt godkännande.
 | 2A-6 | Länkning, varumärken, brödsmulor, ”Så bedömer vi” | Inte godkänd |
 | 2A-7 | Första mobilerna | Inte godkänd |
 
+Koden för stegen som är godkända eller genomförda ligger på `master` och är driftsatt sedan 2026-12-29.
+
 ## Krav före första riktiga betyget (2A-7)
 
 - Bedömningsanvisningarna i `docs/ers/` är godkända.
 - ”Så bedömer vi produkter” beskriver ERS. Sidan säger i dag att inga sifferbetyg sätts.
-- 2A-3b-3 är godkänd och verifierad i en förhandsvisning.
-- Ett nödstopp för produktion är verifierat (se nedan).
+- 2A-3b-3 är driftsatt med stängd värdespärr (klart 2026-12-29).
+- Ett nödstopp för produktion är verifierat (klart 2026-12-29, se nedan).
 - KV-kontrollen av godkänt databygge är byggd, testad och godkänd (se nedan).
 
 ## Absolut krav innan `SHOW_VALUES` får sättas: KV-kontroll
@@ -38,12 +40,14 @@ Inte påbörjad, kräver separat godkännande.
 - Godkännandet ska gå att återkalla med en publiceringsgeneration som bara höjs, så att ett gammalt godkänt databygge inte av misstag kan aktiveras igen.
 - KV kan ge ett sparat svar i 60 sekunder eller mer efter en ändring. Det ersätter inte nödstoppet.
 
-## Olöst risk: nödstopp i produktion
+## Nödstopp i produktion
 
-`HIDE_VALUES` är testad lokalt men kan ännu inte sättas i produktion på ett verifierat sätt, se
-`README.md`. Före merge till `master` måste 2A-3b-3 vara godkänd och verifierad i Cloudflares
-förhandsvisning, och nödstoppet vara verifierat. Förhandsvisningen kan inte visa att
-stoppet fungerar så länge datafilen är tom.
+Det externa nödstoppet, en WAF-regel, är verifierat med Workern i produktion (säkerhetskontroll 2,
+2026-12-29, se `README.md`). `HIDE_VALUES` är testad lokalt men inte i produktion. Version URLs och
+Workers.dev Preview URLs är avstängda, och Worker Previews används inte. Ändringar testas därför
+lokalt och kontrolleras i produktion efter driftsättningen.
+
+Riktiga värden får fortfarande inte aktiveras: KV-kontrollen saknas.
 
 ## Krav när recensioner, jämförelser och guider byggs (2A-4 och 2A-5)
 

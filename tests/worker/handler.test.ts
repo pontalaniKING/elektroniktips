@@ -152,9 +152,10 @@ test('wrangler.jsonc slår aldrig på värden eller den lokala testinställninge
 	assert.doesNotMatch(readFileSync('wrangler.jsonc', 'utf-8'), /"(SHOW_VALUES|LOCAL_TEST)"\s*:/);
 });
 
-test('wrangler.jsonc stänger workers.dev och anger inga routes', () => {
+test('wrangler.jsonc stänger workers.dev, Version URLs och Preview URLs och anger inga routes', () => {
 	const config = readFileSync('wrangler.jsonc', 'utf-8').replace(/^\s*\/\/.*$/gm, '');
 	assert.match(config, /^\t"workers_dev": false,$/m);
+	assert.match(config, /^\t"preview_urls": false,$/m);
 	assert.doesNotMatch(config, /"routes?"\s*:/);
 });
 

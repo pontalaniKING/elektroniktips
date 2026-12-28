@@ -44,7 +44,17 @@ Webbplatsen körs som en Cloudflare Worker med statiska filer och ett litet API,
 
 `wrangler.jsonc` pekar ut `dist/`, visar `404.html` för okända adresser och läser `public/_redirects`. Filen anger varken domän eller routes. Domänerna `elektroniktips.com` och `www.elektroniktips.com` hanteras i panelen. Lägg inte in dem i filen: domäner som saknas i en sådan lista kan kopplas bort vid nästa driftsättning.
 
-`workers_dev` är `false`. Det stänger produktionens `workers.dev`-adress först när konfigurationen driftsätts, alltså inte vid en push till `develop`. `preview_urls` är utelämnad, så versionsadresser behåller inställningen i panelen och kan vara publika. De kör mot produktionens variabler och bindningar, och där är det bara värdespärren i respektive version som döljer värden.
+`workers_dev` och `preview_urls` är `false`, och driftsättningar från filen håller dem så. `workers_dev` gäller produktionens `workers.dev`-adress. `preview_urls` gäller Version URLs och Workers.dev Preview URLs. Cloudflare skiljer på tre saker:
+
+| Funktion | Vad det är | Läge 2026-12-29 |
+| --- | --- | --- |
+| Version URLs (tidigare kallade Preview URLs) | Adress till en uppladdad version, eller ett alias för den. Använder produktionens variabler och bindningar. | Avstängda |
+| Workers.dev Preview URLs | `workers.dev`-adresser för förhandsvisning, reglaget **Preview** under Domains → Worker URL | Avstängda |
+| Worker Previews | Separat funktion som skapas med `wrangler preview`, med egna inställningar (`previews` i `wrangler.jsonc`) | Inte uppsatta i panelen och används inte |
+
+Worker Previews kan även få adresser på egna domäner. Det styrs inte av `preview_urls`; båda domänerna står som Production i panelen. Det är inte prövat vad som händer om `wrangler preview` körs med dagens inställningar. **Kör inte `wrangler preview` utan ett uttryckligt beslut.**
+
+Workers Builds kör `npx wrangler versions upload` för andra grenar än `master` (avläst i panelen 2026-12-29). Med dagens inställning ska den uppladdade versionen inte få någon publik adress. Testa därför lokalt före merge och kontrollera i produktion efter driftsättningen.
 
 Sidor, bilder, CSS och JavaScript levereras direkt som filer. Workern (`worker/index.ts`) anropas bara för `/api/*`. Även okända adresser besvaras direkt med `404.html` (prövat lokalt med `wrangler dev`). Som reserv lämnar Workern allt annat vidare till filerna. Når kontot sin kvot svarar `/api/*` med 429 och sidorna visar ”Visas inte”.
 
@@ -98,7 +108,7 @@ Det externa nödstoppet är en WAF-regel (Custom rule) i Cloudflare. Den blocker
 2. Välj **Disabled** under Status och klicka **Save**.
 3. Kontrollera att adressen inte längre ger 403. Utan Workern i produktion ger den 404. Med Workern ska den ge `{"values":null}` så länge värdespärren är stängd.
 
-Regeln gäller bara `/api/` på zonens domäner. Den skyddar inte Preview, versionsadresser eller `workers.dev`, och inte värden som skulle hamna utanför `/api/`. Flyttas API:t måste regeln ändras. Lägg inte in en IP Access-regel med Allow: den går före WAF-regeln.
+Regeln gäller bara `/api/` på zonens domäner. Den skyddar inte Version URLs, Workers.dev Preview URLs, Worker Previews eller `workers.dev`, och inte värden som skulle hamna utanför `/api/`. Flyttas API:t måste regeln ändras. Lägg inte in en IP Access-regel med Allow: den går före WAF-regeln.
 
 **Testat 2026-12-28, utan Worker i produktion:**
 
@@ -109,38 +119,37 @@ Regeln gäller bara `/api/` på zonens domäner. Den skyddar inte Preview, versi
 
 Security Events visade blockeringarna under Custom rules. Med regeln påslagen fungerade startsidan, `/produkter/`, övriga länkade sidor som svarade före testet och de fem testade bild-, CSS- och ikonfilerna. Ingen JavaScript-fil ingick. Några länkar från startsidan gav 404 både före och under testet.
 
-**Återstår att testa:**
+**Säkerhetskontroll 2: godkänd 2026-12-29, med Workern i produktion:**
 
-- Workern i produktion: `/api/` ska svara `stangd` med regeln av och 403 med den på.
-- Preview, som regeln inte väntas påverka.
-- Att `www` svarar 301 på API-adressen. Testet visade bara att anropet slutade på huvuddomänen med 403.
+| Anrop | Regeln Disabled | Regeln Active | Regeln Disabled igen |
+| --- | --- | --- | --- |
+| `/api/varden/test` | 200, `{"values":null}`, `stangd` | 403 | 200, `{"values":null}`, `stangd` |
+
+Med regeln påslagen gav även `/api/varden/test?a=1`, `/api/` och API-adressen på `www` 403, medan startsidan och `/produkter/` svarade 200. Security Events visade blockeringarna under Custom rules. Strax efter avstängningen gav ett anrop fortfarande 403. Vid en ny kontroll omkring två minuter senare svarade alla anrop 200.
+
+**Inte testat:**
+
+- Bilder, CSS och JavaScript med regeln på och Workern i produktion. Produktsidor finns ännu inte.
+- `//api/varden/test` och `/%61pi/varden/test` med regeln på och Workern i produktion.
+- Att `www` svarar 301 på API-adressen.
 - `/x/../api/varden/test` skickad oförändrad, till exempel med `curl --path-as-is`. Webbläsaren förenklar sökvägen före anropet.
-- Hur lång tid det tar innan aktivering och avaktivering verkar.
+- Exakt hur lång tid det tar innan aktivering och avaktivering verkar.
 
-**`SHOW_VALUES` får inte aktiveras innan testet med Workern är godkänt.** Kravet på KV-kontroll under Värdespärren gäller också.
+**`SHOW_VALUES` får inte aktiveras.** KV-kontrollen av godkänt databygge (se Värdespärren) är ännu inte byggd.
 
 **Reserv i koden:** Workern döljer alla värden när variabeln `HIDE_VALUES` har ett innehåll. Det finns ännu inget verifierat sätt att sätta den i produktion:
 
-- Cloudflares panel tar inte emot variabler för en Worker med enbart statiska filer, alltså inte före första driftsättningen av Workern.
+- Före första driftsättningen av Workern tog Cloudflares panel inte emot variabler. Det har inte prövats igen efter driftsättningen.
 - En ändring av variabler i panelen kan möjligen driftsätta den senast uppladdade versionen, till exempel en från `develop`. Uppgiften är inte bekräftad. Ändra inte variabler i panelen förrän det är utrett.
 
-**Aktivera inte riktiga värden i produktion förrän nödstoppet har verifierats med Workern i produktion.**
+**Aktivera inte riktiga värden i produktion.** Nödstoppet är verifierat, men KV-kontrollen saknas.
 
-Innan `develop` slås ihop med `master` första gången, kontrollera:
+### Produktionsstatus 2026-12-29
 
-1. Både `elektroniktips.com` och `www.elektroniktips.com` ligger under Workerns flik Domains. Kontrollera dem igen efter driftsättningen, tillsammans med att produktionens `workers.dev`-adress är stängd.
-2. Workern har inga variabler eller hemligheter som sajten behöver. Den enda bindningen, `ASSETS`, anges i `wrangler.jsonc`.
-3. Byggkommandot är `npm run build` och produktionsgrenen är `master`.
-4. **Säkerhetskontroll 1, WAF utan Worker: godkänd 2026-12-28.** Det externa nödstoppet är verifierat på produktionsdomänen (se Nödstopp).
-5. `SHOW_VALUES` är inte satt, inga riktiga priser eller betyg finns och WAF-regeln står som **Disabled**.
-
-**Säkerhetskontroll 2, WAF med Workern: inte genomförd.** Den är obligatorisk och görs direkt efter första mergen och produktionsdriftsättningen:
-
-1. Med regeln **Disabled**: `https://elektroniktips.com/api/varden/test` svarar 200 med `{"values":null}` och rubriken `x-varden-sparr: stangd`.
-2. Med regeln **Active**: samma adress ger 403, medan startsidan, produktsidor, bilder, CSS och JavaScript fungerar.
-3. Med regeln **Disabled** igen: samma svar som i punkt 1.
-
-Kontrollera dessutom det som står under ”Återstår att testa”. Innan kontroll 2 är godkänd får inga riktiga värden aktiveras. Blir den inte godkänd förblir `SHOW_VALUES` avstängd tills felet är utrett. Kontroll 1 ersätter inte kontroll 2.
+- Första driftsättningen av Workern från `master` är gjord.
+- `elektroniktips.com` och `www.elektroniktips.com` är Workerns domäner. Produktionens `workers.dev`-adress, Version URLs och Workers.dev Preview URLs är avstängda. Worker Previews används inte.
+- Säkerhetskontroll 1 (WAF utan Worker, 2026-12-28) och 2 (WAF med Workern, 2026-12-29) är godkända.
+- Workern har inga variabler eller hemligheter och ingen annan bindning än `ASSETS`. `SHOW_VALUES` är inte satt, inga riktiga priser eller betyg finns och WAF-regeln står som **Disabled**.
 
 ## Wrangler
 

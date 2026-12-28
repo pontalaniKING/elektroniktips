@@ -1,19 +1,21 @@
 // Cloudflare Workers Builds. Sidorna är statiska: Cloudflare levererar filerna i dist/ direkt.
 // Workern i "main" anropas bara för /api/*. Priser och prisberoende betyg får inte
-// aktiveras i produktion förrän nödstoppet är verifierat.
+// aktiveras förrän KV-kontrollen av godkänt databygge är byggd, testad och godkänd.
 //
 // Ändra försiktigt, filen styr även produktionen när den finns på master:
 // - "name" måste vara samma som Workerns namn i Cloudflare.
 // - Inga "routes": elektroniktips.com och www.elektroniktips.com hanteras i Cloudflares panel.
 //   Står någon domän här kan de som saknas i listan kopplas bort vid nästa driftsättning.
 // - "workers_dev": false stänger produktionens workers.dev-adress vid nästa driftsättning.
-// - "preview_urls" utelämnas med flit, så att befintlig inställning inte ändras.
-//   Versionsadresser styrs därifrån och stängs alltså inte av "workers_dev".
+// - "preview_urls": false håller Version URLs och Workers.dev Preview URLs avstängda, även
+//   efter nya driftsättningar.
+// - Worker Previews ("wrangler preview") är en separat funktion. Kör det inte utan beslut.
 {
 	"name": "elektroniktips",
 	"main": "worker/index.ts",
 	"compatibility_date": "2026-12-17",
 	"workers_dev": false,
+	"preview_urls": false,
 	"observability": { "enabled": true },
 	"keep_vars": true,
 	// Bygger dist/ om Workern saknar eget byggkommando i panelen.
@@ -26,6 +28,6 @@
 		// Bara API:t går genom Workern först. Sidorna fungerar även om kvoten tar slut.
 		"run_worker_first": ["/api/*"]
 	},
-	// Krävs av "wrangler preview" för förhandsvisning av grenar. Inga egna inställningar behövs.
+	// Gäller bara Worker Previews ("wrangler preview"), som inte används i dag.
 	"previews": {}
 }
