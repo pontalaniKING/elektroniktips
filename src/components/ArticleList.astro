@@ -12,6 +12,7 @@ interface Props {
 			<a href={articlePath(item.id)}>
 				<strong>{item.data.title}</strong>
 				<span>{item.data.description}</span>
+				<em aria-hidden="true">Läs guiden →</em>
 			</a>
 		</li>
 	))}
@@ -20,8 +21,9 @@ interface Props {
 <style>
 	.article-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 15px; margin: 0; padding: 0; list-style: none; }
 	.article-list li { margin: 0; display: flex; }
-	a { display: block; width: 100%; padding: 22px; border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--surface); color: inherit; text-decoration: none; }
+	a { display: flex; flex-direction: column; width: 100%; padding: 20px; border-top: 3px solid var(--blue); border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--surface); color: inherit; text-decoration: none; }
 	a:hover { border-color: var(--blue); box-shadow: var(--shadow-s); }
 	strong { display: block; margin-bottom: 8px; font-size: 19px; line-height: 1.3; color: var(--ink); }
+	em { margin-top: auto; padding-top: 14px; color: var(--blue-dark); font-size: 14px; font-style: normal; font-weight: 700; }
 	span { display: block; color: var(--muted); font-size: 15px; line-height: 1.6; }
 </style>

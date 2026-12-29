@@ -8,17 +8,23 @@ approval: "Förhandsgodkänd av sajtens ägare 2026-12-29"
 publishedAt: 2026-12-29
 updatedAt: 2026-12-29
 category: mobiler
+facts:
+  - { label: "Ingår utan kostnad", value: "5 GB iCloud-lagring" }
+  - { label: "Före du raderar", value: "Kopiera bilderna och kontrollera kopian" }
+  - { label: "Raderade bilder", value: "Normalt kvar i 30 dagar, men inte om iCloud är överfullt" }
 related: [byta-till-ny-iphone, fukt-i-laddningsuttaget]
 sources:
   - { publisher: "Apple", title: "Hantera din iCloud-lagring", url: "https://support.apple.com/en-afri/108922", checkedAt: 2026-12-29, english: true }
   - { publisher: "Apple", title: "Visa och hantera iCloud-säkerhetskopior", url: "https://support.apple.com/sv-se/guide/icloud/mm122d3ef202/icloud", checkedAt: 2026-12-29 }
   - { publisher: "Apple", title: "Tillfällig iCloud-lagring när du köper ny iPhone eller iPad", url: "https://support.apple.com/104980", checkedAt: 2026-12-29, english: true }
+  - { publisher: "Apple", title: "Säkerhetskopiera och synkronisera bilder och videor med iCloud", url: "https://support.apple.com/sv-se/guide/iphone/iph961b96c4d/ios", checkedAt: 2026-12-29 }
+  - { publisher: "Apple", title: "Optimera lagring i Bilder på datorn", url: "https://support.apple.com/guide/photos/optimize-storage-in-photos-on-mac-phta9b4673b4/mac", checkedAt: 2026-12-29, english: true }
 ---
 
 ## Se vad som tar plats
 
 1. Öppna **Inställningar** och tryck på ditt namn högst upp.
-2. Välj **iCloud** och öppna sedan lagringshanteringen.
+2. Välj **iCloud** och öppna sedan **Lagring** eller **Hantera kontots lagring**.
 3. Listan visar vilka appar och funktioner som använder mest.
 
 Du kan också logga in på iCloud.com från en dator.
@@ -33,7 +39,7 @@ Med **iCloud-bilder** påslaget är biblioteket synkroniserat. Det betyder att d
 
 Gör så här innan du rensar:
 
-1. Kopiera originalen till en dator, en extern disk eller en annan lagringstjänst. Har du valt att optimera lagringen på telefonen ligger originalen i iCloud, så hämta dem i full storlek.
+1. Kopiera originalen till en dator, en extern disk eller en annan lagringstjänst. Har du valt **Optimera iPhone-lagring** ligger originalen i iCloud. Gå då till **Inställningar**, ditt namn, **iCloud**, **Bilder** och välj **Hämta och behåll original**, om telefonen har plats. På en Mac väljer du **Hämta original till den här Macen** i appen Bilder.
 2. Öppna några bilder och filmer i kopian och kontrollera att de går att visa.
 3. Spara helst två kopior av bilder du inte har råd att förlora.
 
@@ -44,17 +50,21 @@ Säkerhetskopior från telefoner du inte längre har kan ta stor plats.
 1. Gå till **Inställningar**, ditt namn, **iCloud** och öppna lagringshanteringen.
 2. Välj **Säkerhetskopior**.
 3. Öppna en kopia och kontrollera vilken enhet den tillhör.
-4. Ta bort den bara om du är säker på att du inte behöver den.
+4. Ta bort den bara om du är säker på att du inte behöver den. En raderad säkerhetskopia kan du inte räkna med att få tillbaka.
+
+<div class="box box-caution">
 
 Tänk på att om du raderar säkerhetskopian för den telefon du använder, så slutar den säkerhetskopieras automatiskt. Slå på säkerhetskopieringen igen efteråt.
 
-Du kan också öppna kopian för din nuvarande telefon och stänga av appar vars data du inte behöver säkerhetskopiera.
+</div>
+
+Du kan också öppna kopian för din nuvarande telefon och stänga av appar som inte behöver säkerhetskopieras. **Observera:** när du stänger av en app tas även dess data i säkerhetskopian bort från iCloud.
 
 ## Ta bort stora bilagor, inspelningar och filer
 
-- **Meddelanden:** Öppna en konversation, visa bilderna och bilagorna och ta bort dem du inte behöver. Du kan också radera hela konversationer.
+- **Meddelanden:** Öppna en konversation, visa bilderna och bilagorna och ta bort dem du inte behöver. Du kan också radera hela konversationer. Har du Meddelanden synkroniserade i iCloud försvinner de även från dina andra enheter.
 - **Röstmemon:** Radera gamla inspelningar och töm sedan mappen för nyligen raderade.
-- **iCloud Drive:** Sortera efter storlek i appen **Filer** och ta bort det du inte behöver. Raderade filer ligger kvar i 30 dagar och kan behöva tömmas.
+- **iCloud Drive:** Sortera efter storlek i appen **Filer** och ta bort det du inte behöver. En raderad fil försvinner från alla dina enheter. Raderade filer ligger kvar i 30 dagar och kan behöva tömmas.
 
 Spara det du vill behålla någon annanstans innan du raderar.
 

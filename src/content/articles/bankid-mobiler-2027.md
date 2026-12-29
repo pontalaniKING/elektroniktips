@@ -2,12 +2,17 @@
 title: "Vilka mobiler fungerar med BankID 2027?"
 seoTitle: "Vilka mobiler fungerar med BankID 2027? iPhone och Android"
 description: "iPhone 8 och X väntas tappa BankID i april 2027. Se dagens officiella krav, vilka modeller som berörs och hur du kontrollerar din mobil."
-lead: "I dag kräver Mobilt BankID iOS 16 på iPhone och Android 9 med Google Play-tjänster. Från början av april 2027 väntas kravet på iPhone höjas till iOS 17. Då slutar BankID att fungera på iPhone 8, iPhone 8 Plus och iPhone X."
+lead: "I dag kräver Mobilt BankID iOS 16 på iPhone och Android 9 med Google Play-tjänster. Enligt teknikmedier har BankID meddelat att kravet på iPhone höjs till iOS 17 från början av april 2027. Då väntas BankID sluta fungera på iPhone 8, iPhone 8 Plus och iPhone X."
 status: published
 approval: "Förhandsgodkänd av sajtens ägare 2026-12-29"
 publishedAt: 2026-12-29
 updatedAt: 2026-12-29
 category: mobiler
+facts:
+  - { label: "Krav i dag, iPhone", value: "iOS 16 eller senare" }
+  - { label: "Krav i dag, Android", value: "Android 9 eller senare med Google Play-tjänster" }
+  - { label: "Rapporterat från början av april 2027", value: "iOS 17 eller senare på iPhone" }
+  - { label: "Väntas tappa BankID", value: "iPhone 8, iPhone 8 Plus och iPhone X" }
 related: [byta-till-ny-iphone, aktiveringslas-begagnad-iphone]
 sources:
   - { publisher: "BankID", title: "Systemkrav", url: "https://support.bankid.com/sv/tekniska-fragor-och-problem/systemkrav", checkedAt: 2026-12-29 }
@@ -30,24 +35,28 @@ En del ärenden kräver dessutom att du läser av ett svenskt pass eller natione
 
 ## Vad är på väg att ändras 2027?
 
-Enligt teknikmedierna Swedroid och Mobil har BankID meddelat i ett tekniskt nyhetsbrev att **iOS 17 krävs från början av april 2027**. Anledningen uppges vara att iOS 16 inte längre får de säkerhetsuppdateringar som BankID kräver.
+Enligt teknikmedierna Swedroid och Mobil har BankID meddelat i ett tekniskt nyhetsbrev att **iOS 17 krävs från början av april 2027**. Anledningen uppges vara att iOS 16 inte längre får de säkerhetsuppdateringar som BankID kräver. Enligt Swedroid ska användarna få information i BankID-appen.
+
+<div class="box box-info">
 
 Det är viktigt att skilja på de två beskeden:
 
 - **Gäller nu:** iOS 16 och Android 9, enligt BankID:s supportsida.
 - **Rapporterat och kommande:** iOS 17 från april 2027. Vi har inte hittat den uppgiften på BankID:s öppna supportsida. Något exakt datum i april har inte heller rapporterats.
 
+</div>
+
 För Android har ingen ny höjning rapporterats.
 
 ## Vilka iPhone-modeller berörs?
 
-| Modell | BankID i dag | Från april 2027 |
+| Modell | BankID i dag | Från april 2027 (rapporterat) |
 | --- | --- | --- |
-| iPhone 7, iPhone 6s, första iPhone SE och äldre | Nej | Nej |
-| iPhone 8, 8 Plus och X | Ja, med iOS 16 | Nej |
-| iPhone XR, XS och XS Max | Ja | Ja, med iOS 17 eller senare |
-| iPhone SE (andra och tredje generationen) | Ja | Ja, med iOS 17 eller senare |
-| iPhone 11 och nyare | Ja | Ja, med iOS 17 eller senare |
+| iPhone 7, iPhone 6s, första iPhone SE och äldre | <span class="badge badge-no">Nej</span> | <span class="badge badge-no">Nej</span> |
+| iPhone 8, 8 Plus och X | <span class="badge badge-ok">Ja</span> med iOS 16 | <span class="badge badge-no">Nej</span> |
+| iPhone XR, XS och XS Max | <span class="badge badge-ok">Ja</span> | <span class="badge badge-ok">Ja</span> med iOS 17 eller senare |
+| iPhone SE (andra och tredje generationen) | <span class="badge badge-ok">Ja</span> | <span class="badge badge-ok">Ja</span> med iOS 17 eller senare |
+| iPhone 11 och nyare | <span class="badge badge-ok">Ja</span> | <span class="badge badge-ok">Ja</span> med iOS 17 eller senare |
 
 iPhone 8, 8 Plus och X kan inte uppdateras till iOS 17. Det går alltså inte att lösa med en uppdatering. Vad som gäller för iPad har inte framgått av rapporteringen.
 
@@ -57,7 +66,8 @@ iPhone 8, 8 Plus och X kan inte uppdateras till iOS 17. Det går alltså inte at
 
 1. Öppna **Inställningar**, välj **Allmänt** och sedan **Om**.
 2. Läs av modellnamnet och iOS-versionen.
-3. Är versionen lägre än 17, gå till **Allmänt** och **Programuppdatering** och installera det som erbjuds.
+3. Är versionen lägre än 17, gå till **Allmänt** och **Programuppdatering** och installera det som erbjuds. Säkerhetskopiera telefonen först.
+4. Har du iPhone 8, 8 Plus eller X stannar telefonen på iOS 16 även efter uppdateringen.
 
 **Android**
 

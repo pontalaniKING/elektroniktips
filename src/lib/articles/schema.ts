@@ -17,6 +17,8 @@ export const article = z
 		approval: z.string().min(1).optional(),
 		publishedAt: z.coerce.date(),
 		updatedAt: z.coerce.date(),
+		/** Faktarutan högst upp. Får bara upprepa det som står och är belagt i brödtexten. */
+		facts: z.array(z.strictObject({ label: z.string().min(1), value: z.string().min(1) })).min(2).max(6).optional(),
 		category: z.enum(['mobiler']),
 		related: z.array(slug).default([]),
 		sources: z
