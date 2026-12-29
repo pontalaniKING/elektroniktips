@@ -23,6 +23,21 @@
 	--section: 85px;
 }
 
+/* Atkinson ritar nollan med snedstreck och får enligt licensen inte ändras.
+   Därför hämtas bara siffran 0 från ett vanligt typsnitt på enheten. */
+@font-face {
+	font-family: 'Nolla';
+	font-weight: 400;
+	src: local('Arial'), local('ArialMT'), local('Helvetica'), local('Roboto'), local('Liberation Sans');
+	unicode-range: U+0030;
+}
+@font-face {
+	font-family: 'Nolla';
+	font-weight: 700;
+	src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'), local('Helvetica-Bold'), local('Roboto Bold'), local('Roboto-Bold'), local('Liberation Sans Bold');
+	unicode-range: U+0030;
+}
+
 *,
 *::before,
 *::after { box-sizing: border-box; }
@@ -31,7 +46,7 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
 	margin: 0;
-	font-family: var(--font-atkinson), Arial, sans-serif;
+	font-family: 'Nolla', var(--font-atkinson), Arial, sans-serif;
 	font-size: 17px;
 	line-height: 1.7;
 	color: var(--ink);

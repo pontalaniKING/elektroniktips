@@ -20,6 +20,18 @@
 		}
 	},
 	{
+		"file": "public/images/guider/aktiveringslas-begagnad-iphone-kvadrat.webp",
+		"sha256": "8c27fae094b508b212211ac60e887ab9b65117d3544584079186f7954dba281f",
+		"use": "guide",
+		"source": "AI-genererad. Originalfilens metadata (C2PA) anger OpenAI/ChatGPT; signaturen har inte verifierats kryptografiskt. Kvadratiskt utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Skickad av projektägaren, som har godkänt publiceringen 2026-12-29 efter att ha informerats om att bilden registreras som AI-genererad enligt filens metadata. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-29"
+		}
+	},
+	{
 		"file": "public/images/guider/aktiveringslas-begagnad-iphone.svg",
 		"sha256": "bf3aa7ecb5807f738fa68450ced9473e59d41603f420c26153616382facbaaa7",
 		"use": "guide",
@@ -27,6 +39,30 @@
 		"rights": {
 			"status": "egen",
 			"basis": "Egen illustration."
+		}
+	},
+	{
+		"file": "public/images/guider/aktiveringslas-begagnad-iphone.webp",
+		"sha256": "b75ea87e1fa767e7c63cfea45cfddf07dc7ade0009d213145507ff6e2ba49300",
+		"use": "guide",
+		"source": "AI-genererad. Originalfilens metadata (C2PA) anger OpenAI/ChatGPT; signaturen har inte verifierats kryptografiskt. Nedskalad i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Skickad av projektägaren, som har godkänt publiceringen 2026-12-29 efter att ha informerats om att bilden registreras som AI-genererad enligt filens metadata. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-29"
+		}
+	},
+	{
+		"file": "public/images/guider/bankid-mobiler-2027-kvadrat.webp",
+		"sha256": "0ac1496ec9238ab60a087292b9c30a2e545e78021f09aea5f92f06331ad2eb48",
+		"use": "guide",
+		"source": "AI-genererad. Originalfilens metadata (C2PA) anger OpenAI/ChatGPT; signaturen har inte verifierats kryptografiskt. Kvadratiskt utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Skickad av projektägaren, som har godkänt publiceringen 2026-12-29 efter att ha informerats om att bilden registreras som AI-genererad enligt filens metadata. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-29"
 		}
 	},
 	{
@@ -40,6 +76,30 @@
 		}
 	},
 	{
+		"file": "public/images/guider/bankid-mobiler-2027.webp",
+		"sha256": "413d15232199166184837c3da2cf6e720d3bce6947caa33f8657f54ad5c377b7",
+		"use": "guide",
+		"source": "AI-genererad. Originalfilens metadata (C2PA) anger OpenAI/ChatGPT; signaturen har inte verifierats kryptografiskt. Nedskalad i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Skickad av projektägaren, som har godkänt publiceringen 2026-12-29 efter att ha informerats om att bilden registreras som AI-genererad enligt filens metadata. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-29"
+		}
+	},
+	{
+		"file": "public/images/guider/byta-till-ny-iphone-kvadrat.webp",
+		"sha256": "fd783f668cf74549dd4b5dcf652b32403d5d5e99d49d11cbce00460ff4d194eb",
+		"use": "guide",
+		"source": "AI-genererad. Originalfilens metadata (C2PA) anger OpenAI/ChatGPT; signaturen har inte verifierats kryptografiskt. Kvadratiskt utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Skickad av projektägaren, som har godkänt publiceringen 2026-12-29 efter att ha informerats om att bilden registreras som AI-genererad enligt filens metadata. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-29"
+		}
+	},
+	{
 		"file": "public/images/guider/byta-till-ny-iphone.svg",
 		"sha256": "344cfdc9dbbf7c3f40cd1b77d2b4d00a13ee02296b97e52a42b10d4160bf5ca7",
 		"use": "guide",
@@ -47,6 +107,30 @@
 		"rights": {
 			"status": "egen",
 			"basis": "Egen illustration."
+		}
+	},
+	{
+		"file": "public/images/guider/byta-till-ny-iphone.webp",
+		"sha256": "7a56b32ecf1d179cfdb68a698ab526ec6eb9be50131b5671fb763253349cf488",
+		"use": "guide",
+		"source": "AI-genererad. Originalfilens metadata (C2PA) anger OpenAI/ChatGPT; signaturen har inte verifierats kryptografiskt. Nedskalad i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Skickad av projektägaren, som har godkänt publiceringen 2026-12-29 efter att ha informerats om att bilden registreras som AI-genererad enligt filens metadata. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-29"
+		}
+	},
+	{
+		"file": "public/images/guider/fukt-i-laddningsuttaget-kvadrat.webp",
+		"sha256": "3492bb643bd8d0990aaeeac553eb3040bfebd1a4a87ae53a59ad6222c52fdd5c",
+		"use": "guide",
+		"source": "AI-genererad. Originalfilens metadata (C2PA) anger OpenAI/ChatGPT; signaturen har inte verifierats kryptografiskt. Kvadratiskt utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Skickad av projektägaren, som har godkänt publiceringen 2026-12-29 efter att ha informerats om att bilden registreras som AI-genererad enligt filens metadata. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-29"
 		}
 	},
 	{
@@ -60,6 +144,30 @@
 		}
 	},
 	{
+		"file": "public/images/guider/fukt-i-laddningsuttaget.webp",
+		"sha256": "235a2f58dc265f239b50e77c57cf1a8897acc035e862266ae3efbbc9a4390252",
+		"use": "guide",
+		"source": "AI-genererad. Originalfilens metadata (C2PA) anger OpenAI/ChatGPT; signaturen har inte verifierats kryptografiskt. Nedskalad i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Skickad av projektägaren, som har godkänt publiceringen 2026-12-29 efter att ha informerats om att bilden registreras som AI-genererad enligt filens metadata. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-29"
+		}
+	},
+	{
+		"file": "public/images/guider/icloud-fullt-kvadrat.webp",
+		"sha256": "4cf4ab730a86b90c1aa0e8ab11667e515123cb20ca0471858c65eb7995b728d0",
+		"use": "guide",
+		"source": "AI-genererad. Originalfilens metadata (C2PA) anger OpenAI/ChatGPT; signaturen har inte verifierats kryptografiskt. Kvadratiskt utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Skickad av projektägaren, som har godkänt publiceringen 2026-12-29 efter att ha informerats om att bilden registreras som AI-genererad enligt filens metadata. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-29"
+		}
+	},
+	{
 		"file": "public/images/guider/icloud-fullt.svg",
 		"sha256": "f5420f30fbc0f4746052cb9e252feb1a57d5bfcc878d09ff922b325d80780093",
 		"use": "guide",
@@ -67,6 +175,18 @@
 		"rights": {
 			"status": "egen",
 			"basis": "Egen illustration."
+		}
+	},
+	{
+		"file": "public/images/guider/icloud-fullt.webp",
+		"sha256": "ea799e237ac84e5ece0dcdfcedd291d1c30c8e1ec9c71d22c789823fa2a86846",
+		"use": "guide",
+		"source": "AI-genererad. Originalfilens metadata (C2PA) anger OpenAI/ChatGPT; signaturen har inte verifierats kryptografiskt. Nedskalad i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Skickad av projektägaren, som har godkänt publiceringen 2026-12-29 efter att ha informerats om att bilden registreras som AI-genererad enligt filens metadata. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-29"
 		}
 	},
 	{
