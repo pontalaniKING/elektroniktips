@@ -1,0 +1,125 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
+import ArticleList from '../components/ArticleList.astro';
+import { formatDate } from '../i18n';
+import { ARTICLE_AUTHOR, articleCategories, articlePath } from '../lib/articles';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+	article: CollectionEntry<'articles'>;
+	related: CollectionEntry<'articles'>[];
+	headings: MarkdownHeading[];
+}
+
+const { article, related, headings } = Astro.props;
+const { title, seoTitle, description, lead, publishedAt, updatedAt, sources } = article.data;
+const category = articleCategories[article.data.category];
+const toc = headings.filter((h) => h.depth === 2);
+const url = (path: string) => new URL(path, Astro.site).href;
+const organization = { '@type': 'Organization', name: 'Elektroniktips', url: url('/') };
+const day = (date: Date) => date.toISOString().slice(0, 10);
+
+const jsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'Article',
+		headline: title,
+		description,
+		inLanguage: 'sv-SE',
+		datePublished: day(publishedAt),
+		dateModified: day(updatedAt),
+		author: { '@type': 'Organization', name: ARTICLE_AUTHOR, url: url('/') },
+		publisher: organization,
+		mainEntityOfPage: url(articlePath(article.id)),
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			['Hem', '/'],
+			['Guider & hjälp', '/guider/'],
+			[title, articlePath(article.id)],
+		].map(([name, path], index) => ({ '@type': 'ListItem', position: index + 1, name, item: url(path) })),
+	},
+];
+---
+
+<BaseLayout title={seoTitle} description={description} article={{ publishedAt, updatedAt }} jsonLd={jsonLd}>
+	<article class="section article">
+		<nav class="breadcrumb" aria-label="Brödsmulor">
+			<a href="/">Hem</a><span aria-hidden="true">/</span>
+			<a href="/guider/">Guider &amp; hjälp</a><span aria-hidden="true">/</span>
+			<span>{title}</span>
+		</nav>
+		<div class="prose">
+			<header>
+				<h1>{title}</h1>
+				<p class="byline">
+					Av {ARTICLE_AUTHOR}<br />
+					Publicerad <time datetime={day(publishedAt)}>{formatDate(publishedAt)}</time>{' · '}
+					Uppdaterad <time datetime={day(updatedAt)}>{formatDate(updatedAt)}</time>
+				</p>
+				<p class="lead">{lead}</p>
+			</header>
+
+			{toc.length >= 4 && (
+				<nav class="toc" aria-labelledby="innehallsrubrik">
+					<p id="innehallsrubrik">Innehåll</p>
+					<ul>
+						{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+					</ul>
+				</nav>
+			)}
+
+			<slot />
+
+			<section class="sources" aria-labelledby="artikelns-kallor">
+				<h2 id="artikelns-kallor">Källor</h2>
+				<ul>
+					{sources.map((s) => (
+						<li>
+							<a href={s.url} rel="noopener">{s.title}</a>, {s.publisher}{s.english && ' (på engelska)'}.
+							Kontrollerad {formatDate(s.checkedAt)}.
+						</li>
+					))}
+				</ul>
+			</section>
+			<p class="category-link">Mer om mobiler: <a href={category.href}>så väljer du rätt mobil</a>.</p>
+		</div>
+
+		{related.length > 0 && (
+			<aside class="related" aria-labelledby="las-ocksa">
+				<h2 id="las-ocksa">Läs också</h2>
+				<ArticleList items={related} />
+			</aside>
+		)}
+	</article>
+</BaseLayout>
+
+<style>
+	.article { padding-top: 45px; }
+	h1 { margin-bottom: 18px; font-size: clamp(31px, 5vw, 46px); letter-spacing: -1px; }
+	.byline { margin-bottom: 24px; color: var(--muted); font-size: 14px; }
+	.prose .lead { font-size: 20px; line-height: 1.6; color: var(--ink); }
+	.toc { margin: 28px 0; padding: 20px 24px; border-radius: var(--radius-m); background: var(--surface-soft); font-size: 15px; }
+	.toc p { margin: 0 0 8px; font-weight: 700; }
+	.toc ul { margin: 0; padding-left: 20px; }
+	.prose .toc li { margin-bottom: .2em; }
+	.prose :global(h3) { margin: 1.5em 0 .4em; font-size: 20px; }
+	.prose :global(ul), .prose :global(ol) { padding-left: 24px; }
+	.prose :global(table) { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 15px; margin: 0 0 1.2em; }
+	.prose :global(th), .prose :global(td) { padding: 10px 12px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+	.prose :global(th) { background: var(--surface-soft); }
+	.prose :global(blockquote) { margin: 1.2em 0; padding: 14px 18px; border-left: 4px solid var(--blue); background: var(--blue-soft); border-radius: 0 var(--radius-s) var(--radius-s) 0; }
+	.prose :global(blockquote p) { margin: 0; }
+	@media (max-width: 600px) {
+		.prose :global(table) { display: table; font-size: 14px; }
+		.prose :global(th), .prose :global(td) { padding: 8px 6px; hyphens: auto; overflow-wrap: break-word; }
+	}
+	.sources { margin-top: 40px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 14px; hyphens: auto; overflow-wrap: break-word; }
+	.sources h2 { font-size: 20px; }
+	.category-link { margin-top: 24px; }
+	.related { margin-top: 55px; }
+	.related h2 { margin-bottom: 18px; font-size: 27px; }
+</style>

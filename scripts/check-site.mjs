@@ -90,6 +90,35 @@ const binaries = readdirSync(root, { recursive: true, encoding: 'utf8' })
 	}));
 errors.push(...findImageLeaks(binaries, catalog));
 errors.push(...findUnapprovedFiles(root, '.'), ...(await findProductLookalikes('.')));
+// Artiklar: utkast får inte synas, publicerade ska kunna indexeras och finnas i sitemap.
+const articleDir = 'src/content/articles';
+const sitemap = readdirSync(root).filter((f) => /^sitemap-\d+\.xml$/.test(f)).map((f) => readFileSync(join(root, f), 'utf8')).join('');
+for (const name of existsSync(articleDir) ? readdirSync(articleDir).filter((f) => f.endsWith('.md') && f !== 'README.md') : []) {
+	const id = name.slice(0, -3);
+	const head = readFileSync(join(articleDir, name), 'utf8').split(/^---\s*$/m)[1] ?? '';
+	const field = (key) => new RegExp(`^${key}:\\s*"?(.*?)"?\\s*$`, 'm').exec(head)?.[1];
+	const page = join(root, 'guider', id, 'index.html');
+	if (field('status') !== 'published') {
+		if (isFile(page)) errors.push(`${name}: utkastet har fått en sida.`);
+		for (const value of [field('title'), field('description'), `/guider/${id}/`]) {
+			const hit = value && texts.find((file) => file.text.includes(value));
+			if (hit) errors.push(`${hit.path}: innehåller utkastet ${name}.`);
+		}
+		continue;
+	}
+	if (!isFile(page)) {
+		errors.push(`${name}: publicerad artikel saknar sida.`);
+		continue;
+	}
+	const html = readFileSync(page, 'utf8');
+	const url = `https://elektroniktips.com/guider/${id}/`;
+	if (!html.includes(`<link rel="canonical" href="${url}"`)) errors.push(`/guider/${id}/: fel eller saknad canonical.`);
+	if (/name="robots"[^>]*noindex/.test(html)) errors.push(`/guider/${id}/: har noindex.`);
+	if (!sitemap.includes(`<loc>${url}</loc>`)) errors.push(`/guider/${id}/: saknas i sitemap.`);
+	const types = all(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g).map((json) => JSON.parse(json)['@type']);
+	if (!types.includes('Article') || !types.includes('BreadcrumbList')) errors.push(`/guider/${id}/: saknar strukturerad data.`);
+}
+
 const gatedFile = 'worker/generated/gated-data.json';
 errors.push(...findGatedDataErrors(isFile(gatedFile) ? readFileSync(gatedFile, 'utf8') : null, catalog));
 

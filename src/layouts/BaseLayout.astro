@@ -10,6 +10,8 @@ interface Props {
 	description: string;
 	image?: ImageMetadata;
 	noindex?: boolean;
+	article?: { publishedAt: Date; updatedAt: Date };
+	jsonLd?: object[];
 	locale?: Locale;
 }
 

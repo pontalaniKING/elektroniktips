@@ -1,7 +1,11 @@
 ---
+import ArticleList from '../components/ArticleList.astro';
 import { categories } from '../config/navigation';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { publishedArticles } from '../lib/articles';
+
+const articles = (await publishedArticles()).slice(0, 6);
 
 ---
 
@@ -66,6 +70,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div><span>✓</span> Smartare köpbeslut</div>
     </div>
   </section>
+
+  {articles.length > 0 && (
+    <section class="section">
+      <div class="section-heading">
+        <span class="eyebrow">GUIDER &amp; HJÄLP</span>
+        <h2>Senaste guiderna</h2>
+        <p>Praktisk hjälp med mobilen, steg för steg. <a href="/guider/">Se alla guider</a>.</p>
+      </div>
+      <ArticleList items={articles} />
+    </section>
+  )}
 
   <section class="info-section">
     <div class="info-inner">

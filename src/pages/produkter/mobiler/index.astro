@@ -1,7 +1,9 @@
 ---
+import ArticleList from '../../../components/ArticleList.astro';
 import CategoryLanding from '../../../components/CategoryLanding.astro';
 import ProductCard from '../../../components/product/ProductCard.astro';
 import SourceList from '../../../components/SourceList.astro';
+import { publishedArticles } from '../../../lib/articles';
 import { siteCatalog } from '../../../lib/data/site';
 import { productList } from '../../../lib/product-page';
 
@@ -50,6 +52,7 @@ const products = [
 	{ icon: 'camera' as const, title: 'Bästa kameramobil', description: 'Hitta mobiler med intressanta kamerafunktioner.' },
 ];
 
+const guides = (await publishedArticles()).filter((a) => a.data.category === 'mobiler');
 const mobiles = productList(siteCatalog()); // visas bara när minst en mobil är publicerad
 ---
 
@@ -77,6 +80,16 @@ const mobiles = productList(siteCatalog()); // visas bara när minst en mobil ä
 			<div class="product-grid">
 				{mobiles.map((product) => <ProductCard product={product} />)}
 			</div>
+		</section>
+	)}
+
+	{guides.length > 0 && (
+		<section class="section" slot="extra" id="guider">
+			<div class="section-heading">
+				<span class="eyebrow">GUIDER &amp; HJÄLP</span>
+				<h2>Få hjälp med mobilen</h2>
+			</div>
+			<ArticleList items={guides} />
 		</section>
 	)}
 

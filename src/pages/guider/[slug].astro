@@ -1,0 +1,26 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { publishedArticles } from '../../lib/articles';
+
+export async function getStaticPaths() {
+	const articles = await publishedArticles();
+	return articles.map((article) => ({
+		params: { slug: article.id },
+		// Bara publicerade artiklar kan länkas som "Läs också".
+		props: { article, related: article.data.related.flatMap((id) => articles.filter((a) => a.id === id)) },
+	}));
+}
+
+interface Props {
+	article: CollectionEntry<'articles'>;
+	related: CollectionEntry<'articles'>[];
+}
+
+const { article, related } = Astro.props;
+const { Content, headings } = await render(article);
+---
+
+<ArticleLayout article={article} related={related} headings={headings}>
+	<Content />
+</ArticleLayout>

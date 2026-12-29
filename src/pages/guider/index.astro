@@ -1,0 +1,27 @@
+---
+import ArticleList from '../../components/ArticleList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { publishedArticles } from '../../lib/articles';
+
+const articles = await publishedArticles();
+---
+
+<BaseLayout
+	title="Guider och hjälp för mobil och teknik | Elektroniktips"
+	description="Praktiska guider om mobilen: BankID, iCloud, byte till ny iPhone, begagnatköp och fukt i laddningsuttaget. Steg för steg, med källor."
+>
+	<section class="section">
+		<nav class="breadcrumb" aria-label="Brödsmulor">
+			<a href="/">Hem</a><span aria-hidden="true">/</span><span>Guider &amp; hjälp</span>
+		</nav>
+		<div class="section-heading">
+			<h1>Guider och hjälp</h1>
+			<p>Praktiska svar på vanliga frågor om mobilen, steg för steg och med källor.</p>
+		</div>
+		<ArticleList items={articles} />
+	</section>
+</BaseLayout>
+
+<style>
+	h1 { margin-bottom: 14px; font-size: clamp(34px, 5vw, 48px); letter-spacing: -1px; }
+</style>
