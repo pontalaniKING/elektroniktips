@@ -5,9 +5,9 @@ import { articlePath, publishedArticles } from '../../lib/articles';
 const articles = await publishedArticles();
 const main = articles.find((a) => a.data.featured) ?? articles[0];
 const others = articles.filter((a) => a !== main);
-const latest = others.slice(0, 3);
-// Raden nedanför visar resten. Är de färre än tre fylls den på ur sidopanelen.
-const rest = others.slice(3);
+// De synliga platserna med bild går till guider som har en bild. Övriga visas som text nedanför.
+const latest = others.filter((a) => a.data.image).slice(0, 3);
+const rest = others.filter((a) => !latest.includes(a));
 const more = [...rest, ...latest.slice(0, Math.max(0, 3 - rest.length))];
 const fallback = { src: '/images/illustrationer/smartfon.svg', small: undefined, alt: '' };
 const picture = (a: (typeof articles)[number]) => a.data.image ?? fallback;
@@ -68,10 +68,12 @@ const picture = (a: (typeof articles)[number]) => a.data.image ?? fallback;
 				<h2 id="fler-guider">Fler guider</h2>
 				<ol>
 					{more.map((a, index) => (
-						<li>
-							<a class="thumb" href={articlePath(a.id)} tabindex="-1" aria-hidden="true">
-								<img src={picture(a).small ?? picture(a).src} alt="" width="480" height="480" loading="lazy" />
-							</a>
+						<li class:list={{ plain: !a.data.image }}>
+							{a.data.image && (
+								<a class="thumb" href={articlePath(a.id)} tabindex="-1" aria-hidden="true">
+									<img src={picture(a).small ?? picture(a).src} alt="" width="480" height="480" loading="lazy" />
+								</a>
+							)}
 							<div>
 								<span class="number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
 								<h3><a href={articlePath(a.id)}>{a.data.title}</a></h3>
@@ -124,6 +126,7 @@ const picture = (a: (typeof articles)[number]) => a.data.image ?? fallback;
 	.more > h2 { margin: 0 0 22px; padding-bottom: 10px; border-bottom: 2px solid var(--border-strong); color: var(--ink); font-size: 24px; }
 	.more ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin: 0; padding: 0; list-style: none; }
 	.more li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; align-items: start; margin: 0; }
+	.more li.plain { grid-template-columns: minmax(0, 1fr); }
 	.thumb { display: block; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-s); background: #eaf1fd; }
 	.number { display: block; margin-bottom: 4px; color: #8a94a8; font-size: 22px; font-weight: 700; line-height: 1; }
 	.more h3 { margin: 0 0 8px; color: var(--ink); font-size: 17px; line-height: 1.25; }
