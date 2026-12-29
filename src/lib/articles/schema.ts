@@ -19,6 +19,10 @@ export const article = z
 		updatedAt: z.coerce.date(),
 		/** Faktarutan högst upp. Får bara upprepa det som står och är belagt i brödtexten. */
 		facts: z.array(z.strictObject({ label: z.string().min(1), value: z.string().min(1) })).min(2).max(6).optional(),
+		/** Bild på översikten. Filen ska stå i src/config/site-images.json. */
+		image: z.strictObject({ src: z.string().regex(/^\/images\/guider\/[a-z0-9-]+\.svg$/), alt: z.string().min(10) }).optional(),
+		/** Stor huvudartikel på översikten. Utan någon markerad visas den nyaste. */
+		featured: z.boolean().default(false),
 		category: z.enum(['mobiler']),
 		related: z.array(slug).default([]),
 		sources: z

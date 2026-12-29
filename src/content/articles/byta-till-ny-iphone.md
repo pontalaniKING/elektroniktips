@@ -8,6 +8,7 @@ approval: "Förhandsgodkänd av sajtens ägare 2026-12-29"
 publishedAt: 2026-12-29
 updatedAt: 2026-12-29
 category: mobiler
+image: { src: /images/guider/byta-till-ny-iphone.svg, alt: "Illustration av två mobiler med en pil som visar dataöverföring" }
 facts:
   - { label: "Enklaste flytten", value: "Snabbstart" }
   - { label: "Tillfällig iCloud-lagring", value: "21 dagar, kan förlängas" }

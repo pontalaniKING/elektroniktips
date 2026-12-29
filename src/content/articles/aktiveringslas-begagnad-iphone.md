@@ -8,6 +8,7 @@ approval: "Förhandsgodkänd av sajtens ägare 2026-12-29"
 publishedAt: 2026-12-29
 updatedAt: 2026-12-29
 category: mobiler
+image: { src: /images/guider/aktiveringslas-begagnad-iphone.svg, alt: "Illustration av en mobil med en låssymbol" }
 facts:
   - { label: "Köp inte om", value: "skärmen visar att iPhonen är låst till ägaren" }
   - { label: "Betala först", value: "när telefonen är raderad och går att ställa in" }

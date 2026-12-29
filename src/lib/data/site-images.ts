@@ -10,6 +10,7 @@ export const LIST = 'src/config/site-images.json';
 /** Vad en post får vara och var den får ligga. Bara startsidan får ha foton. */
 const USES: Record<string, RegExp> = {
 	kategori: /^public\/images\/kategorier\/[a-z0-9-]+\.svg$/,
+	guide: /^public\/images\/guider\/[a-z0-9-]+\.svg$/,
 	reservbild: /^public\/images\/illustrationer\/[a-z0-9-]+\.svg$/,
 	startsida: /^public\/images\/start\/[a-z0-9-]+\.(avif|webp|jpg)$/,
 	ikon: /^public\/favicon\.(svg|ico)$/,

@@ -8,6 +8,8 @@ approval: "Förhandsgodkänd av sajtens ägare 2026-12-29"
 publishedAt: 2026-12-29
 updatedAt: 2026-12-29
 category: mobiler
+image: { src: /images/guider/bankid-mobiler-2027.svg, alt: "Illustration av en mobil med godkänd id-kontroll och ett id-kort" }
+featured: true
 facts:
   - { label: "Krav i dag, iPhone", value: "iOS 16 eller senare" }
   - { label: "Krav i dag, Android", value: "Android 9 eller senare med Google Play-tjänster" }

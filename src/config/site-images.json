@@ -20,6 +20,56 @@
 		}
 	},
 	{
+		"file": "public/images/guider/aktiveringslas-begagnad-iphone.svg",
+		"sha256": "bf3aa7ecb5807f738fa68450ced9473e59d41603f420c26153616382facbaaa7",
+		"use": "guide",
+		"source": "Ritad för Elektroniktips 2026-12-29.",
+		"rights": {
+			"status": "egen",
+			"basis": "Egen illustration."
+		}
+	},
+	{
+		"file": "public/images/guider/bankid-mobiler-2027.svg",
+		"sha256": "297ad114ab4ef8b359666cfd8cb04def6a8301614d4bbe149fe3f1c361d60889",
+		"use": "guide",
+		"source": "Ritad för Elektroniktips 2026-12-29.",
+		"rights": {
+			"status": "egen",
+			"basis": "Egen illustration."
+		}
+	},
+	{
+		"file": "public/images/guider/byta-till-ny-iphone.svg",
+		"sha256": "344cfdc9dbbf7c3f40cd1b77d2b4d00a13ee02296b97e52a42b10d4160bf5ca7",
+		"use": "guide",
+		"source": "Ritad för Elektroniktips 2026-12-29.",
+		"rights": {
+			"status": "egen",
+			"basis": "Egen illustration."
+		}
+	},
+	{
+		"file": "public/images/guider/fukt-i-laddningsuttaget.svg",
+		"sha256": "b09c5c78e2d92cd8739747f1b36ec5051d499d0d98ed950b00e9ded4f5067473",
+		"use": "guide",
+		"source": "Ritad för Elektroniktips 2026-12-29.",
+		"rights": {
+			"status": "egen",
+			"basis": "Egen illustration."
+		}
+	},
+	{
+		"file": "public/images/guider/icloud-fullt.svg",
+		"sha256": "f5420f30fbc0f4746052cb9e252feb1a57d5bfcc878d09ff922b325d80780093",
+		"use": "guide",
+		"source": "Ritad för Elektroniktips 2026-12-29.",
+		"rights": {
+			"status": "egen",
+			"basis": "Egen illustration."
+		}
+	},
+	{
 		"file": "public/images/illustrationer/smartfon.svg",
 		"sha256": "32ee8ad1b92fc3ea143ff6a2b1b7ce44aaa4ae5350d320d51fa349f3a4d00872",
 		"use": "reservbild",

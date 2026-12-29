@@ -8,6 +8,7 @@ approval: "Förhandsgodkänd av sajtens ägare 2026-12-29"
 publishedAt: 2026-12-29
 updatedAt: 2026-12-29
 category: mobiler
+image: { src: /images/guider/icloud-fullt.svg, alt: "Illustration av en mobil med bilder framför ett moln" }
 facts:
   - { label: "Ingår utan kostnad", value: "5 GB iCloud-lagring" }
   - { label: "Före du raderar", value: "Kopiera bilderna och kontrollera kopian" }
