@@ -13,7 +13,7 @@ facts:
   - { label: "iPhone 14 och äldre", value: "80 % efter 500 cykler" }
   - { label: "Var", value: "Inställningar, Batteri" }
   - { label: "Byt när", value: "Telefonen varnar eller tiden inte räcker" }
-related: [kopa-begagnad-iphone, fukt-i-laddningsuttaget]
+related: [kopa-begagnad-iphone, fukt-i-laddningsuttaget, iphone-batteriet-tar-slut-snabbt]
 sources:
   - { publisher: "Apple", title: "Batteri och prestanda för iPhone", url: "https://support.apple.com/en-sa/101575", checkedAt: 2026-12-30, english: true }
   - { publisher: "Apple", title: "Batteri och prestanda för iPhone 11 och senare", url: "https://support.apple.com/en-sa/106348", checkedAt: 2026-12-30, english: true }
@@ -53,6 +53,6 @@ Ett byte kan hjälpa om telefonen visar att hälsan är kraftigt försämrad, om
 
 ## Så kan du spara på batteriet
 
-På iPhone 15 och senare kan du ställa in en **laddningsgräns** eller använda **optimerad batteriladdning**. På iPhone 14 och äldre finns optimerad batteriladdning. Du hittar inställningarna bland batteriinställningarna.
+På iPhone 15 och senare kan du ställa in en **laddningsgräns** eller använda **optimerad batteriladdning**. På iPhone 14 och äldre finns optimerad batteriladdning. Du hittar inställningarna bland batteriinställningarna. Tar batteriet slut fort redan under dagen kan du [felsöka batteriförbrukningen](/guider/iphone-batteriet-tar-slut-snabbt/).
 
 Ska du köpa begagnat? Kontrollera batterihälsan tillsammans med [resten av listan](/guider/kopa-begagnad-iphone/).
