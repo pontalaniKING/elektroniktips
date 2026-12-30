@@ -38,9 +38,9 @@ Telefonen kan tillfälligt ta bort appdata själv för att få plats. Du kan ock
 
 ## 5. Uppdatera via dator
 
-Går det fortfarande inte kan du uppdatera med en Mac eller med en Windowsdator. Säkerhetskopiera först.
+Går det fortfarande inte kan du uppdatera med en Mac (Finder) eller en Windowsdator (appen Apple Devices).
 
-## Säkerhetskopiera först
+## Innan du uppdaterar via dator
 
 Se till att bilder och annat viktigt finns i iCloud eller på en dator innan du försöker igen, särskilt om du ska uppdatera med kabel. Då förlorar du inget om något går fel.
 

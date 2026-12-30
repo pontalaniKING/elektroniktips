@@ -1,7 +1,7 @@
 ---
-title: "iPhone-batteriet tar slut snabbt: gör så här"
-seoTitle: "iPhone batteriet tar slut snabbt: så felsöker du"
-description: "Tar batteriet i din iPhone slut fort? Se vad som drar ström, ändra rätt inställningar och kontrollera batterihälsan innan du byter."
+title: "iPhone drar batteri: gör så här"
+seoTitle: "iPhone drar batteri efter uppdatering? Så felsöker du"
+description: "Drar din iPhone batteri efter en uppdatering eller tar det slut fort i vardagen? Se vad som drar ström och vad som faktiskt hjälper."
 lead: "Börja under Inställningar och Batteri. Där ser du vad som drar ström. Har du nyss uppdaterat väntar du några dagar, och har batteriet tappat mycket kapacitet hjälper inga inställningar fullt ut."
 status: published
 approval: "Förhandsgodkänd av sajtens ägare 2026-12-30 (20 nya guider)"
@@ -26,7 +26,7 @@ sources:
 
 Sticker en app ut kan du uppdatera den, begränsa den eller ta bort den.
 
-## 2. Har du nyss uppdaterat?
+## 2. Drar iPhone batteri efter en uppdatering?
 
 Efter en uppdatering fortsätter telefonen att arbeta i bakgrunden. Det kan påverka batteritiden tillfälligt. Vänta några dagar innan du drar slutsatser.
 

@@ -22,7 +22,7 @@ sources:
 1. Öppna **Inställningar** och **Wi-Fi** och se att det är påslaget.
 2. Tryck på nätets namn. En blå bock visar att du är ansluten.
 3. Kontrollera att **flygplansläge** är av.
-4. Slå av **Anslutningshjälp** (Connectivity Assist) om den visas under Wi-Fi.
+4. Slå av **Connectivity Assist** under Wi-Fi om valet finns (namnet kan vara översatt i din telefon).
 5. Är wifi-reglaget grått, starta om telefonen.
 
 ## 2. Ta bort VPN och säkerhetsappar tillfälligt
@@ -31,7 +31,7 @@ Har du en VPN eller ett säkerhetsprogram, ta bort det, starta om och testa. Lö
 
 ## 3. Kontrollera routern
 
-- Drar andra enheter nytta av nätet?
+- Kommer andra enheter ut på internet via samma nät?
 - Dra ur strömmen till router och modem och koppla in igen.
 - Uppdatera routerns programvara.
 - Har routern två band, prova 5 GHz i stället för 2,4 GHz.

@@ -1,8 +1,8 @@
 ---
 title: "Stäng av mobilsvar: så gör du hos din operatör"
-seoTitle: "Stäng av mobilsvar hos Telia, Tele2 och Tre"
-description: "Så stänger du av mobilsvaret eller röstbrevlådan hos Telia, Tele2 och Tre, och så fungerar det med vidarekoppling."
-lead: "Mobilsvaret stängs av hos operatören, inte i en vanlig app i telefonen. Hos Telia gör du det via 133, hos Tele2 i Mitt Tele2 och hos Tre i Mitt3."
+seoTitle: "Stäng av mobilsvar: Telia, Tele2, Telenor och Tre"
+description: "Så stänger du av mobilsvaret hos Telia, Tele2, Telenor och Tre, med koder och menyval, och kontrollerar att det blev avstängt."
+lead: "Mobilsvaret stängs av hos operatören. Telia gör det via 133, Tele2 i Mitt Tele2, Telenor i Mitt Telenor eller med sms till 222 och Tre i Mitt3."
 status: published
 approval: "Förhandsgodkänd av sajtens ägare 2026-12-30 (20 nya guider)"
 publishedAt: 2026-12-30
@@ -11,9 +11,12 @@ category: mobiler
 facts:
   - { label: "Telia", value: "Ring 133" }
   - { label: "Tele2", value: "Mitt Tele2" }
+  - { label: "Telenor", value: "Mitt Telenor eller sms till 222" }
   - { label: "Tre", value: "Mitt3" }
 related: [puk-kod, blockera-nummer, wifi-samtal]
 sources:
+  - { publisher: "Telenor", title: "Inställningar i röstbrevlådan", url: "https://www.telenor.se/support/mobiltelefoni/rostbrevladan/installningar/", checkedAt: 2026-12-30 }
+  - { publisher: "Telenor", title: "Att stänga av röstbrevlådan", url: "https://www.telenor.se/support/mobiltelefoni/rostbrevladan/att-stanga-av-rostbrevladan/", checkedAt: 2026-12-30 }
   - { publisher: "Telia", title: "Aktivera eller ändra mobilsvar", url: "https://www.telia.se/support/mobiltelefoni/guider/mobilsvar", checkedAt: 2026-12-30 }
   - { publisher: "Tele2", title: "Röstbrevlåda i mobilen", url: "https://www.tele2.se/kundservice/mobiltelefoni/telefonsvarare", checkedAt: 2026-12-30 }
   - { publisher: "Tre", title: "Ringa och surfa utomlands", url: "https://www.tre.se/utland", checkedAt: 2026-12-30 }
@@ -43,9 +46,19 @@ Tele2 skickar också sms när någon har ringt röstbrevlådan utan att lämna m
 2. Välj abonnemanget och gå till **Abonnemangsdetaljer**.
 3. Under **Samtalsinställningar** stänger du av **3Svar**.
 
-## Telenor eller annan operatör
+## Telenor
 
-Vi har inte hittat en aktuell anvisning från Telenor för privatkunder som vi kan återge. Logga in i Mitt Telenor eller kontakta kundservice. Detsamma gäller andra operatörer.
+**Abonnemang:**
+
+1. Öppna appen **Mitt Telenor**.
+2. Välj **Inställningar** och **Röstbrevlåda och vidarekoppling**.
+3. Dra reglaget så att **Aldrig** är markerat.
+
+**Kontantkort:** skicka sms med texten **SVARARE AV** till **222**. Du slår på den igen med **SVARARE PÅ** till samma nummer.
+
+## Annan operatör
+
+Har du en annan operatör hittar du inställningen i kundportalen eller hos kundservice. Koderna ovan gäller inte säkert där.
 
 ## Ska du utomlands?
 

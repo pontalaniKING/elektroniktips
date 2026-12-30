@@ -5,7 +5,24 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { publishedArticles } from '../lib/articles';
 
-const articles = (await publishedArticles()).slice(0, 6);
+const all = await publishedArticles();
+const articles = all.slice(0, 6);
+
+// Handplockade genvägar till guider om vanliga problem. Ordningen är avsiktlig.
+const commonProblems = [
+  'iphone-batteriet-tar-slut-snabbt',
+  'iphone-startar-inte',
+  'puk-kod',
+  'stanga-av-mobilsvar',
+  'glomt-pin-kod-samsung',
+  'glomt-losenkoden-iphone',
+  'mobilen-har-ingen-tackning',
+  'iphone-ansluter-inte-till-wifi',
+  'visa-wifi-losenord-mobil',
+  'samsung-lagringen-full',
+  'ta-skarmdump-mobil',
+  'sparra-stulen-mobil',
+].flatMap((id) => all.filter((article) => article.id === id));
 
 ---
 
@@ -79,6 +96,19 @@ const articles = (await publishedArticles()).slice(0, 6);
         <p>Praktisk hjälp med mobilen, steg för steg. <a href="/guider/">Se alla guider</a>.</p>
       </div>
       <ArticleList items={articles} />
+    </section>
+  )}
+
+  {commonProblems.length > 0 && (
+    <section class="section" aria-labelledby="vanliga-problem">
+      <div class="section-heading">
+        <h2 id="vanliga-problem">Vanliga problem med mobilen</h2>
+      </div>
+      <ul class="problem-links">
+        {commonProblems.map((article) => (
+          <li><a href={`/guider/${article.id}/`}>{article.data.title}</a></li>
+        ))}
+      </ul>
     </section>
   )}
 
@@ -206,6 +236,23 @@ const articles = (await publishedArticles()).slice(0, 6);
     color: var(--blue);
     margin-right: 7px;
     font-weight: 700;
+  }
+
+  .problem-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .problem-links a {
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink);
+    font-weight: 600;
   }
 
   .info-section {

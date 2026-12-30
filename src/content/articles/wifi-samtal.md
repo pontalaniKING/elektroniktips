@@ -10,7 +10,7 @@ updatedAt: 2026-12-30
 category: mobiler
 facts:
   - { label: "iPhone", value: "Mobilnät, WiFi-samtal" }
-  - { label: "Samsung", value: "Anslutning, WiFi-samtal" }
+  - { label: "Samsung", value: "Anslutningar, WiFi-samtal" }
   - { label: "Utomlands", value: "Kontrollera operatören" }
 related: [mobilen-har-ingen-tackning, dela-internet-fran-mobilen, stanga-av-mobilsvar]
 sources:
@@ -29,11 +29,11 @@ sources:
 
 ## Samsung Galaxy
 
-1. Öppna **Inställningar** och **Anslutning**.
+1. Öppna **Inställningar** och **Anslutningar**.
 2. Tryck på **WiFi-samtal** och slå på det.
 3. Välj om wifi eller mobilnät ska prioriteras, om valet visas.
 
-Menyn kan heta och ligga olika beroende på modell.
+Menyn kan heta och ligga olika beroende på modell och operatör. Hittar du den inte, sök på ”samtal” i inställningarna eller titta i inställningarna i appen **Telefon**.
 
 ## Vad säger operatörerna?
 
@@ -54,7 +54,7 @@ Har du Telia eller en annan operatör kontrollerar du stödet hos dem.
 
 Wifi-samtal hjälper när täckningen är dålig inomhus men du har ett fungerande bredband, till exempel i en källare, en stuga eller ett hus med tjocka väggar. Det hjälper inte om det trådlösa nätet i sig är svagt eller tappar kontakten. Testa i så fall närmare routern.
 
-Vid nödsamtal kan adressen du angett behöva stämma, så uppdatera den om du flyttar och telefonen frågar efter den.
+Har du angett en adress för nödsamtal bör du uppdatera den om du flyttar.
 
 <div class="box box-info">
 

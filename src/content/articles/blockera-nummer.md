@@ -14,6 +14,7 @@ facts:
   - { label: "NIX, telefon", value: "077-228 00 00" }
 related: [stanga-av-mobilsvar, sparra-stulen-mobil]
 sources:
+  - { publisher: "Samsung", title: "Samtal bryts eller nätverkssignal saknas", url: "https://www.samsung.com/se/support/mobile-devices/calls-disconnect-no-network-signal-samsung-galaxy/", checkedAt: 2026-12-30 }
   - { publisher: "Apple", title: "Block phone numbers and contacts", url: "https://support.apple.com/en-us/111104", checkedAt: 2026-12-30, english: true }
   - { publisher: "Apple", title: "Manage unknown callers on iPhone", url: "https://support.apple.com/en-us/111106", checkedAt: 2026-12-30, english: true }
   - { publisher: "Samsung", title: "Block a phone number on your Galaxy phone", url: "https://www.samsung.com/us/support/answer/ANS10002869/", checkedAt: 2026-12-30, english: true }
@@ -39,7 +40,7 @@ Tänk på att även vården, skolan och bud kan ringa från nummer som inte finn
 ## Blockera på Samsung
 
 1. Öppna **Telefon** och menyn med tre punkter, sedan **Inställningar**.
-2. Välj att blockera nummer.
+2. Tryck på **Blockera nummer**.
 3. Lägg till numret.
 
 ## Registrera dig i NIX-Telefon

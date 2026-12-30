@@ -50,7 +50,7 @@ Be dem kontrollera att abonnemanget är aktivt, att telefonen inte är spärrad 
 | Det du ser | Troligen |
 | --- | --- |
 | Andra med samma operatör saknar också nät | Störning eller dålig täckning |
-| Ditt SIM fungerar i en annan telefon | Fel på din telefon |
+| Ditt SIM fungerar i en annan telefon | Troligen fel på telefonen |
 | Ditt SIM fungerar inte i någon telefon | SIM-kortet eller abonnemanget |
 
 Prova bara att flytta SIM-kortet om du har PIN-koden till hands.

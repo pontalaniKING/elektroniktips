@@ -22,7 +22,7 @@ sources:
 
 ## Stoppa och gissa inte
 
-PIN-koden och PUK-koden hör till SIM-kortet, inte till telefonen. PUK-koden har åtta siffror. Skriver du in den fel för många gånger behövs ett nytt SIM-kort, så ta fram rätt kod innan du försöker.
+PIN-koden och PUK-koden hör till SIM-kortet, inte till telefonen. PUK-koden har åtta siffror. Skriver du in den fel för många gånger spärras SIM-kortet och du måste beställa ett nytt (Tele2 anger tio försök). Ta därför fram rätt kod innan du försöker.
 
 ## Här hittar du PUK-koden
 
@@ -31,7 +31,7 @@ PIN-koden och PUK-koden hör till SIM-kortet, inte till telefonen. PUK-koden har
 | Telia | Logga in på Mitt Telia, välj abonnemanget och **Visa koder** |
 | Tele2 | Logga in på Mitt Tele2, tryck på **Mer Info** vid abonnemanget och gå till **SIM-kort** |
 | Telenor | Logga in i Mitt Telenor på webben eller i appen |
-| Tre | Logga in på Mitt3 och välj abonnemanget |
+| Tre | Logga in på Mitt3, välj abonnemanget och **Abonnemangsdetaljer** |
 
 Behöver du logga in med Mobilt BankID och telefonen är låst, använd en dator eller en annan enhet.
 
@@ -40,6 +40,10 @@ Behöver du logga in med Mobilt BankID och telefonen är låst, använd en dator
 Titta på plastkortet som SIM-kortet bröts loss från, eller i brevet det kom i. Hos Tele2 kan koden ligga under en grå skraprutan på SIM-kortsbrickan.
 
 Har du kontantkort hos Telia måste kortet vara registrerat innan koderna syns på Mitt Telia.
+
+## Kommer du inte in digitalt?
+
+Hos Telia och Tre kan du även få koden i butik. Ta med legitimation. Tre hjälper också till via chatten på sina supportsidor.
 
 ## Så låser du upp telefonen
 
