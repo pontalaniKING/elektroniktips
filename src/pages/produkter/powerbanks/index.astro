@@ -1,63 +1,163 @@
 ---
-import CategoryLanding from '../../../components/CategoryLanding.astro';
+import CategoryPage from '../../../components/valj/CategoryPage.astro';
+import Compare from '../../../components/valj/Compare.astro';
+import Faq from '../../../components/valj/Faq.astro';
+import GuideFeature from '../../../components/valj/GuideFeature.astro';
+import Points from '../../../components/valj/Points.astro';
+import Stories from '../../../components/valj/Stories.astro';
+import { guideStories, visibleBuyingGuides } from '../../../lib/buying';
 
-const features = [
-	{ icon: 'battery' as const, title: 'Små powerbanks', description: 'Smidiga modeller för fickan och kortare utflykter.', link: '#liten', label: 'Passar för vardagen' },
-	{ icon: 'bolt' as const, title: 'Powerbanks för resor', description: 'Mer kapacitet för längre dagar utan eluttag.', link: '#mellan', label: 'För längre användning' },
-	{ icon: 'plug' as const, title: 'Stora powerbanks', description: 'För flera laddningar och ibland även laptops.', link: '#stor', label: 'För större behov' },
+const sizes = [
+	{ id: 'liten', mah: '5 000 mAh', wh: '18,5 Wh', width: 25, title: 'Fickan', text: 'Ungefär en laddning när dagen blir lång, ibland lite mindre. Får plats i en ficka och finns i varianter som fäster med magnet på baksidan av mobilen.' },
+	{ id: 'mellan', mah: '10 000 mAh', wh: '37 Wh', width: 50, title: 'Helgen', text: 'Bäst balans mellan storlek och kraft för de flesta. Räcker till ett par laddningar av en vanlig mobil.' },
+	{ id: 'stor', mah: '20 000 mAh', wh: '74 Wh', width: 100, title: 'Familjen och resan', text: 'För flera personer, surfplatta eller en liten dator. Märkbart tung, och ska med på planet i handbagaget.' },
 ];
-
-const facts = [
-	{ icon: 'battery' as const, title: '10 000 mAh', description: 'Kapacitet' },
-	{ icon: 'bolt' as const, title: '20 W', description: 'Exempel på uteffekt' },
-	{ icon: 'plug' as const, title: 'USB-C', description: 'Anslutning' },
-];
-
 const checks = [
-	{ title: 'Kapacitet (mAh)', description: 'Hur mycket energi powerbanken kan lagra.' },
-	{ title: 'Laddhastighet (W)', description: 'Hur snabbt den kan ladda dina enheter.' },
-	{ title: 'USB-C och anslutningar', description: 'Kontrollera vilka portar och kablar du behöver.' },
-	{ title: 'Storlek och vikt', description: 'En större kapacitet innebär ofta mer vikt.' },
-	{ title: 'Säkerhet och kvalitet', description: 'Välj en seriös tillverkare med skyddsfunktioner och garanti.' },
+	{ title: 'Nominell kapacitet', text: 'Kallas ibland "rated capacity" och visar vad som går att få ut. Jämför bara siffror som är mätta vid samma spänning.' },
+	{ title: 'Watt ut', text: 'Omkring 20 W räcker för att snabbladda många mobiler. En dator kräver ofta 45 W eller mer från USB-C-porten.' },
+	{ title: 'Watt in', text: 'Avgör hur snabbt powerbanken själv blir full. En stor modell med svag ingång kan behöva hela natten.' },
+	{ title: 'Portar', text: 'Välj minst en USB-C-port som både laddar ut och in. Då räcker en kabel.' },
+	{ title: 'Wh på höljet', text: 'Ska du flyga ska uppgiften gå att läsa. Saknas den måste du räkna själv, och personalen kan ifrågasätta den.' },
+	{ title: 'Tillverkare', text: 'Namn, modell och CE-märke ska finnas på produkten. Då kan du kontrollera om den har återkallats.' },
 ];
-
-const products = [
-	{ id: 'liten', icon: 'battery' as const, title: 'Bästa kompakta powerbanken', description: 'Små modeller som är enkla att ta med överallt.' },
-	{ id: 'mellan', icon: 'bolt' as const, title: 'Bästa powerbanken för resor', description: 'Jämförelser av modeller med högre kapacitet.' },
-	{ id: 'stor', icon: 'laptop' as const, title: 'Powerbanks för laptops', description: 'Modeller med högre effekt för större enheter.' },
+const types = [
+	['Smidighet', 'Ingen sladd', 'Kabel behövs, ibland inbyggd'],
+	['Fart', 'Långsammare', 'Snabbast'],
+	['Energi som når mobilen', 'Mindre, mer blir värme', 'Mer'],
+	['Fungerar med', 'Mobiler med Qi2 eller MagSafe, eller ett magnetskal', 'Allt med rätt uttag'],
 ];
+const faq = [
+	{ q: 'Hur många gånger kan jag ladda mobilen med 10 000 mAh?', a: 'Dela 10 000 med telefonens batteristorlek. Med ett batteri på 4 000 mAh blir det 2,5 laddningar i teorin. I verkligheten blir det färre, eftersom energi försvinner som värme när spänningen omvandlas.' },
+	{ q: 'Får jag ta med powerbanken på flyget?', a: 'Ja, i handbagaget. Transportstyrelsens huvudregel är högst 100 Wh och högst två powerbanks per person. Du får inte ladda den ombord. Flygbolaget kan ha strängare regler.', link: { href: '/guider/powerbank-pa-flyget/', label: 'Alla regler för flyget' } },
+	{ q: 'Kan jag ladda datorn med en powerbank?', a: 'Om datorn laddas via USB-C och powerbanken ger tillräckligt många watt. Kontrollera båda. Räkna med att en stor powerbank ger ungefär en laddning.' },
+	{ q: 'Hur förvarar jag den?', a: 'Svalt och torrt, inte i en varm bil och inte helt urladdad under lång tid. Ladda den under uppsikt.' },
+	{ q: 'Vad gör jag med en gammal eller svullen powerbank?', a: 'Sluta använda den direkt om den har svällt, luktar eller blivit het. Den ska inte i soporna. Följ kommunens råd för farligt avfall och batterier.' },
+];
+const guides = await visibleBuyingGuides('powerbanks');
+const stories = await guideStories(['powerbank-pa-flyget', 'iphone-batteriet-tar-slut-snabbt', 'samsung-batteriet-tar-slut-snabbt', 'batterihalsa-iphone', 'batterihalsa-samsung-galaxy', 'hur-manga-watt-laddare-mobil']);
 ---
 
-<CategoryLanding
-	image="/images/kategorier/powerbanks.svg"
-	seoTitle="Powerbanks – Jämför och hitta rätt powerbank"
+<CategoryPage
+	seoTitle="Powerbanks – Jämför och hitta rätt powerbank | Elektroniktips"
 	seoDescription="Lär dig välja rätt powerbank. Förstå kapacitet, laddhastighet, USB-C och vad du ska tänka på innan köp."
-	title="Hitta rätt"
-	highlight="powerbank."
-	eyebrow="KÖPGUIDER & PRODUKTJÄMFÖRELSER"
-	category="Powerbanks"
-	description="Behöver du extra batteri när du är på språng? Vi hjälper dig förstå skillnaderna och välja en powerbank som passar dina behov."
-	primaryLabel="Hitta rätt powerbank"
-	intro={{
-		eyebrow: 'POWERBANKS FÖR ALLA BEHOV',
-		title: 'Vilken powerbank behöver du?',
-		description: 'En liten powerbank kan räcka för en nödladdning, medan en större modell kan ladda flera enheter. Det viktigaste är att välja efter hur du använder den.',
-	}}
-	features={features}
-	factsTitle="Vad betyder egentligen 10 000 eller 20 000 mAh?"
-	factsDescription="mAh anger batteriets kapacitet. Men det är inte hela bilden. Laddhastighet, spänning och energiförluster påverkar också hur mycket du faktiskt kan ladda din mobil."
-	facts={facts}
-	factsNote="Exempel på specifikationer – inte ett testat produktresultat."
-	chooseId="valj-powerbank"
-	chooseTitle="Det här ska du titta på"
-	chooseDescription="Fem saker som är bra att jämföra innan du köper."
-	checks={checks}
-	compareTitle="Hitta din nästa powerbank"
-	compareDescription="Här kommer våra produktjämförelser och recensioner att samlas."
-	products={products}
-	final={{
-		eyebrow: 'SMARTARE TEKNIKVAL',
-		title: 'Rätt kunskap före nästa köp.',
-		description: 'Utforska fler köpguider och lär dig mer om teknik.',
-	}}
-/>
+	category={{ label: 'Powerbanks', href: '/produkter/powerbanks/' }}
+	heading="Hitta rätt powerbank."
+	lead="En större powerbank är inte alltid bättre. Den väger mer, tar längre tid att ladda och kan stoppas på flyget. Räkna ut vad du behöver innan du köper."
+	image={{ src: '/images/guider/valj-powerbank.webp', alt: 'Svart powerbank med tre portar bredvid en mobil och en laddare', width: 900, height: 600 }}
+	nav={[
+		{ href: '#raknare', label: 'Räkna ut storleken' },
+		{ href: '#storlekar', label: 'Tre storlekar' },
+		{ href: '#valj-powerbank', label: 'Före köpet' },
+		{ href: '#magnet-eller-kabel', label: 'Magnet eller kabel' },
+		{ href: '#fragor', label: 'Vanliga frågor' },
+	]}
+	sources={[
+		{ publisher: 'Transportstyrelsen', title: 'Batteridrivna produkter och reservbatterier', url: 'https://www.transportstyrelsen.se/sv/luftfart/flygresenar/bagage/vad-far-jag-ta-med-mig-ombord/batterier-och-batteridrivna-produkter/' },
+	]}
+	next={[
+		{ href: '/produkter/laddare/', title: 'Laddare', text: 'En stor powerbank behöver en stark laddare för att bli full över natten.' },
+		{ href: '/produkter/mobiltillbehor/#kablar', title: 'USB-C-kablar', text: 'En kort kabel är smidigast ihop med en powerbank.' },
+	]}
+>
+	<section class="block" id="raknare" aria-labelledby="raknare-rubrik">
+		<h2 id="raknare-rubrik">Räkna: laddningar och flyg</h2>
+		<p class="intro">Skriv in siffrorna från förpackningen och från din telefons specifikation.</p>
+		<form class="calc" id="kunskap">
+			<div class="fields">
+				<label>Powerbank, mAh <input name="bank" type="number" inputmode="numeric" min="500" max="100000" step="100" value="10000" /></label>
+				<label>Telefonens batteri, mAh <input name="phone" type="number" inputmode="numeric" min="500" max="20000" step="50" value="4000" /></label>
+				<label>Cellspänning, volt <input name="volt" type="number" inputmode="decimal" min="3" max="4.5" step="0.01" value="3.7" /></label>
+			</div>
+			<div class="answer" aria-live="polite">
+				<p><strong data-out="charges">2,5</strong> laddningar i teorin. Räkna med färre.</p>
+				<p><strong data-out="wh">37 Wh</strong> energi</p>
+				<p data-out="flight">Under 100 Wh. Får normalt tas med i handbagaget.</p>
+			</div>
+		</form>
+		<p class="how">Wh = mAh × volt ÷ 1 000. Spänningen är ofta omkring 3,7 volt. Flygbedömningen följer Transportstyrelsens huvudregel, men flygbolaget kan ha strängare krav.</p>
+	</section>
+
+	<section class="block" id="storlekar" aria-labelledby="storlek-rubrik">
+		<h2 id="storlek-rubrik">Tre storlekar, tre användningar</h2>
+		<ol class="sizes">
+			{sizes.map((s) => (
+				<li id={s.id}>
+					<div class="bar" aria-hidden="true"><span style={`width:${s.width}%`}></span></div>
+					<p class="mah"><strong>{s.mah}</strong> {s.wh}</p>
+					<h3>{s.title}</h3>
+					<p>{s.text}</p>
+				</li>
+			))}
+		</ol>
+	</section>
+
+	<GuideFeature guides={guides} />
+
+	<section class="block" id="valj-powerbank" aria-labelledby="titta-rubrik">
+		<h2 id="titta-rubrik">Det här ska stå i produktbladet</h2>
+		<Points items={checks} />
+	</section>
+
+	<section class="block" id="magnet-eller-kabel" aria-labelledby="magnet-rubrik">
+		<h2 id="magnet-rubrik">Magnet eller kabel?</h2>
+		<Compare caption="Magnetisk powerbank jämfört med kabel" columns={['Magnetisk', 'Med kabel']} rows={types} />
+	</section>
+
+	<section class="block" id="fragor" aria-labelledby="faq"><h2 id="faq">Vanliga frågor om powerbanks</h2><Faq items={faq} /></section>
+
+	<section class="block" aria-labelledby="guider-pb">
+		<h2 id="guider-pb">Kanske räcker det att spara batteri</h2>
+		<p class="intro">Tar mobilen slut varje eftermiddag kan felet sitta i telefonen. Kontrollera det först.</p>
+		<Stories items={stories} labels={false} />
+	</section>
+</CategoryPage>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>('.calc')!;
+	const out = (name: string) => form.querySelector<HTMLElement>(`[data-out="${name}"]`)!;
+	const number = (name: string) => (form.elements.namedItem(name) as HTMLInputElement).valueAsNumber;
+	const show = (value: number, digits: number) => value.toLocaleString('sv-SE', { maximumFractionDigits: digits });
+
+	const update = () => {
+		const [bank, phone, volt] = [number('bank'), number('phone'), number('volt')];
+		if (!(bank > 0 && phone > 0 && volt > 0)) {
+			out('charges').textContent = '–';
+			out('wh').textContent = '–';
+			out('flight').textContent = 'Fyll i alla tre fälten.';
+			return;
+		}
+		const wh = (bank * volt) / 1000;
+		out('charges').textContent = show(bank / phone, 1);
+		out('wh').textContent = `${show(wh, 1)} Wh`;
+		out('flight').textContent =
+			wh <= 100
+				? 'Högst 100 Wh. Får normalt tas med i handbagaget.'
+				: wh <= 160
+					? 'Mellan 100 och 160 Wh. Kräver att flygbolaget godkänner den i förväg.'
+					: 'Över 160 Wh. Får inte tas med enligt huvudregeln.';
+	};
+	form.addEventListener('input', update);
+	form.addEventListener('submit', (event) => event.preventDefault());
+	update();
+</script>
+
+<style>
+	.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; border: 1px solid var(--border-strong); border-radius: var(--radius-m); }
+	.fields { display: grid; gap: 16px; padding: 28px; }
+	label { display: block; color: var(--ink); font-size: 15px; font-weight: 700; }
+	input { display: block; width: 100%; margin-top: 5px; padding: 11px 13px; border: 1px solid #8792a8; border-radius: var(--radius-s); background: var(--surface); color: var(--ink); font: inherit; font-size: 18px; }
+	.answer { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 28px; background: var(--ink); color: #dfe6f3; }
+	.answer p { margin: 0; line-height: 1.5; }
+	.answer strong { display: block; color: #fff; font-size: 34px; line-height: 1.15; letter-spacing: -.6px; }
+	.how { max-width: 75ch; margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+	.sizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; margin-bottom: 0; padding: 0; list-style: none; }
+	.bar { height: 14px; border-radius: 7px; background: var(--blue-soft); }
+	.bar span { display: block; height: 100%; border-radius: 7px; background: var(--blue); }
+	.sizes p { margin: 6px 0 0; color: var(--text); font-size: 16px; line-height: 1.6; }
+	.sizes .mah { margin: 14px 0 10px; color: var(--muted); }
+	.mah strong { margin-right: 6px; color: var(--ink); font-size: 24px; letter-spacing: -.4px; }
+	@media (max-width: 760px) {
+		.calc, .sizes { grid-template-columns: minmax(0, 1fr); }
+		.fields, .answer { padding: 20px; }
+	}
+</style>

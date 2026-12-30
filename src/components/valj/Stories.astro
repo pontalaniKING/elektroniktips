@@ -1,0 +1,66 @@
+---
+// Redaktionell lista med köpguider, guider och nyheter. "lead" ger den första en stor plats med bild.
+import type { Story } from '../../lib/buying';
+interface Props {
+	items: Story[];
+	lead?: boolean;
+	/** Små bilder i listan. Saknas bild visas kategorins illustration. */
+	thumbs?: boolean;
+	/** Visar etiketten över rubriken. */
+	labels?: boolean;
+}
+const { items, lead = false, thumbs = false, labels = true } = Astro.props;
+const top = lead ? items[0] : undefined;
+const rest = top ? items.slice(1) : items;
+---
+
+<div class:list={['stories', { split: top }]}>
+	{top && (
+		<article class="top">
+			{top.image && <img src={top.image} alt="" width="900" height="600" loading="lazy" decoding="async" />}
+			<span class="label">{top.label}</span>
+			<h3><a href={top.href}>{top.title}</a></h3>
+			<p>{top.text}</p>
+		</article>
+	)}
+	<ul class:list={{ even: !top && rest.length % 3 === 1 }}>
+		{rest.map((item) => (
+			<li>
+				<article class:list={{ thumbed: thumbs }}>
+					{thumbs && <img class:list={['thumb', { drawn: !item.image }]} src={item.image ?? item.fallback} alt="" width="300" height="200" loading="lazy" decoding="async" />}
+					{labels && <span class="label">{item.label}</span>}
+					<h3><a href={item.href}>{item.title}</a></h3>
+					<p>{item.text}</p>
+				</article>
+			</li>
+		))}
+	</ul>
+</div>
+
+<style>
+	ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 32px; margin: 0; padding: 0; list-style: none; }
+	.even { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+	article { position: relative; }
+	.thumbed { min-height: 112px; padding-right: 136px !important; }
+	.thumb { position: absolute; right: 0; top: 18px; width: 112px; height: 84px; border-radius: var(--radius-s); object-fit: cover; }
+	.drawn { background: #eaf1fd; object-fit: contain; }
+	li { border-top: 1px solid var(--border-strong); }
+	li article { padding: 16px 0 20px; }
+	.label { display: block; margin-bottom: 5px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+	h3 a { color: var(--ink); text-decoration: none; }
+	h3 a::after { content: ''; position: absolute; inset: 0; }
+	article:hover h3 a { color: var(--blue-dark); text-decoration: underline; }
+	li h3 { font-size: 18px; }
+	p { margin: 6px 0 0; color: var(--text); font-size: 15px; line-height: 1.55; }
+	.top img { display: block; width: 100%; aspect-ratio: 3 / 2; margin-bottom: 16px; border-radius: var(--radius-m); object-fit: cover; }
+	.top h3 { font-size: clamp(24px, 2.8vw, 32px); line-height: 1.15; letter-spacing: -.6px; }
+	.top p { max-width: 60ch; font-size: 17px; }
+	@media (min-width: 900px) {
+		.split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; }
+		.split ul { grid-template-columns: minmax(0, 1fr); align-content: start; }
+		.split li:first-child { border-top: 0; }
+		.split li:first-child article { padding-top: 0; }
+		.split li:first-child .thumb { top: 0; }
+	}
+	@media (max-width: 899px) { .split .top { margin-bottom: 24px; } }
+</style>

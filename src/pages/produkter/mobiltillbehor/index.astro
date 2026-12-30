@@ -1,45 +1,117 @@
 ---
-import CategoryLanding from '../../../components/CategoryLanding.astro';
+import CategoryPage from '../../../components/valj/CategoryPage.astro';
+import Chooser from '../../../components/valj/Chooser.astro';
+import Compare from '../../../components/valj/Compare.astro';
+import Faq from '../../../components/valj/Faq.astro';
+import GuideFeature from '../../../components/valj/GuideFeature.astro';
+import Points from '../../../components/valj/Points.astro';
+import Stories from '../../../components/valj/Stories.astro';
+import { guideStories, newsStories, visibleBuyingGuides } from '../../../lib/buying';
 
-const features = [
-	{ icon: 'headphones' as const, title: 'Hörlurar', description: 'Trådlösa hörlurar, ljudkvalitet och brusreducering.', link: '#valj-ratt' },
-	{ icon: 'shield' as const, title: 'Skal och skärmskydd', description: 'Skydda mobilen mot repor, stötar och vardagsslitage.', link: '#valj-ratt' },
-	{ icon: 'plug' as const, title: 'Kablar och tillbehör', description: 'USB-C-kablar, adaptrar och andra smarta tillbehör.', link: '#valj-ratt' },
+const headphones = [
+	['Bäst till', 'Träning, promenad och fickan', 'Flyg, kontor och långa pass'],
+	['Batteritid', 'Kortare, men fodralet laddar', 'Längre på en laddning'],
+	['Stänger ute ljud', 'Bra om propparna sitter tätt', 'Ofta bäst, kåpan hjälper till'],
+	['Bekvämt i timmar', 'Olika för alla, prova storlekar', 'Oftast, men kan bli varmt'],
+	['Vanligaste felet', 'Man tappar bort en snäcka', 'Slitna öronkuddar'],
+	['Byta batteri', 'Sällan möjligt', 'Ibland, kontrollera modellen'],
 ];
-
-const facts = [
-	{ icon: 'headphones' as const, title: 'Ljud och anslutning', description: 'Bluetooth och ljudfunktioner' },
-	{ icon: 'shield' as const, title: 'Skydd och material', description: 'Passform och hållbarhet' },
-	{ icon: 'plug' as const, title: 'Kompatibilitet', description: 'Rätt kontakt till din enhet' },
+const pick = [
+	{ need: 'Du växlar mellan dator och mobil', pick: 'Välj hörlurar med multipoint', why: 'De håller kontakt med två enheter samtidigt, så att du slipper koppla om.' },
+	{ need: 'Du pratar mycket i telefon', pick: 'Titta på mikrofonerna, inte basen', why: 'Läs oberoende tester av samtalsljud utomhus. Det står sällan något användbart på kartongen.' },
+	{ need: 'Du har både iPhone och Android hemma', pick: 'Undvik modeller låsta till ett märke', why: 'Vissa funktioner, som snabb parkoppling och uppdateringar, fungerar bara fullt ut med samma tillverkares mobil.' },
+	{ need: 'Du ska träna', pick: 'Leta efter IP-klass', why: 'IPX4 betyder skydd mot stänk från alla håll. Det gör inte hörlurarna badsäkra.' },
 ];
-
-const checks = [
-	{ title: 'Kompatibilitet', description: 'Kontrollera att tillbehöret passar din mobilmodell.' },
-	{ title: 'Byggkvalitet', description: 'Titta på material, passform och hållbarhet.' },
-	{ title: 'Funktioner', description: 'Fundera på vilka funktioner du faktiskt behöver.' },
-	{ title: 'Anslutningar', description: 'Kontrollera Bluetooth, USB-C och andra anslutningar.' },
-	{ title: 'Pris och garanti', description: 'Jämför pris, garanti och tillverkarens villkor.' },
+const cables = [
+	['Ladda mobil och hörlurar', '60 W', 'Spelar ingen roll'],
+	['Ladda en bärbar dator', '60 W räcker till många, annars 240 W', 'Spelar ingen roll'],
+	['Flytta film och bilder', '60 W', '10 Gbit/s eller mer'],
+	['Koppla in en skärm', 'Efter datorns behov', 'USB4, eller att bild uttryckligen anges'],
 ];
-
-const products = [
-	{ icon: 'headphones' as const, title: 'Trådlösa hörlurar', description: 'Jämför ljud, batteritid och brusreducering.' },
-	{ icon: 'phone' as const, title: 'Mobilskal och skydd', description: 'Hitta bra skydd för olika mobilmodeller.' },
-	{ icon: 'plug' as const, title: 'USB-C-kablar', description: 'Jämför laddning, dataöverföring och kvalitet.' },
+const protection = [
+	{ title: 'Skal ska passa exakt', text: 'Sök på hela modellnamnet. Millimeter avgör om knappar, kamera och uttag hamnar rätt.' },
+	{ title: 'Kanten skyddar skärmen', text: 'Ett bra skal har en kant som sticker upp runt glaset, så att skärmen inte tar i bordet eller marken.' },
+	{ title: 'Skärmskydd offrar sig', text: 'Härdat glas tar repor och kan spricka i stället för skärmen. Det gör inte telefonen okrossbar.' },
+	{ title: 'Magneter för tillbehör', text: 'Vill du använda magnetladdare eller plånbok ska skalet ha inbyggda magneter. Ett tjockt skal utan dem kan stoppa laddningen.' },
+];
+const ports = [
+	['iPhone 15 och senare', 'USB-C', 'Samma kabel som dator och surfplatta'],
+	['iPhone 14 och äldre', 'Lightning', 'Kabel från USB-C till Lightning'],
+	['Nyare Android-mobiler', 'USB-C', 'Kontrollera PPS för snabbladdning på Galaxy'],
+	['Äldre tillbehör', 'Micro-USB', 'Behåll en kabel, köp inte nya prylar med uttaget'],
+];
+const faq = [
+	{ q: 'Hur högt kan jag lyssna utan risk?', a: 'Världshälsoorganisationen anger 80 decibel i högst 40 timmar i veckan för vuxna. Vid 90 decibel sjunker det till fyra timmar. För barn är riktvärdet 75 decibel. Både iPhone och många Android-mobiler kan visa eller begränsa ljudnivån.' },
+	{ q: 'Hörlurarna hittar inte telefonen, vad gör jag?', a: 'Glöm enheten i Bluetooth-inställningarna, sätt hörlurarna i parkopplingsläge och anslut på nytt.', link: { href: '/guider/bluetooth-fungerar-inte/', label: 'Hela felsökningen' } },
+	{ q: 'Behöver jag en dyr USB-C-kabel?', a: 'Inte för att ladda mobilen. Betala mer bara om du flyttar stora filer, kopplar in en skärm eller laddar en kraftfull dator.' },
+	{ q: 'Kan skalet göra att telefonen laddar långsamt?', a: 'Ja. Ett tjockt skal håller kvar värme, och värme bromsar laddningen. Vid trådlös laddning kan det dessutom öka avståndet till plattan.' },
+	{ q: 'Täcker försäkringen en trasig skärm?', a: 'Ibland, om du har ett drulletillägg i hemförsäkringen. Självrisken avgör om det lönar sig.', link: { href: '/guider/trasig-mobilskarm-hemforsakring/', label: 'Trasig skärm och hemförsäkring' } },
+];
+const guides = await visibleBuyingGuides('mobiltillbehor');
+const stories = [
+	...(await guideStories(['bluetooth-fungerar-inte', 'rengora-iphone', 'fukt-i-laddningsuttaget', 'iphone-hogtalare-mikrofon', 'trasig-mobilskarm-hemforsakring'])),
+	...(await newsStories(['airpods-pro-3-fyller-iphone-lagring'])),
 ];
 ---
 
-<CategoryLanding
-	seoTitle="Mobiltillbehör – Hörlurar, skal och kablar"
-	image="/images/kategorier/mobiltillbehor.svg"
-	title="Hitta rätt"
-	highlight="mobiltillbehör."
-	eyebrow="SMARTA TILLBEHÖR"
-	category="Mobiltillbehör"
-	description="Hitta tillbehören som gör mobilen ännu bättre. Vi hjälper dig jämföra hörlurar, skal, skärmskydd, kablar och andra smarta tillbehör."
-	features={features}
-	factsTitle="Alla tillbehör passar inte alla mobiler."
-	factsDescription="Kontrollera alltid kompatibilitet, anslutningar och funktioner innan du köper ett tillbehör. Det kan spara både pengar och frustration."
-	facts={facts}
-	checks={checks}
-	products={products}
-/>
+<CategoryPage
+	seoTitle="Mobiltillbehör – Hörlurar, skal och kablar | Elektroniktips"
+	seoDescription="Hitta tillbehören som gör mobilen ännu bättre. Vi hjälper dig jämföra hörlurar, skal, skärmskydd, kablar och andra smarta tillbehör."
+	category={{ label: 'Mobiltillbehör', href: '/produkter/mobiltillbehor/' }}
+	heading="Hitta rätt tillbehör."
+	lead="Hörlurar du trivs med, en kabel som klarar det du behöver och ett skal som faktiskt skyddar. Här är frågorna du ska ställa innan du köper."
+	image={{ src: '/images/guider/valj-tillbehor.webp', alt: 'Öronsnäckor, klocka, hörlurar och en flätad USB-C-kabel på ett skrivbord', width: 900, height: 600 }}
+	nav={[
+		{ href: '#horlurar', label: 'Hörlurar' },
+		{ href: '#kablar', label: 'Kablar' },
+		{ href: '#kompatibilitet', label: 'Rätt uttag' },
+		{ href: '#skal', label: 'Skal och skärmskydd' },
+		{ href: '#fragor', label: 'Vanliga frågor' },
+	]}
+	sources={[
+		{ publisher: 'WHO', title: 'Deafness and hearing loss: Safe listening', url: 'https://who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening', english: true },
+		{ publisher: 'WHO', title: 'Safe listening devices and systems: a WHO-ITU standard', url: 'https://who.int/publications/i/item/9789241515276', english: true },
+		{ publisher: 'USB-IF', title: 'USB Type-C Cable Logo Usage Guidelines (2024)', url: 'https://www.usb.org/sites/default/files/usb_type-c_cable_logo_usage_guidelines_20240903.pdf', english: true },
+	]}
+	next={[
+		{ href: '/produkter/laddare/', title: 'Laddare', text: 'Kabeln är bara halva vägen. Se hur många watt du behöver.' },
+		{ href: '/produkter/mobiler/', title: 'Mobiler', text: 'Välj telefon först, tillbehör sedan.' },
+	]}
+>
+	<section class="block" id="horlurar" aria-labelledby="horlurar-rubrik">
+		<h2 id="horlurar-rubrik">Öronsnäckor eller hörlurar över örat?</h2>
+		<p class="intro">Tänk på var du lyssnar mest. Många som reser eller sitter i öppet kontorslandskap vill ha kåpor, medan snäckor vinner så fort du rör på dig.</p>
+		<Compare caption="Öronsnäckor jämfört med hörlurar över örat" columns={['Öronsnäckor', 'Över örat']} rows={headphones} />
+		<h3 class="sub">Välj efter hur du lyssnar</h3>
+		<Chooser items={pick} />
+	</section>
+
+	<section class="block" id="kablar" aria-labelledby="kablar-rubrik">
+		<h2 id="kablar-rubrik">USB-C-kabel: samma kontakt, olika förmåga</h2>
+		<p class="intro">Kontakten visar bara att kabeln passar. Vad den klarar står på förpackningen, i watt för laddning och Gbit/s för data.</p>
+		<div id="valj-ratt"><Compare first="Du ska" caption="Så väljer du USB-C-kabel" columns={['Effekt', 'Datahastighet']} rows={cables} /></div>
+	</section>
+
+	<GuideFeature guides={guides} />
+
+	<section class="block" id="kompatibilitet" aria-labelledby="uttag-rubrik">
+		<h2 id="uttag-rubrik">Vilket uttag har din mobil?</h2>
+		<div id="kunskap"><Compare first="Mobil" caption="Uttag per telefon" columns={['Uttag', 'Tänk på']} rows={ports} /></div>
+	</section>
+
+	<section class="block" id="skal" aria-labelledby="skal-rubrik">
+		<h2 id="skal-rubrik">Skal och skärmskydd som gör nytta</h2>
+		<Points items={protection} />
+	</section>
+
+	<section class="block" id="fragor" aria-labelledby="faq"><h2 id="faq">Vanliga frågor om tillbehör</h2><Faq items={faq} /></section>
+
+	<section class="block" aria-labelledby="guider-tb">
+		<h2 id="guider-tb">Skötsel och felsökning</h2>
+		<Stories items={stories} />
+	</section>
+</CategoryPage>
+
+<style>
+	.sub { margin: 40px 0 16px; }
+</style>

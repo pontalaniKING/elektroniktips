@@ -1,368 +1,177 @@
 ---
-import Icon from '../../components/Icon.astro';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import CategoryPage from '../../components/valj/CategoryPage.astro';
+import Chooser from '../../components/valj/Chooser.astro';
+import Faq from '../../components/valj/Faq.astro';
+import Stories from '../../components/valj/Stories.astro';
+import { formatDate } from '../../i18n';
+import { buyingStory, guideStories, newsStories, visibleBuyingGuides } from '../../lib/buying';
 
 const categories = [
-	{
-		image: '/images/kategorier/mobiler.svg',
-		title: 'Mobiler',
-		description: 'Jämför iPhone, Samsung och andra smartphones innan du köper.',
-		href: '/produkter/mobiler/',
-		label: 'Mobiltelefoner',
-	},
-	{
-		image: '/images/kategorier/datorer.svg',
-		title: 'Datorer',
-		description: 'Laptops, stationära datorer och tillbehör för arbete och fritid.',
-		href: '/produkter/datorer/',
-		label: 'Datorer & teknik',
-	},
-	{
-		image: '/images/kategorier/smarta-hem.svg',
-		title: 'Smarta hemmet',
-		description: 'Upptäck smart belysning, kameror och uppkopplade produkter.',
-		href: '/produkter/smarta-hem/',
-		label: 'Smarta hem',
-	},
-	{
-		image: '/images/kategorier/laddare.svg',
-		title: 'Laddare',
-		description: 'Hitta rätt laddare till mobilen, surfplattan och datorn.',
-		href: '/produkter/laddare/',
-		label: 'Batteri & laddning',
-	},
-	{
-		image: '/images/kategorier/powerbanks.svg',
-		title: 'Powerbanks',
-		description: 'Extra batteri när du är på språng. Jämför kapacitet, laddhastighet och storlek.',
-		href: '/produkter/powerbanks/',
-		label: 'Batteri & laddning',
-	},
-	{
-		image: '/images/kategorier/mobiltillbehor.svg',
-		title: 'Mobiltillbehör',
-		description: 'Hörlurar, mobilskal, skärmskydd och smarta tillbehör.',
-		href: '/produkter/mobiltillbehor/',
-		label: 'Tillbehör',
-	},
+	{ image: '/images/kategorier/mobiler.svg', title: 'Mobiler', description: 'Jämför iPhone, Samsung och andra smartphones innan du köper.', href: '/produkter/mobiler/' },
+	{ image: '/images/kategorier/datorer.svg', title: 'Datorer', description: 'Laptop eller stationär? Så mycket minne och lagring räcker.', href: '/produkter/datorer/' },
+	{ image: '/images/kategorier/smarta-hem.svg', title: 'Smarta hemmet', description: 'Lampor, kameror och hubbar som fungerar ihop.', href: '/produkter/smarta-hem/' },
+	{ image: '/images/kategorier/laddare.svg', title: 'Laddare', description: 'Rätt antal watt till mobilen, surfplattan och datorn.', href: '/produkter/laddare/' },
+	{ image: '/images/kategorier/powerbanks.svg', title: 'Powerbanks', description: 'Räkna ut hur många laddningar du får och vad flyget tillåter.', href: '/produkter/powerbanks/' },
+	{ image: '/images/kategorier/mobiltillbehor.svg', title: 'Mobiltillbehör', description: 'Hörlurar, kablar, skal och skärmskydd.', href: '/produkter/mobiltillbehor/' },
 ];
+const needs = [
+	{ need: 'Mobilen är gammal men fungerar', pick: 'Kontrollera om den fortfarande får uppdateringar', why: 'Det avgör oftare än batteriet om det är dags att byta.', href: '/guider/sakerhetsuppdateringar-mobil/' },
+	{ need: 'Du ska köpa din första egna dator', pick: 'Utgå från vad du ska göra med den', why: 'Tabellen visar hur mycket RAM och lagring som räcker för studier, foto och spel.', href: '/produkter/datorer/#valj-ratt' },
+	{ need: 'Mobilen laddar för långsamt', pick: 'Se om det är laddaren, kabeln eller telefonen', why: 'Köp inget nytt förrän du vet. Ofta räcker det att byta en av delarna.', href: '/guider/mobilen-laddar-langsamt/' },
+	{ need: 'Du ska ut och resa', pick: 'Räkna på powerbanken före packningen', why: 'Räknaren visar laddningar, wattimmar och om den får följa med i handbagaget.', href: '/produkter/powerbanks/#raknare' },
+	{ need: 'Du vill börja med smarta prylar', pick: 'Välj app innan du väljer lampa', why: 'Då slipper du prylar som inte fungerar ihop.', href: '/produkter/smarta-hem/#valj-ratt' },
+];
+const comparisons = [
+	{ a: 'iPhone', b: 'Android', text: 'Prylarna du redan har avgör oftast.', href: '/produkter/mobiler/#iphone-eller-android' },
+	{ a: 'Ny', b: 'begagnad mobil', text: 'Billigare, men räkna på batteri och uppdateringar.', href: '/produkter/mobiler/#ny-eller-begagnad' },
+	{ a: 'Laptop', b: 'stationär', text: 'Flytta runt eller få mer kraft för pengarna.', href: '/produkter/datorer/#laptop-eller-stationar' },
+	{ a: 'Windows', b: 'Mac', text: 'Och när en Chromebook räcker.', href: '/produkter/datorer/#system' },
+	{ a: 'Kabel', b: 'trådlös laddning', text: 'Fart mot bekvämlighet.', href: '/produkter/laddare/#tradlos' },
+	{ a: 'Öronsnäckor', b: 'över örat', text: 'Träning och ficka eller flyg och kontor.', href: '/produkter/mobiltillbehor/#horlurar' },
+	{ a: 'Lokal lagring', b: 'moln', text: 'Så sparar kameran hemma sina filmer.', href: '/produkter/smarta-hem/#kameror' },
+	{ a: 'Magnetisk', b: 'vanlig powerbank', text: 'Slipp sladden men förlora lite energi.', href: '/produkter/powerbanks/#magnet-eller-kabel' },
+];
+const shortcuts = [
+	{ title: 'Mobiler', href: '/produkter/mobiler/', links: [['EU-märkningen förklarad', '#eu-markning'], ['Köpa nu eller vänta', '#kopa-nu-eller-vanta'], ['Guider före och efter köpet', '#guider']] },
+	{ title: 'Datorer', href: '/produkter/datorer/', links: [['RAM och lagring', '#valj-ratt'], ['Läs specifikationen', '#kunskap'], ['Windows 10 och andra frågor', '#fragor']] },
+	{ title: 'Smarta hemmet', href: '/produkter/smarta-hem/', links: [['Så hänger tekniken ihop', '#kunskap'], ['Vad du får filma', '#kameror'], ['Säkerhetsfrågor', '#sakerhet']] },
+	{ title: 'Laddare', href: '/produkter/laddare/', links: [['Watt per pryl', '#vad-behover-dina-prylar'], ['Läs texten på laddaren', '#las-laddaren'], ['Välj antal portar', '#valj-laddare']] },
+	{ title: 'Powerbanks', href: '/produkter/powerbanks/', links: [['Räknaren', '#raknare'], ['Tre storlekar', '#storlekar'], ['Det här ska stå i produktbladet', '#valj-powerbank']] },
+	{ title: 'Mobiltillbehör', href: '/produkter/mobiltillbehor/', links: [['USB-C-kablar', '#kablar'], ['Vilket uttag har mobilen?', '#kompatibilitet'], ['Skal och skärmskydd', '#skal']] },
+];
+const faq = [
+	{ q: 'Testar ni produkterna själva?', a: 'Inte ännu. Texterna här hjälper dig att välja produkttyp och förstå specifikationer, med länkade källor. Om vi testar något själva kommer det att stå tydligt.', link: { href: '/sa-bedomer-vi/', label: 'Så bedömer vi produkter' } },
+	{ q: 'Varför visar ni inga priser?', a: 'Priser ändras ofta och en gammal uppgift gör mer skada än nytta. Vi visar inga priser förrän vi kan hålla dem aktuella.' },
+	{ q: 'Vilka rättigheter har jag när jag köper elektronik?', a: 'Köper du av ett företag har du tre års reklamationsrätt, även på begagnat. Det gäller vid sidan av en eventuell garanti.', link: { href: '/guider/garanti-eller-reklamation-mobil/', label: 'Skillnaden mellan garanti och reklamation' } },
+	{ q: 'Kan jag använda samma laddare till allt?', a: 'Ofta. Mobiler, surfplattor och hörlurar omfattas av EU:s krav på USB-C sedan december 2024 och laptops sedan april 2026. Laddaren måste ha tillräckligt många watt för den enhet som behöver mest.', link: { href: '/produkter/laddare/#valj-laddare', label: 'Välj laddare' } },
+	{ q: 'Hur länge bör en mobil eller dator hålla?', a: 'Räkna i år med säkerhetsuppdateringar, inte i år sedan köpet. För mobiler som släpps ut på EU-marknaden från den 20 juni 2025 gäller minst fem år, räknat från det datum då den sista enheten av modellen släpps ut på EU-marknaden.', link: { href: '/guider/sakerhetsuppdateringar-mobil/', label: 'Så kontrollerar du din mobil' } },
+];
+
+const guides = (await visibleBuyingGuides()).map(buyingStory);
+// Etablerade guider om köp. Visas tillsammans med köpguiderna, och ensamma tills de är publicerade.
+const established = await guideStories(['kopa-begagnad-iphone', 'hur-manga-watt-laddare-mobil', 'powerbank-pa-flyget', 'sakerhetsuppdateringar-mobil', 'kopa-begagnad-mobil-rattigheter']);
+const start = guides.length > 0 ? guides : established;
+const latest = [
+	...(await newsStories(['airpods-pro-3-fyller-iphone-lagring', 'macos-27-3-1-sakerhetsuppdatering', 'iphone-air-2-skarm-lg-samsung'])),
+	...(guides.length > 0 ? established.slice(0, 3) : await guideStories(['garanti-eller-reklamation-mobil', 'bankid-mobiler-2027', 'batterihalsa-iphone'])),
+].sort((a, b) => +b.date - +a.date);
 ---
 
-<BaseLayout
-	title="Alla produkter – Jämför teknik och hitta rätt | Elektroniktips"
-	description="Utforska våra produktkategorier. Jämför powerbanks, laddare, mobiler, datorer, mobiltillbehör och smarta hem-produkter."
+<CategoryPage
+	seoTitle="Alla produkter – Jämför teknik och hitta rätt | Elektroniktips"
+	seoDescription="Utforska våra produktkategorier. Jämför powerbanks, laddare, mobiler, datorer, mobiltillbehör och smarta hem-produkter."
+	heading="Hitta rätt teknik. Jämför smartare."
+	lead="Köpguider och jämförelser som hjälper dig att förstå skillnaderna innan du betalar. Med källor, utan säljprat."
+	image={{ src: '/images/start/hero-1200.webp', alt: 'Laptop, mobil, hörlurar, powerbank och andra teknikprodukter på ett ljust skrivbord', width: 1200, height: 675 }}
+	nav={[
+		{ href: '#kategorier', label: 'Kategorier' },
+		{ href: '#kopguider', label: 'Köpguider' },
+		{ href: '#jamforelser', label: 'Jämförelser' },
+		{ href: '#valj', label: 'Hjälp att välja' },
+		{ href: '#senaste', label: 'Senaste artiklarna' },
+		{ href: '#fragor', label: 'Frågor och svar' },
+	]}
+	sources={[
+		{ publisher: 'EU-kommissionen', title: 'One common charging solution for all', url: 'https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/radio-equipment-directive-red/one-common-charging-solution-all_en', english: true },
+		{ publisher: 'EU-kommissionen', title: 'Nya regler för smartphones och surfplattor', url: 'https://single-market-economy.ec.europa.eu/news/new-eu-rules-durable-energy-efficient-and-repairable-smartphones-and-tablets-start-applying-2025-06-20_en', english: true },
+		{ publisher: 'Konsumentverket', title: 'Konsumentköplagen', url: 'https://www.konsumentverket.se/lagar/konsumentkoplagen-konsument/' },
+	]}
 >
-	<section class="hero">
-		<div class="hero-inner">
-			<div class="hero-content">
-				<nav class="breadcrumb" aria-label="Brödsmulor">
-					<a href="/">Hem</a>
-					<span aria-hidden="true">/</span>
-					<span>Produkter</span>
-				</nav>
-
-				<span class="eyebrow">UTFORSKA VÅRT PRODUKTUTBUD</span>
-
-				<h1>Hitta rätt teknik. <span>Jämför smartare.</span></h1>
-
-				<p>
-					Från mobiler och laddare till smarta hem. Vi hjälper dig
-					förstå skillnaderna och hitta produkter som passar dina behov.
-				</p>
-
-				<div class="hero-buttons">
-					<a href="#kategorier" class="button primary">
-						Utforska kategorier <span aria-hidden="true">↓</span>
-					</a>
-				</div>
-			</div>
-
-			<div class="hero-visual hero-art" aria-hidden="true">
-				<div class="art-circle circle-one"></div>
-				<div class="art-circle circle-two"></div>
-				<img class="device device-phone" src="/images/kategorier/mobiler.svg" alt="" width="480" height="320" />
-				<img class="device device-laptop" src="/images/kategorier/datorer.svg" alt="" width="480" height="320" />
-				<img class="device device-battery" src="/images/kategorier/powerbanks.svg" alt="" width="480" height="320" />
-				<div class="image-note">
-					<span class="note-check">✓</span>
-					<div>
-						<strong>Smartare köp</strong>
-						<small>Kunskap före köp</small>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section class="categories section" id="kategorier">
-		<div class="section-heading">
-			<div>
-				<span class="eyebrow">VÅRA KATEGORIER</span>
-				<h2>Vad letar du efter?</h2>
-				<p>Välj ett område och upptäck våra guider och jämförelser.</p>
-			</div>
-			<span class="category-count">{categories.length} kategorier</span>
-		</div>
-
+	<section class="block" id="kategorier" aria-labelledby="kategorier-rubrik">
+		<h2 id="kategorier-rubrik">Vad letar du efter?</h2>
 		<div class="category-grid">
-			{categories.map((category, index) => (
+			{categories.map((category) => (
 				<a href={category.href} class="category-card">
-					<div class="card-top">
-						<span class="category-number">{String(index + 1).padStart(2, '0')}</span>
-						<span class="category-label">{category.label}</span>
-					</div>
-
-					<div class="category-visual" aria-hidden="true">
-						<img src={category.image} alt="" width="480" height="320" loading="lazy" />
-					</div>
-
-					<div class="card-content">
-						<h3>{category.title}</h3>
-						<p>{category.description}</p>
-						<span class="card-link">Utforska kategorin <span>→</span></span>
-					</div>
+					<span class="category-visual"><img src={category.image} alt="" width="480" height="320" loading="lazy" /></span>
+					<span class="card-content">
+						<strong>{category.title}</strong>
+						<span>{category.description}</span>
+					</span>
 				</a>
 			))}
 		</div>
 	</section>
 
-	<section class="help-section">
-		<div class="help-inner">
-			<div class="help-icon"><Icon name="bulb" size={32} /></div>
-			<div class="help-copy">
-				<span class="eyebrow">OSÄKER PÅ VAD DU SKA VÄLJA?</span>
-				<h2>Vi hjälper dig att jämföra.</h2>
-				<p>
-					Välj en kategori och lär dig vad du ska tänka på
-					innan du bestämmer dig.
-				</p>
-			</div>
-			<a href="/produkter/mobiler/" class="button secondary">Börja med mobiler →</a>
+	<section class="block" id="kopguider" aria-labelledby="kopguider-rubrik">
+		<h2 id="kopguider-rubrik">Köpguider att börja med</h2>
+		<Stories items={start} lead thumbs={guides.length > 0} />
+	</section>
+
+	<section class="versus" id="jamforelser" aria-labelledby="jamforelser-rubrik">
+		<h2 id="jamforelser-rubrik">Utvalda jämförelser</h2>
+		<ul>
+			{comparisons.map((c) => (
+				<li><a href={c.href}><strong>{c.a} <span>eller</span> {c.b}?</strong><span class="text">{c.text}</span></a></li>
+			))}
+		</ul>
+	</section>
+
+	<section class="block" id="valj" aria-labelledby="valj-rubrik">
+		<h2 id="valj-rubrik">Hjälp att välja rätt</h2>
+		<p class="intro">Hitta raden som liknar din situation.</p>
+		<Chooser items={needs} />
+	</section>
+
+	<section class="block" id="senaste" aria-labelledby="senaste-rubrik">
+		<h2 id="senaste-rubrik">Senaste artiklarna</h2>
+		<p class="intro">Senast uppdaterad {formatDate(latest[0].date)}. <a href="/guider/">Alla guider</a> och <a href="/apple-nyheter/">alla Apple-nyheter</a>.</p>
+		<Stories items={latest} />
+	</section>
+
+	<section class="block" id="fragor" aria-labelledby="fragor-rubrik">
+		<h2 id="fragor-rubrik">Frågor och svar</h2>
+		<Faq items={faq} />
+	</section>
+
+	<section class="block" id="genvagar" aria-labelledby="genvagar-rubrik">
+		<h2 id="genvagar-rubrik">Direkt till rätt avsnitt</h2>
+		<div class="shortcuts">
+			{shortcuts.map((group) => (
+				<div>
+					<h3><a href={group.href}>{group.title}</a></h3>
+					<ul>{group.links.map(([text, hash]) => <li><a href={`${group.href}${hash}`}>{text}</a></li>)}</ul>
+				</div>
+			))}
 		</div>
 	</section>
-</BaseLayout>
+</CategoryPage>
 
 <style>
-	.hero-art {
-		position: relative;
-		min-height: 390px;
-		border-radius: 18px;
-		background: linear-gradient(140deg, #e1eafa, #f8faff);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		overflow: hidden;
-	}
+	.category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+	.category-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border-strong); border-radius: var(--radius-m); background: var(--surface); color: inherit; text-decoration: none; }
+	.category-card:hover { border-color: var(--blue); box-shadow: var(--shadow-s); }
+	.category-visual { display: block; height: 170px; background: #eaf1fd; }
+	.category-visual img { display: block; width: 100%; height: 100%; object-fit: contain; }
+	.card-content { display: block; padding: 18px 20px 20px; }
+	.card-content strong { display: block; color: var(--ink); font-size: 21px; line-height: 1.3; }
+	.category-card:hover strong { color: var(--blue-dark); text-decoration: underline; }
+	.card-content span { display: block; margin-top: 5px; color: var(--text); font-size: 15px; line-height: 1.55; }
 
-	.art-circle {
-		position: absolute;
-		border-radius: 50%;
-	}
+	.versus { margin: 64px calc(-1 * var(--gutter)) 0; padding: 44px 40px 36px; background: var(--ink); }
+	.versus h2 { color: #fff; font-size: clamp(26px, 3.2vw, 34px); letter-spacing: -.7px; }
+	.versus ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin: 22px 0 0; padding: 0; list-style: none; }
+	.versus li { border-top: 1px solid #ffffff33; }
+	.versus a { display: block; padding: 16px 0 18px; text-decoration: none; }
+	.versus strong { display: block; color: #fff; font-size: 21px; line-height: 1.3; }
+	.versus strong span { color: #9db9f5; font-weight: 400; }
+	.versus a:hover strong { text-decoration: underline; }
+	.versus .text { display: block; margin-top: 2px; color: #c5cee0; font-size: 15px; }
 
-	.circle-one {
-		width: 310px;
-		height: 310px;
-		background: #d3e1f8;
-	}
+	.shortcuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; }
+	.shortcuts h3 { padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+	.shortcuts h3 a { color: var(--ink); text-decoration: none; }
+	.shortcuts ul { margin: 0; padding: 0; list-style: none; }
+	.shortcuts li a { display: block; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 16px; line-height: 1.4; text-decoration: none; }
+	.shortcuts a:hover { text-decoration: underline; }
 
-	.circle-two {
-		width: 220px;
-		height: 220px;
-		background: #edf3fd;
-	}
-
-	.device {
-		position: absolute;
-		z-index: 2;
-		height: auto;
-		border-radius: 18px;
-		box-shadow: 0 20px 45px #17203320;
-	}
-
-	.device-phone {
-		width: 46%;
-		transform: rotate(-7deg);
-		left: 4%;
-		top: 9%;
-	}
-
-	.device-laptop {
-		width: 48%;
-		transform: rotate(6deg);
-		right: 4%;
-		top: 14%;
-	}
-
-	.device-battery {
-		width: 42%;
-		bottom: 16%;
-		left: 8%;
-	}
-
-	.section-heading {
-		max-width: none;
-		display: flex;
-		justify-content: space-between;
-		align-items: end;
-		gap: 20px;
-		margin-bottom: 35px;
-	}
-
-	.category-count {
-		color: var(--muted);
-		font-size: 15px;
-		white-space: nowrap;
-		padding-bottom: 5px;
-	}
-
-	.category-grid {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 22px;
-	}
-
-	.category-card {
-		display: block;
-		overflow: hidden;
-		border: 1px solid var(--border);
-		border-radius: 14px;
-		text-decoration: none;
-		color: inherit;
-		background: var(--surface);
-		transition: transform .2s ease, box-shadow .2s ease;
-	}
-
-	.category-card:hover {
-		transform: translateY(-5px);
-		box-shadow: 0 15px 35px #17203312;
-	}
-
-	.card-top {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		padding: 18px 20px 0;
-	}
-
-	.category-number {
-		color: var(--blue);
-		font-size: 12px;
-		font-weight: 700;
-	}
-
-	.category-label {
-		color: var(--muted);
-		font-size: 12px;
-		font-weight: 700;
-		letter-spacing: .7px;
-		text-transform: uppercase;
-	}
-
-	.category-visual {
-		height: 175px;
-		margin: 15px 18px 0;
-		border-radius: 10px;
-		overflow: hidden;
-		background: #eaf1fd;
-	}
-
-	.category-visual img {
-		display: block;
-		width: 100%;
-		height: 100%;
-		object-fit: contain;
-		transition: transform .2s ease;
-	}
-
-	.category-card:hover .category-visual img {
-		transform: scale(1.06);
-	}
-
-	.card-content {
-		padding: 20px 22px 24px;
-	}
-
-	.card-content h3 {
-		font-size: 21px;
-		margin: 0 0 9px;
-	}
-
-	.card-content p {
-		min-height: 48px;
-		color: var(--muted);
-		font-size: 15px;
-		line-height: 1.7;
-		margin: 0 0 18px;
-	}
-
-	.card-link {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		color: var(--blue);
-		font-size: 15px;
-		font-weight: 700;
-	}
-
-	.card-link span {
-		font-size: 19px;
-	}
-
-	.help-section {
-		background: var(--surface-soft);
-		padding: 55px var(--gutter);
-	}
-
-	.help-inner {
-		max-width: var(--page);
-		margin: auto;
-		display: flex;
-		align-items: center;
-		gap: 25px;
-	}
-
-	.help-icon {
-		width: 65px;
-		height: 65px;
-		flex-shrink: 0;
-		display: grid;
-		place-items: center;
-		background: var(--surface);
-		border-radius: 15px;
-		color: var(--blue);
-	}
-
-	.help-copy {
-		flex: 1;
-	}
-
-	.help-copy h2 {
-		font-size: 25px;
-		margin: 9px 0;
-	}
-
-	.help-copy p {
-		color: var(--muted);
-		font-size: 14px;
-		line-height: 1.7;
-		margin: 0;
-	}
-
-	@media (max-width: 850px) {
-		.category-grid {
-			grid-template-columns: repeat(2, 1fr);
-		}
-	}
-
+	@media (min-width: 1260px) { .versus { margin-inline: 0; border-radius: var(--radius-m); } }
+	@media (max-width: 900px) { .category-grid, .shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 	@media (max-width: 600px) {
-		.category-grid {
-			grid-template-columns: 1fr;
-		}
-
-		.section-heading,
-		.help-inner {
-			align-items: flex-start;
-			flex-direction: column;
-		}
+		.category-grid, .versus ul, .shortcuts { grid-template-columns: minmax(0, 1fr); }
+		.category-card { flex-direction: row; align-items: center; }
+		.category-visual { flex: none; width: 112px; height: 100%; min-height: 96px; }
+		.card-content { padding: 14px 16px; }
+		.card-content strong { font-size: 19px; }
+		.versus { padding: 36px 20px 24px; }
 	}
 </style>

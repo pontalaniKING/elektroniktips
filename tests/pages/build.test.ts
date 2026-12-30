@@ -213,9 +213,9 @@ test('mobil utan produktbild visar den neutrala illustrationen, på kort och pro
 		// Angivelsen följer med bilden. Övriga rättighetsuppgifter stannar i produktfilen.
 		assert(html.includes('Fiktiv bildangivelse') && !html.includes('Egen illustration'));
 	}
-	// Kategoribilden är oförändrad och illustrationen används bara i korten.
+	// Kategorisidan har en egen bild och illustrationen används bara i korten.
 	const outsideCards = cards.reduce((html, c) => html.replace(c, ''), list);
-	assert(outsideCards.includes('/images/kategorier/mobiler.svg') && !outsideCards.includes(src));
+	assert(outsideCards.includes('/images/guider/valj-mobil.webp') && !outsideCards.includes(src));
 });
 
 test('märket visas en gång för sig, och sidtiteln har hela namnet', () => {

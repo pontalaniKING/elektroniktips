@@ -1,0 +1,18 @@
+---
+// Korta förklaringar i två eller tre spalter: vad en egenskap betyder och vad man ska titta efter.
+interface Props {
+	items: { title: string; text: string; id?: string }[];
+}
+const { items } = Astro.props;
+---
+
+<dl class:list={{ even: items.length % 3 === 1 }}>
+	{items.map((item) => <div id={item.id}><dt>{item.title}</dt><dd>{item.text}</dd></div>)}
+</dl>
+
+<style>
+	dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px 40px; margin-bottom: 0; }
+	.even { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+	dt { color: var(--ink); font-size: 18px; font-weight: 700; line-height: 1.35; }
+	dd { margin: 5px 0 0; color: var(--text); font-size: 16px; line-height: 1.6; }
+</style>

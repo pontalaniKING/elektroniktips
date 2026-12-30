@@ -1,62 +1,158 @@
 ---
-import CategoryLanding from '../../../components/CategoryLanding.astro';
+import CategoryPage from '../../../components/valj/CategoryPage.astro';
+import Chooser from '../../../components/valj/Chooser.astro';
+import Compare from '../../../components/valj/Compare.astro';
+import Faq from '../../../components/valj/Faq.astro';
+import GuideFeature from '../../../components/valj/GuideFeature.astro';
+import Stories from '../../../components/valj/Stories.astro';
+import { guideStories, visibleBuyingGuides } from '../../../lib/buying';
 
-const features = [
-	{ icon: 'plug' as const, title: 'USB-C-laddare', description: 'Den vanliga standarden för många moderna mobiler och surfplattor.', link: '#usb-c', label: 'Lär dig mer' },
-	{ icon: 'bolt' as const, title: 'Snabbladdare', description: 'Laddare med högre effekt för snabbare laddning när enheten stöder det.', link: '#snabbladdare', label: 'Lär dig mer' },
-	{ icon: 'phone' as const, title: 'Trådlösa laddare', description: 'Ladda kompatibla enheter utan att ansluta en kabel direkt.', link: '#tradlos', label: 'Lär dig mer' },
+// Riktvärden. from/to är watt på en skala till 100.
+const scale = [
+	{ name: 'Hörlurar och klocka', from: 2, to: 10, text: '5–10 W räcker' },
+	{ name: 'iPhone 15 och senare', from: 18, to: 60, text: '18–20 W räcker för snabbladdning, iPhone 18 Pro kan ta upp till 60 W' },
+	{ name: 'Samsung Galaxy', from: 25, to: 60, text: '25, 45 eller 60 W beroende på modell, kräver PPS' },
+	{ name: 'Surfplatta', from: 20, to: 45, text: 'Oftast 20–45 W' },
+	{ name: 'Bärbar dator', from: 45, to: 100, text: 'Oftast 45–100 W, se originalladdaren' },
 ];
-
-const facts = [
-	{ icon: 'bolt' as const, title: '20 W', description: 'Exempel på mobilladdare' },
-	{ icon: 'plug' as const, title: 'USB-C', description: 'Vanlig laddningsanslutning' },
-	{ icon: 'laptop' as const, title: '65 W', description: 'Exempel på kraftigare laddare' },
+const pick = [
+	{ need: 'Bara mobilen', pick: 'En port, 20–30 W med USB PD', why: 'Liten och räcker för snabbladdning på de flesta telefoner. Vissa modeller tar emot mer.' },
+	{ need: 'Mobilen och hörlurarna samtidigt', pick: 'Två portar, minst 30 W totalt', why: 'Kontrollera vad varje port ger när båda används.' },
+	{ need: 'Datorn och mobilen på resa', pick: 'Två eller tre portar, 65 W eller mer', why: 'En enda laddare i väskan. Datorn ska få det den behöver även när mobilen är inkopplad.' },
+	{ need: 'Du har en Samsung Galaxy', pick: 'USB PD med PPS', why: 'Utan PPS når telefonen inte sin snabbaste laddning, hur många watt laddaren än har.' },
 ];
-
-const checks = [
-	{ title: 'Effekt (W)', description: 'Kontrollera vilken effekt dina enheter kan använda.' },
-	{ title: 'USB-C och USB-A', description: 'Välj portar som passar dina kablar och enheter.' },
-	{ title: 'Snabbladdning', description: 'Kontrollera stöd för exempelvis USB Power Delivery.' },
-	{ title: 'Antal portar', description: 'Behöver du ladda en eller flera enheter samtidigt?' },
-	{ title: 'Säkerhet och kvalitet', description: 'Välj en seriös tillverkare och kontrollera relevanta säkerhetsmärkningar.' },
+const types = [
+	['Fart', 'Snabbast', 'Långsammare, ofta 15 W. Qi2 25W når upp till 25 W'],
+	['Värme', 'Mindre', 'Mer, energi går förlorad på vägen'],
+	['Använda under laddning', 'Går bra med sladd', 'Svårt på en platta, lättare med magnet'],
+	['Slitage', 'Uttaget används varje gång', 'Uttaget sparas'],
+	['Kräver', 'Rätt kabel', 'Mobil med Qi och ofta en egen nätadapter'],
 ];
-
-const products = [
-	{ id: 'usb-c', icon: 'plug' as const, title: 'Bästa USB-C-laddaren', description: 'Jämför kompakta laddare för mobiltelefoner.' },
-	{ id: 'snabbladdare', icon: 'bolt' as const, title: 'Bästa snabbladdaren', description: 'Jämför effekt, laddningsstandarder och portar.' },
-	{ id: 'tradlos', icon: 'phone' as const, title: 'Bästa trådlösa laddaren', description: 'Hitta laddning för kompatibla mobiler och tillbehör.' },
+const faq = [
+	{ q: 'Kan en för stark laddare skada mobilen?', a: 'Nej, inte om laddaren är hel och följer standarden. Det är telefonen som bestämmer hur mycket den tar emot.', link: { href: '/guider/hur-manga-watt-laddare-mobil/', label: 'Mer om watt och mobiler' } },
+	{ q: 'Vad är skillnaden mellan USB PD och PPS?', a: 'USB PD är standarden som låter enheterna komma överens om effekt. PPS är ett tillägg som justerar spänningen i små steg. Samsung kräver PPS för sin supersnabba laddning.' },
+	{ q: 'Vad är GaN?', a: 'Galliumnitrid, ett material som gör att laddaren kan byggas mindre. Det säger inget om hur snabbt den laddar. Titta på watt och standard.' },
+	{ q: 'Varför följde det inte med någon laddare?', a: 'EU-reglerna låter tillverkare sälja produkter utan laddare. En symbol på förpackningen visar om den ingår, och informationen ska berätta vilken effekt produkten behöver.' },
+	{ q: 'Får laddaren sitta kvar i uttaget?', a: 'En hel laddare av god kvalitet drar mycket lite ström när inget är inkopplat. Vill du vara säker drar du ur den. Använd aldrig en laddare som är sprucken, missfärgad eller blir så varm att den är svår att hålla i.' },
 ];
+const guides = await visibleBuyingGuides('laddare');
+const stories = await guideStories(['hur-manga-watt-laddare-mobil', 'mobilen-laddar-langsamt', 'iphone-laddar-inte', 'iphone-laddar-till-80-procent', 'fukt-i-laddningsuttaget', 'iphone-blir-varm']);
 ---
 
-<CategoryLanding
-	image="/images/kategorier/laddare.svg"
-	seoTitle="Laddare – Jämför USB-C och snabbladdare"
+<CategoryPage
+	seoTitle="Laddare – Jämför USB-C och snabbladdare | Elektroniktips"
 	seoDescription="Hitta rätt mobilladdare. Lär dig om USB-C, snabbladdning, watt, trådlös laddning och hur du väljer rätt laddare."
-	title="Hitta rätt"
-	highlight="laddare."
-	eyebrow="KÖPGUIDER & PRODUKTJÄMFÖRELSER"
-	category="Laddare"
-	description="Alla laddare är inte likadana. Vi hjälper dig förstå skillnaden mellan watt, USB-C och snabbladdning så att du kan välja rätt."
-	primaryLabel="Hitta rätt laddare"
-	intro={{
-		eyebrow: 'LADDA SMARTARE',
-		title: 'Vilken typ av laddare behöver du?',
-		description: 'Från små mobilladdare till kraftfulla adaptrar för flera enheter. Här hittar du olika typer och vad de passar bäst för.',
-	}}
-	features={features}
-	factsTitle="Vad betyder egentligen 20 W, 30 W eller 65 W?"
-	factsDescription="Watt (W) beskriver laddarens effekt. En högre effekt kan möjliggöra snabbare laddning, men mobilen eller surfplattan måste också stödja den effekten."
-	facts={facts}
-	factsNote="Exempel på effekter – inte ett testat produktresultat."
-	chooseId="valj-laddare"
-	chooseDescription="Fem saker att jämföra innan du köper en ny laddare."
-	checks={checks}
-	compareTitle="Hitta din nästa laddare"
-	compareDescription="Här samlar vi framtida produktjämförelser och recensioner av laddare."
-	products={products}
-	final={{
-		eyebrow: 'ELEKTRONIKTIPS',
-		title: 'Välj laddare med rätt kunskap.',
-		description: 'Förstå tekniken och hitta en laddare som passar dina behov.',
-	}}
-/>
+	category={{ label: 'Laddare', href: '/produkter/laddare/' }}
+	heading="Hitta rätt laddare."
+	lead="Fler watt hjälper bara om prylen kan ta emot dem. Se vad dina enheter behöver, lär dig läsa texten på laddaren och välj sedan antal portar."
+	image={{ src: '/images/guider/valj-laddare.webp', alt: 'Vit USB-C-laddare och en svart powerbank på ett träbord', width: 900, height: 600 }}
+	nav={[
+		{ href: '#vad-behover-dina-prylar', label: 'Watt per pryl' },
+		{ href: '#valj-laddare', label: 'Välj laddare' },
+		{ href: '#las-laddaren', label: 'Läs texten på laddaren' },
+		{ href: '#tradlos', label: 'Kabel eller trådlöst' },
+		{ href: '#fragor', label: 'Vanliga frågor' },
+	]}
+	sources={[
+		{ publisher: 'Apple', title: 'Snabbladda din iPhone', url: 'https://support.apple.com/102574', english: true },
+		{ publisher: 'Samsung', title: 'Så använder du snabbladdning på Galaxy', url: 'https://www.samsung.com/se/support/mobile-devices/enable-fast-charging-and-fast-wireless-charging-samsung-galaxy/' },
+		{ publisher: 'EU-kommissionen', title: 'One common charging solution for all', url: 'https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/radio-equipment-directive-red/one-common-charging-solution-all_en', english: true },
+		{ publisher: 'Elsäkerhetsverket', title: 'USB-laddare från välkända varumärken (2025)', url: 'https://www.elsakerhetsverket.se/contentassets/2b97ea0d2d68401fbca23037467d2773/rapport---usb-laddare-fran-valkanda-varumarken683756.pdf' },
+		{ publisher: 'Elsäkerhetsverket', title: 'Elsäkerhetsverket granskar USB-laddare från välkända varumärken', url: 'https://www.elsakerhetsverket.se/om-oss/press/nyheter/2025/elsakerhetsverket-granskar-usb-laddare-fran-valkanda-varumarken/' },
+		{ publisher: 'Belkin', title: 'Everything You Need to Know About Qi2 25W Wireless Charging', url: 'https://www.belkin.com/in/company/blog/25w-wireless-charging-guide/', english: true },
+	]}
+	next={[
+		{ href: '/produkter/mobiltillbehor/#kablar', title: 'USB-C-kablar', text: 'Kabeln måste klara samma effekt som laddaren.' },
+		{ href: '/produkter/powerbanks/', title: 'Powerbanks', text: 'När det inte finns något uttag i närheten.' },
+	]}
+>
+	<section class="block" id="vad-behover-dina-prylar" aria-labelledby="skala-rubrik">
+		<h2 id="skala-rubrik">Så många watt behöver prylarna</h2>
+		<p class="intro">Ungefärliga riktvärden. Uppgiften för just din modell står på originalladdaren eller hos tillverkaren.</p>
+		<div class="scale" id="kunskap">
+			{scale.map((row) => (
+				<div class="row">
+					<strong>{row.name}</strong>
+					<div class="track" aria-hidden="true"><span style={`left:${row.from}%;width:${row.to - row.from}%`}></span></div>
+					<span class="text">{row.text}</span>
+				</div>
+			))}
+			<div class="row axis" aria-hidden="true"><span></span><div class="ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100 W</span></div><span></span></div>
+		</div>
+	</section>
+
+	<section class="block" id="valj-laddare" aria-labelledby="valj-rubrik">
+		<h2 id="valj-rubrik">Vilken laddare ska du välja?</h2>
+		<div id="usb-c"><Chooser items={pick} /></div>
+	</section>
+
+	<GuideFeature guides={guides} />
+
+	<section class="block" id="las-laddaren" aria-labelledby="etikett-rubrik">
+		<h2 id="etikett-rubrik">Så läser du texten på laddaren</h2>
+		<p class="intro">Den lilla texten berättar mer än förpackningen. Så här kan den se ut på en laddare med 45 W. Exemplet är påhittat.</p>
+		<div class="reading" id="snabbladdare">
+			<pre class="plate" aria-label="Exempel på märkning">{`USB-C POWER ADAPTER
+Input:  100–240V ~ 50/60Hz 1.2A
+Output: 5V ⎓ 3A   9V ⎓ 3A
+        15V ⎓ 3A  20V ⎓ 2.25A
+PPS:    3.3–11V ⎓ 4A
+Max 45W                    CE`}</pre>
+			<dl>
+				<div><dt>Input 100–240 V</dt><dd>Fungerar på resan i nästan hela världen, med rätt stickproppsadapter.</dd></div>
+				<div><dt>Output</dt><dd>Volt gånger ampere blir watt. 9 V × 3 A är 27 W, 20 V × 2,25 A är 45 W.</dd></div>
+				<div><dt>PPS</dt><dd>Behövs för den snabbaste laddningen på Samsung Galaxy.</dd></div>
+				<div><dt>CE och tillverkare</dt><dd>Ska finnas. Saknas de ska du inte använda laddaren.</dd></div>
+			</dl>
+		</div>
+	</section>
+
+	<section class="block" id="tradlos" aria-labelledby="tradlos-rubrik">
+		<h2 id="tradlos-rubrik">Kabel eller trådlös laddning?</h2>
+		<p class="intro">Kabel när det ska gå fort, trådlöst när telefonen ändå ligger stilla på nattduksbordet.</p>
+		<Compare caption="Kabel jämfört med trådlös laddning" columns={['Kabel', 'Trådlöst']} rows={types} />
+	</section>
+
+	<section class="block safe" aria-labelledby="saker-rubrik">
+		<h2 id="saker-rubrik">Kända märken klarade sig bättre</h2>
+		<div class="figures">
+			<p><strong>2 av 17</strong> laddare från kända märken fick varsin allvarlig anmärkning när Elsäkerhetsverket provade dem. Rapporten kom 2025.</p>
+			<p><strong>En av fyra</strong> laddare fick säljstopp när myndigheten granskade 60 billigare modeller 2017.</p>
+			<p>Åren och urvalen skiljer sig, så siffrorna går inte att jämföra rakt av. Myndighetens slutsats 2025 var att etablerade märken i en högre prisklass generellt är säkrare.</p>
+		</div>
+	</section>
+
+	<section class="block" id="fragor" aria-labelledby="faq"><h2 id="faq">Vanliga frågor om laddare</h2><Faq items={faq} /></section>
+
+	<section class="block" aria-labelledby="guider-laddare">
+		<h2 id="guider-laddare">När laddningen krånglar</h2>
+		<Stories items={stories} labels={false} />
+	</section>
+</CategoryPage>
+
+<style>
+	.scale { border-top: 2px solid var(--ink); }
+	.row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr) minmax(0, 1.7fr); gap: 8px 28px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border-strong); line-height: 1.45; }
+	.row strong { color: var(--ink); }
+	.track { position: relative; height: 12px; border-radius: 6px; background: var(--blue-soft); }
+	.track span { position: absolute; top: 0; bottom: 0; border-radius: 6px; background: var(--blue); }
+	.text { color: var(--text); font-size: 15px; }
+	.axis { padding: 6px 0 0; border: 0; }
+	.ticks { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; }
+	.reading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+	.plate { margin: 0; padding: 26px 24px; overflow-x: auto; border-radius: var(--radius-m); background: var(--ink); color: #fff; font-family: ui-monospace, Consolas, monospace; font-size: 14px; line-height: 1.75; }
+	dl { margin: 0; border-top: 1px solid var(--border-strong); }
+	dl div { padding: 11px 0; border-bottom: 1px solid var(--border-strong); }
+	dt { color: var(--ink); font-weight: 700; }
+	dd { margin: 0; color: var(--text); font-size: 16px; line-height: 1.55; }
+	.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px; }
+	.figures p { margin: 0; padding-top: 14px; border-top: 2px solid var(--ink); color: var(--text); font-size: 16px; line-height: 1.6; }
+	.figures strong { display: block; color: var(--ink); font-size: 34px; line-height: 1.2; letter-spacing: -.7px; }
+	@media (max-width: 760px) {
+		.figures { grid-template-columns: minmax(0, 1fr); }
+		.reading { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+		.plate { padding: 18px 14px; font-size: 12px; }
+		.row { grid-template-columns: minmax(0, 1fr); }
+		.axis > span { display: none; }
+	}
+</style>

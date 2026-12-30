@@ -1,0 +1,44 @@
+---
+// Jämförelse av produkttyper. På mobil läggs varje rubrik ovanför sina svar, så att tabellen inte rullar i sidled.
+interface Props {
+	/** Kolumnernas namn, utan den första. */
+	columns: string[];
+	/** Rubrik följt av ett svar per kolumn. */
+	rows: string[][];
+	caption: string;
+	/** Den första kolumnens rubrik. */
+	first?: string;
+}
+const { columns, rows, caption, first = '' } = Astro.props;
+---
+
+<table style={`--n: ${columns.length}`}>
+	<caption>{caption}</caption>
+	<thead>
+		<tr><th scope="col">{first || <span class="hidden">Egenskap</span>}</th>{columns.map((c) => <th scope="col">{c}</th>)}</tr>
+	</thead>
+	<tbody>
+		{rows.map(([label, ...cells]) => (
+			<tr><th scope="row">{label}</th>{cells.map((cell) => <td>{cell}</td>)}</tr>
+		))}
+	</tbody>
+</table>
+
+<style>
+	table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; table-layout: fixed; }
+	caption, .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+	th, td { padding: 14px 20px 14px 0; border-bottom: 1px solid var(--border-strong); text-align: left; vertical-align: top; overflow-wrap: break-word; hyphens: auto; }
+	thead th { border-bottom: 2px solid var(--ink); color: var(--ink); font-size: 18px; }
+	thead th:first-child { color: var(--muted); font-size: 14px; vertical-align: bottom; }
+	tbody th { color: var(--ink); }
+	td { color: #35415a; }
+	@media (max-width: 700px) {
+		table, thead, tbody { display: block; }
+		tr { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 16px; border-bottom: 1px solid var(--border-strong); }
+		thead tr { border-bottom: 2px solid var(--ink); }
+		th, td { padding: 0 0 12px; border: 0; font-size: 15px; }
+		thead th { border: 0; font-size: 16px; }
+		thead th:first-child { display: none; }
+		tbody th { grid-column: 1 / -1; padding: 12px 0 4px; color: var(--muted); font-size: 14px; }
+	}
+</style>

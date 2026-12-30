@@ -1,45 +1,105 @@
 ---
-import CategoryLanding from '../../../components/CategoryLanding.astro';
+import CategoryPage from '../../../components/valj/CategoryPage.astro';
+import Compare from '../../../components/valj/Compare.astro';
+import Faq from '../../../components/valj/Faq.astro';
+import GuideFeature from '../../../components/valj/GuideFeature.astro';
+import Points from '../../../components/valj/Points.astro';
+import Stories from '../../../components/valj/Stories.astro';
+import { guideStories, newsStories, visibleBuyingGuides } from '../../../lib/buying';
 
-const features = [
-	{ icon: 'laptop' as const, title: 'Bärbara datorer', description: 'Jämför laptops för arbete, studier och vardag.', link: '#valj-ratt' },
-	{ icon: 'desktop' as const, title: 'Stationära datorer', description: 'Lär dig om komponenter och färdiga datorsystem.', link: '#valj-ratt' },
-	{ icon: 'gamepad' as const, title: 'Gamingdatorer', description: 'Förstå grafikkort, processorer och spelprestanda.', link: '#valj-ratt' },
+const uses = [
+	['Surf, mejl och film', '8–16 GB', '256 GB', 'Skärm och batteritid'],
+	['Studier och kontor', '16 GB', '512 GB', 'Tangentbord, vikt och webbkamera'],
+	['Foto och video', '32 GB', '1 TB', 'Skärmens färger och en snabb kortläsare'],
+	['Spel', '16–32 GB', '1 TB', 'Grafikkortet avgör mer än processorn'],
 ];
-
-const facts = [
-	{ icon: 'cpu' as const, title: 'Processor', description: 'Datorns beräkningskapacitet' },
-	{ icon: 'memory' as const, title: 'RAM-minne', description: 'Arbetsminne för program och multitasking' },
-	{ icon: 'drive' as const, title: 'Lagring', description: 'SSD och tillgängligt utrymme' },
+const forms = [
+	['Flytta runt', 'Enkelt, allt i ett', 'Står kvar på samma plats'],
+	['Kraft för pengarna', 'Mindre, tunna datorer blir varma', 'Mer, bättre plats för kylning'],
+	['Uppgradera senare', 'Ofta bara lagringen, ibland inget', 'Minne, lagring och grafikkort'],
+	['Behöver köpas till', 'Eventuellt skärm och mus', 'Skärm, tangentbord och mus'],
+	['Reparera', 'Svårare, delar kan sitta fast', 'Lättare, standarddelar'],
 ];
-
-const checks = [
-	{ title: 'Användningsområde', description: 'Ska datorn användas för arbete, studier, spel eller enklare uppgifter?' },
-	{ title: 'Processor', description: 'Jämför processor och prestanda utifrån dina behov.' },
-	{ title: 'RAM-minne', description: 'Kontrollera att datorn har tillräckligt med arbetsminne.' },
-	{ title: 'Lagring', description: 'En SSD ger snabb åtkomst till filer och program.' },
-	{ title: 'Skärm och batteri', description: 'Tänk på skärmstorlek, upplösning och batteritid.' },
+const systems = [
+	['Passar bäst för', 'Spel, kontor och störst urval', 'Dig med iPhone eller iPad', 'Surf, skola och Googles tjänster'],
+	['Program', 'Störst utbud', 'Stort, men färre spel', 'Webben och Android-appar'],
+	['Urval', 'Många märken och prisklasser', 'Bara Apple', 'Mest enklare modeller'],
+	['Kontrollera', 'Att skolans eller jobbets program fungerar', 'Att dina tillbehör har stöd för Mac', 'Hur länge modellen får uppdateringar'],
 ];
-
-const products = [
-	{ icon: 'laptop' as const, title: 'Bästa laptop', description: 'Jämför bärbara datorer för olika användningsområden.' },
-	{ icon: 'gamepad' as const, title: 'Bästa gamingdator', description: 'Jämför komponenter och prestanda för spel.' },
-	{ icon: 'desktop' as const, title: 'Bästa datorskärm', description: 'Lär dig om upplösning, paneler och uppdateringsfrekvens.' },
+const specs = [
+	{ title: 'Processor', text: 'Jämför årsmodell och klass, inte bara antal kärnor. För kontorsarbete räcker en enkel modern processor. Tunga program och spel kräver mer.' },
+	{ title: 'RAM-minne', text: 'Avgör hur många program och flikar du kan ha igång. På tunna laptops går det sällan att lägga till senare.' },
+	{ title: 'SSD', text: 'All ny lagring bör vara SSD. En vanlig hårddisk gör datorn märkbart trögare, men duger för säkerhetskopior.' },
+	{ title: 'Skärm', text: 'Full HD är ett bra minimum. Välj matt yta om du arbetar nära fönster, och se efter ljusstyrkan i specifikationen.' },
+	{ title: 'Grafikkort', text: 'Behövs för spel, 3D och tung videoredigering. Till övrigt räcker grafiken som är inbyggd i processorn.' },
+	{ title: 'Portar', text: 'Räkna det du kopplar in i dag: skärm, mus, minneskort. En USB-C-docka löser det som saknas.' },
+];
+const faq = [
+	{ q: 'Räcker 8 GB RAM?', a: 'Till surf och mejl, ja. Men köper du nytt och tänker behålla datorn i flera år rekommenderar vi 16 GB, eftersom minnet ofta inte går att byta. Windows 11 kräver minst 4 GB, men det är en undre gräns och inget riktmärke.' },
+	{ q: 'Måste jag byta dator när jag har Windows 10?', a: 'Inte direkt. Det vanliga stödet upphörde den 14 oktober 2025, men privatpersoner kan få förlängda säkerhetsuppdateringar till den 12 oktober 2027. I EES är det kostnadsfritt så länge du loggar in i Windows med ett Microsoft-konto. Du måste själv ansluta datorn till programmet.' },
+	{ q: 'Vad är en Copilot+ PC?', a: 'Microsofts namn på Windows-datorer med minst 16 GB RAM, 256 GB lagring och ett AI-chip som klarar över 40 biljoner operationer per sekund. Vissa AI-funktioner i Windows kräver det.' },
+	{ q: 'Kan jag ladda datorn med mobilladdaren?', a: 'Ibland, om datorn laddas via USB-C, men en svag laddare går långsamt eller räcker inte när du arbetar. Kontrollera wattsiffran på datorns originalladdare.', link: { href: '/produkter/laddare/#vad-behover-dina-prylar', label: 'Så många watt behöver prylarna' } },
+	{ q: 'Varför ingår ingen laddare?', a: 'Laptops omfattas av EU:s regler om gemensam laddning sedan den 28 april 2026. Tillverkaren kan sälja datorn utan laddare, och en symbol på förpackningen visar vad som ingår.' },
+];
+const guides = await visibleBuyingGuides('datorer');
+const stories = [
+	...(await guideStories(['dela-internet-fran-mobilen', 'flytta-bilder-mobil-till-dator', 'sakerhetskopiera-iphone', 'visa-wifi-losenord-mobil'])),
+	...(await newsStories(['macos-27-3-1-sakerhetsuppdatering', 'safari-vertikala-flikar-ipad-mac'])),
 ];
 ---
 
-<CategoryLanding
-	seoTitle="Datorer – Välj rätt laptop, stationär dator eller gamingdator"
-	image="/images/kategorier/datorer.svg"
-	title="Hitta rätt"
-	highlight="dator."
-	eyebrow="DATORER & DATORTILLBEHÖR"
-	category="Datorer"
-	description="Letar du efter en ny dator? Vi hjälper dig förstå skillnaden mellan laptops, stationära datorer och gamingdatorer så att du kan välja rätt för dina behov."
-	features={features}
-	factsTitle="Vad behöver du egentligen i en dator?"
-	factsDescription="En bra dator behöver inte vara den dyraste. Processor, RAM-minne, lagring och skärm påverkar hur datorn fungerar för just dina uppgifter."
-	facts={facts}
-	checks={checks}
-	products={products}
-/>
+<CategoryPage
+	seoTitle="Datorer – Välj rätt laptop, stationär dator eller gamingdator | Elektroniktips"
+	seoDescription="Letar du efter en ny dator? Vi hjälper dig förstå skillnaden mellan laptops, stationära datorer och gamingdatorer så att du kan välja rätt för dina behov."
+	category={{ label: 'Datorer', href: '/produkter/datorer/' }}
+	heading="Hitta rätt dator."
+	lead="Utgå från vad du ska göra, inte från värstingmodellen. Här ser du hur mycket minne och lagring som räcker, om du ska välja laptop eller stationär och vad orden i specifikationen betyder."
+	image={{ src: '/images/guider/valj-dator.webp', alt: 'Bärbar dator med blå skärmbakgrund på ett skrivbord', width: 900, height: 600 }}
+	nav={[
+		{ href: '#valj-ratt', label: 'Så mycket behöver du' },
+		{ href: '#laptop-eller-stationar', label: 'Laptop eller stationär' },
+		{ href: '#system', label: 'Windows, Mac eller Chromebook' },
+		{ href: '#kunskap', label: 'Specifikationerna' },
+		{ href: '#fragor', label: 'Vanliga frågor' },
+	]}
+	sources={[
+		{ publisher: 'Microsoft', title: 'Windows 11 specs, features and computer requirements', url: 'https://www.microsoft.com/en-ie/windows/windows-11-specifications', english: true },
+		{ publisher: 'Microsoft', title: 'Windows 10 Consumer Extended Security Updates (ESU)', url: 'https://www.microsoft.com/en-ie/windows/extended-security-updates', english: true },
+		{ publisher: 'EU-kommissionen', title: 'One common charging solution for all', url: 'https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/radio-equipment-directive-red/one-common-charging-solution-all_en', english: true },
+	]}
+	next={[
+		{ href: '/produkter/laddare/', title: 'Laddare', text: 'En USB-C-laddare kan räcka till både dator och mobil.' },
+		{ href: '/produkter/mobiltillbehor/#kablar', title: 'USB-C-kablar', text: 'Alla kablar klarar inte bild, snabb data och hög effekt.' },
+	]}
+>
+	<section class="block" id="valj-ratt" aria-labelledby="behov">
+		<h2 id="behov">Så mycket minne och lagring behöver du</h2>
+		<p class="intro">Våra riktvärden för en dator du vill behålla i flera år. De är råd, inte krav från tillverkarna.</p>
+		<Compare first="Du ska" caption="Riktvärden för RAM och lagring efter användning" columns={['RAM', 'Lagring', 'Viktigast annars']} rows={uses} />
+	</section>
+
+	<GuideFeature guides={guides} />
+
+	<section class="block" id="laptop-eller-stationar" aria-labelledby="form">
+		<h2 id="form">Laptop eller stationär dator?</h2>
+		<p class="intro">Ska datorn någonsin lämna skrivbordet är svaret laptop. Spelar du mycket, eller vill kunna byta delar, får du mer för pengarna med en stationär.</p>
+		<Compare caption="Laptop jämfört med stationär dator" columns={['Laptop', 'Stationär']} rows={forms} />
+	</section>
+
+	<section class="block" id="system" aria-labelledby="system-rubrik">
+		<h2 id="system-rubrik">Windows, Mac eller Chromebook?</h2>
+		<Compare caption="Jämförelse av datorsystem" columns={['Windows', 'Mac', 'Chromebook']} rows={systems} />
+	</section>
+
+	<section class="block" id="kunskap" aria-labelledby="spec">
+		<h2 id="spec">Läs specifikationen utan att gissa</h2>
+		<Points items={specs} />
+	</section>
+
+	<section class="block" aria-labelledby="guider-dator">
+		<h2 id="guider-dator">Guider och nyheter för datorn</h2>
+		<Stories items={stories} />
+	</section>
+
+	<section class="block" id="fragor" aria-labelledby="faq"><h2 id="faq">Vanliga frågor om datorer</h2><Faq items={faq} /></section>
+</CategoryPage>

@@ -402,6 +402,66 @@
 		}
 	},
 	{
+		"file": "public/images/guider/valj-dator.webp",
+		"sha256": "333e0d1383592cc40d62b10bfb2d5af082e967196a58b987b56c5e38ec445e5a",
+		"use": "guide",
+		"source": "Utsnitt ur startsidans AI-genererade bild (public/images/start/hero-original.jpg). Utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
+		"file": "public/images/guider/valj-laddare.webp",
+		"sha256": "b86c27a607d81ffd33b9bd048054dc0273490e6dcdb5969d124226089d637884",
+		"use": "guide",
+		"source": "Utsnitt ur startsidans AI-genererade bild (public/images/start/hero-original.jpg). Utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
+		"file": "public/images/guider/valj-mobil.webp",
+		"sha256": "f5c8ceb11a7b1475d672da5870d53527364bc79cee2541b49e183a7ae09b41b5",
+		"use": "guide",
+		"source": "Utsnitt ur startsidans AI-genererade bild (public/images/start/hero-original.jpg). Utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
+		"file": "public/images/guider/valj-powerbank.webp",
+		"sha256": "e5c634b793302b83a81dc1c820671aa23e8a6d8b481cc091ebf1a4eb6de403ca",
+		"use": "guide",
+		"source": "Utsnitt ur startsidans AI-genererade bild (public/images/start/hero-original.jpg). Utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
+		"file": "public/images/guider/valj-tillbehor.webp",
+		"sha256": "90c0e8851ff63c6e216e29d0e8e566d02a1f00f2ec8bad375beef6351ea25dad",
+		"use": "guide",
+		"source": "Utsnitt ur startsidans AI-genererade bild (public/images/start/hero-original.jpg). Utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
 		"file": "public/images/illustrationer/smartfon.svg",
 		"sha256": "32ee8ad1b92fc3ea143ff6a2b1b7ce44aaa4ae5350d320d51fa349f3a4d00872",
 		"use": "reservbild",

@@ -1,45 +1,159 @@
 ---
-import CategoryLanding from '../../../components/CategoryLanding.astro';
+import CategoryPage from '../../../components/valj/CategoryPage.astro';
+import Chooser from '../../../components/valj/Chooser.astro';
+import Compare from '../../../components/valj/Compare.astro';
+import Faq from '../../../components/valj/Faq.astro';
+import GuideFeature from '../../../components/valj/GuideFeature.astro';
+import Points from '../../../components/valj/Points.astro';
+import Stories from '../../../components/valj/Stories.astro';
+import { guideStories, visibleBuyingGuides } from '../../../lib/buying';
 
-const features = [
-	{ icon: 'bulb' as const, title: 'Smart belysning', description: 'Lampor och belysning som du styr med mobilen.', link: '#valj-ratt' },
-	{ icon: 'camera' as const, title: 'Smarta kameror', description: 'Kameror för hemmet med smarta funktioner.', link: '#valj-ratt' },
-	{ icon: 'speaker' as const, title: 'Smarta högtalare', description: 'Röststyrning, musik och smarta assistenter.', link: '#valj-ratt' },
+const start = [
+	{ need: 'Du vill tända och släcka utan att resa dig', pick: 'Börja med smarta lampor eller en smart kontakt', why: 'Billigast att prova och lätt att ångra. En smart kontakt gör en vanlig golvlampa styrbar.' },
+	{ need: 'Du vill veta vad som händer när du är borta', pick: 'Välj sensorer före kamera', why: 'En dörr- eller rörelsesensor ger besked utan att filma någon. Räcker det inte är en kamera nästa steg.' },
+	{ need: 'Du har händerna fulla i köket', pick: 'En smart högtalare', why: 'Den styr med rösten och kan samtidigt fungera som hubb för andra prylar.' },
+	{ need: 'Ni är flera som ska använda allt', pick: 'Behåll vanliga strömbrytare', why: 'Gäster och barn ska kunna tända lampan utan app. Smarta väggknappar är ofta bättre än smarta lampor i allrum.' },
 ];
-
-const facts = [
-	{ icon: 'wifi' as const, title: 'Wi-Fi och nätverk', description: 'Uppkoppling och räckvidd' },
-	{ icon: 'phone' as const, title: 'App och styrning', description: 'Kontrollera funktionerna i appen' },
-	{ icon: 'lock' as const, title: 'Integritet och säkerhet', description: 'Skydda konton och enheter' },
+const radio = [
+	['Matter över wifi', 'Direkt till routern', 'Ja, en Matter-hubb i Google Home', 'Kontakter, lampor och apparater'],
+	['Matter över Thread', 'Via andra Thread-prylar', 'Ja, Matter-hubb och Thread Border Router', 'Batteridrivna sensorer, lås och lampor'],
+	['Wifi utan Matter', 'Direkt till routern', 'Oftast inte', 'Kameror, högtalare och kontakter'],
+	['Zigbee', 'Via andra Zigbee-prylar', 'Ja, en brygga', 'Lampor och sensorer, stort äldre utbud'],
+	['Bluetooth', 'Direkt till mobilen', 'Nej, men kort räckvidd', 'Enkla lampor och lås'],
 ];
-
-const checks = [
-	{ title: 'Kompatibilitet', description: 'Kontrollera att produkten fungerar med ditt befintliga system.' },
-	{ title: 'Uppkoppling', description: 'Se om produkten kräver Wi-Fi, Bluetooth eller en hubb.' },
-	{ title: 'Installation', description: 'Kontrollera hur enkel installationen är.' },
-	{ title: 'Säkerhet', description: 'Undersök uppdateringar, kontoskydd och integritet.' },
-	{ title: 'Funktioner', description: 'Välj funktioner som verkligen gör nytta i ditt hem.' },
+const cameras = [
+	['Lagring', 'Minneskort eller egen enhet. Du har filmerna själv.', 'Molntjänst. Nås överallt men kan kräva abonnemang.'],
+	['Vid inbrott', 'Kameran kan bli stulen med filmerna i', 'Filmerna finns kvar i molnet'],
+	['Integritet', 'Färre utanför hemmet kan komma åt bilderna', 'Du är beroende av leverantörens säkerhet'],
+	['Utan internet', 'Spelar oftast in ändå', 'Spelar oftast inte in'],
 ];
-
-const products = [
-	{ icon: 'bulb' as const, title: 'Smarta lampor', description: 'Jämför styrning, färger och kompatibilitet.' },
-	{ icon: 'camera' as const, title: 'Övervakningskameror', description: 'Jämför bildkvalitet, lagring och funktioner.' },
-	{ icon: 'speaker' as const, title: 'Smarta högtalare', description: 'Jämför ljud, röststyrning och ekosystem.' },
+const safety = [
+	{ title: 'Egna lösenord', text: 'Använd ett unikt lösenord för varje tjänst och slå på tvåstegsverifiering där det finns.' },
+	{ title: 'Uppdateringar', text: 'Ta reda på hur länge tillverkaren lovar säkerhetsuppdateringar. Köp inte produkter där uppgiften saknas.' },
+	{ title: 'Gästnätverk', text: 'Många routrar kan skapa ett eget nät för smarta prylar, så att de hålls skilda från dator och mobil.' },
+	{ title: 'När appen försvinner', text: 'Fråga dig vad som fungerar om företaget lägger ned tjänsten. Prylar som kan styras lokalt klarar sig bäst.' },
 ];
+const faq = [
+	{ q: 'Behöver jag en hubb?', a: 'Det beror på prylarna. Wifi-prylar utan Matter klarar sig oftast utan. Matter över wifi kräver i Google Home en enhet som fungerar som Matter-hubb. Matter över Thread kräver dessutom en Thread Border Router, ofta inbyggd i hubben men inte alltid. Kontrollera din modell.' },
+	{ q: 'Vad betyder Matter på förpackningen?', a: 'Att produkten använder ett gemensamt språk som flera märken har enats om. Grundfunktionerna kan då styras i olika appar. Särskilda ljuseffekter och liknande kan fortfarande kräva tillverkarens egen app.' },
+	{ q: 'Får jag ha en övervakningskamera utomhus?', a: 'Som privatperson får du i regel bevaka din egen bostad och tomt. Rikta den inte mot grannens tomt, gatan eller andra platser utanför din egen. Då kan GDPR gälla, och du får ett eget ansvar för filmerna.' },
+	{ q: 'Slutar allt fungera om internet ligger nere?', a: 'Det skiljer sig. Matter är byggt för att kunna styras lokalt i hemnätverket, men styrning när du är borta kräver internet. Många äldre wifi-prylar behöver internet för allt.' },
+	{ q: 'Prylen hittar inte wifi, vad gör jag?', a: 'Många enklare prylar använder bara 2,4 GHz-bandet. Kontrollera att routern sänder på det och att mobilen är på samma nät när du installerar.', link: { href: '/guider/visa-wifi-losenord-mobil/', label: 'Så visar du wifi-lösenordet' } },
+];
+const guides = await visibleBuyingGuides('smarta-hem');
+const stories = await guideStories(['visa-wifi-losenord-mobil', 'iphone-ansluter-inte-till-wifi', 'bluetooth-fungerar-inte']);
 ---
 
-<CategoryLanding
-	seoTitle="Smarta hem – Belysning, kameror och högtalare"
-	image="/images/kategorier/smarta-hem.svg"
-	title="Gör hemmet"
-	highlight="smartare."
-	eyebrow="SMARTA HEM & UPPKOPPLADE PRODUKTER"
-	category="Smarta hemmet"
-	description="Upptäck smart teknik för hemmet. Vi hjälper dig förstå smart belysning, kameror, högtalare och andra uppkopplade produkter."
-	features={features}
-	factsTitle="Vad behöver du veta innan du bygger ett smart hem?"
-	factsDescription="Smarta produkter behöver kunna kommunicera med varandra. Kontrollera nätverk, kompatibilitet och vilka appar eller hubbar som krävs."
-	facts={facts}
-	checks={checks}
-	products={products}
-/>
+<CategoryPage
+	seoTitle="Smarta hem – Belysning, kameror och högtalare | Elektroniktips"
+	seoDescription="Upptäck smart teknik för hemmet. Vi hjälper dig förstå smart belysning, kameror, högtalare och andra uppkopplade produkter."
+	category={{ label: 'Smarta hemmet', href: '/produkter/smarta-hem/' }}
+	heading="Gör hemmet smartare."
+	lead="Det vanligaste misstaget är att köpa fem prylar som inte fungerar ihop. Börja med ett problem du vill lösa, välj en app att styra hemmet med och bygg vidare därifrån."
+	nav={[
+		{ href: '#valj-ratt', label: 'Var ska du börja?' },
+		{ href: '#kunskap', label: 'Så hänger det ihop' },
+		{ href: '#kameror', label: 'Kameror och regler' },
+		{ href: '#sakerhet', label: 'Säkerhet' },
+		{ href: '#fragor', label: 'Vanliga frågor' },
+	]}
+	sources={[
+		{ publisher: 'Google', title: 'Prepare your smart home for Matter', url: 'https://support.google.com/googlehome/answer/12391458', english: true },
+		{ publisher: 'Google', title: 'Set up, manage and control Matter-enabled devices', url: 'https://support.google.com/googlehome/answer/13127223?hl=en-GB', english: true },
+		{ publisher: 'Integritetsskyddsmyndigheten', title: 'Camera surveillance: to be a controller of personal data', url: 'https://www.imy.se/en/individuals/camera-surveillance/to-be-a-controller-of-personal-data/', english: true },
+	]}
+	next={[
+		{ href: '/produkter/mobiler/', title: 'Mobiler', text: 'Appen i mobilen styr det mesta. Då spelar uppdateringarna roll.' },
+		{ href: '/produkter/datorer/', title: 'Datorer', text: 'Bra när du vill granska filmer och ställa in routern.' },
+	]}
+>
+	<section class="block" id="valj-ratt" aria-labelledby="borja">
+		<h2 id="borja">Var ska du börja?</h2>
+		<Chooser items={start} />
+	</section>
+
+	<section class="block" id="kunskap" aria-labelledby="karta-rubrik">
+		<h2 id="karta-rubrik">Så hänger det ihop</h2>
+		<p class="intro">Din app pratar med prylarna via routern eller en hubb. Vilken väg det blir beror på radiotekniken i prylen.</p>
+		<figure class="map">
+			<div class="node app"><strong>Appen i mobilen</strong><span>Google Home, Apple Hem, Alexa, SmartThings</span></div>
+			<div class="link" aria-hidden="true"></div>
+			<div class="node router"><strong>Routern</strong><span>Hemmets nätverk</span></div>
+			<div class="paths">
+				<div class="path">
+					<span class="how">Direkt</span>
+					<div class="node"><strong>Wifi-prylar</strong><span>Kamera, högtalare, kontakt</span></div>
+				</div>
+				<div class="path">
+					<span class="how">Via Thread Border Router</span>
+					<div class="node"><strong>Thread-prylar</strong><span>Sensor, lås, lampa</span></div>
+				</div>
+				<div class="path">
+					<span class="how">Via brygga</span>
+					<div class="node"><strong>Zigbee-prylar</strong><span>Lampa, knapp, sensor</span></div>
+				</div>
+			</div>
+			<figcaption><strong>Matter</strong> är inte en egen väg i bilden. Det är språket som kan talas över både wifi och Thread.</figcaption>
+		</figure>
+		<Compare first="Teknik" caption="Trådlösa tekniker i smarta hem" columns={['Hur signalen går', 'Hubb?', 'Vanligt i']} rows={radio} />
+	</section>
+
+	<GuideFeature guides={guides} />
+
+	<section class="block" id="kameror" aria-labelledby="kamera-rubrik">
+		<h2 id="kamera-rubrik">Kamera hemma: lokalt eller i molnet?</h2>
+		<Compare caption="Lokal lagring jämfört med molnlagring" columns={['Lokal lagring', 'Molnlagring']} rows={cameras} />
+		<div class="law">
+			<h3>Det här får du filma</h3>
+			<ul>
+				<li>Din egen bostad och tomt, för privat bruk, är i regel tillåtet.</li>
+				<li>Grannens tomt och entré ska hållas utanför bild.</li>
+				<li>Gatan, trottoaren och andra platser utanför tomten ska hållas utanför bild. Annars kan dataskyddsreglerna gälla dig.</li>
+			</ul>
+			<p>Rikta kameran nedåt och använd appens maskering om något hamnar i kanten. Osäker? Läs Integritetsskyddsmyndighetens råd, länkade längst ned.</p>
+		</div>
+	</section>
+
+	<section class="block" id="sakerhet" aria-labelledby="sakerhet-rubrik">
+		<h2 id="sakerhet-rubrik">Fyra säkerhetsfrågor före köpet</h2>
+		<Points items={safety} />
+	</section>
+
+	<section class="block" id="fragor" aria-labelledby="faq"><h2 id="faq">Vanliga frågor om smarta hem</h2><Faq items={faq} /></section>
+
+	<section class="block" aria-labelledby="guider-hem">
+		<h2 id="guider-hem">När uppkopplingen krånglar</h2>
+		<Stories items={stories} labels={false} />
+	</section>
+</CategoryPage>
+
+<style>
+	.map { margin: 0 0 32px; padding: 32px; border-radius: var(--radius-m); background: var(--surface-soft); }
+	.node { padding: 14px 18px; border: 1px solid var(--border-strong); border-radius: var(--radius-s); background: var(--surface); text-align: center; line-height: 1.4; }
+	.node strong, .node span { display: block; }
+	.node span { color: var(--muted); font-size: 14px; }
+	.app, .router { max-width: 380px; margin: 0 auto; }
+	.router { border-color: var(--ink); background: var(--ink); }
+	.router strong { color: #fff; }
+	.router span { color: #c5cee0; }
+	.link { width: 2px; height: 24px; margin: 0 auto; background: var(--blue); }
+	.paths { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+	.paths::before { content: ''; position: absolute; top: 20px; left: calc((100% - 48px) / 6); right: calc((100% - 48px) / 6); height: 2px; background: var(--blue); }
+	.router + .paths::after { content: ''; position: absolute; top: 0; left: calc(50% - 1px); width: 2px; height: 20px; background: var(--blue); }
+	.path { position: relative; padding-top: 72px; }
+	.path::before { content: ''; position: absolute; top: 20px; left: calc(50% - 1px); width: 2px; height: 52px; background: var(--blue); }
+	.how { position: absolute; top: 34px; left: 50%; z-index: 1; padding: 1px 10px; transform: translateX(-50%); background: var(--surface-soft); color: var(--blue-dark); font-size: 14px; font-weight: 700; white-space: nowrap; }
+	figcaption { max-width: 62ch; margin: 24px auto 0; color: var(--text); font-size: 15px; text-align: center; }
+	.law { max-width: 760px; margin-top: 28px; padding: 22px 26px; border-radius: var(--radius-m); background: var(--blue-soft); }
+	.law ul { margin: 10px 0; padding-left: 20px; }
+	.law li { margin-bottom: 6px; }
+	.law p { margin: 0; color: var(--text); font-size: 16px; }
+	@media (max-width: 700px) {
+		.map { padding: 22px 16px; }
+		.paths { grid-template-columns: minmax(0, 1fr); gap: 0; }
+		.paths::before, .router + .paths::after { display: none; }
+		.path { padding-top: 56px; }
+		.path::before { top: 0; height: 56px; }
+		.how { top: 16px; }
+	}
+</style>

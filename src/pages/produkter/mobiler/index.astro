@@ -1,125 +1,123 @@
 ---
-import ArticleList from '../../../components/ArticleList.astro';
-import CategoryLanding from '../../../components/CategoryLanding.astro';
 import ProductCard from '../../../components/product/ProductCard.astro';
-import SourceList from '../../../components/SourceList.astro';
-import { publishedArticles } from '../../../lib/articles';
+import CategoryPage from '../../../components/valj/CategoryPage.astro';
+import Chooser from '../../../components/valj/Chooser.astro';
+import Compare from '../../../components/valj/Compare.astro';
+import Faq from '../../../components/valj/Faq.astro';
+import GuideFeature from '../../../components/valj/GuideFeature.astro';
+import Stories from '../../../components/valj/Stories.astro';
+import { guideStories, newsStories, visibleBuyingGuides } from '../../../lib/buying';
 import { siteCatalog } from '../../../lib/data/site';
 import { productList } from '../../../lib/product-page';
 
-const features = [
-	{ icon: 'phone' as const, title: 'iPhone', description: 'Lär dig om Apples modeller, funktioner och skillnader.', link: '#valj-ratt' },
-	{ icon: 'phone' as const, title: 'Samsung och Android', description: 'Jämför Android-mobiler och olika tillverkare.', link: '#valj-ratt' },
-	{ icon: 'camera' as const, title: 'Kamera och batteri', description: 'Förstå vad som påverkar mobilens kamera och batteritid.', link: '#valj-ratt' },
+const pick = [
+	{ need: 'Du vill att den ska hålla länge', pick: 'Börja med uppdateringstiden', why: 'En telefon utan säkerhetsuppdateringar är slut i förtid, hur hel den än är.', href: '/guider/sakerhetsuppdateringar-mobil/' },
+	{ need: 'Du fotar mycket', pick: 'Se på bilder, inte megapixlar', why: 'Jämför bilder i svagt ljus och med zoom från oberoende tester. Fler megapixlar betyder inte bättre bilder.' },
+	{ need: 'Batteriet är viktigast', pick: 'Jämför tiden på EU-märkningen', why: 'Den är uppmätt på samma sätt för alla. Batteriets storlek i mAh säger mindre.', href: '#eu-markning' },
+	{ need: 'Du vill lägga så lite som möjligt', pick: 'Titta på begagnat eller förra årets modell', why: 'Kontrollera batteri, lås och hur många års uppdateringar som är kvar.', href: '#ny-eller-begagnad' },
+	{ need: 'Du byter till en förälder eller ett barn', pick: 'Samma system som du själv har', why: 'Då kan du hjälpa till på distans och känner igen menyerna.' },
 ];
-
-const facts = [
-	{ icon: 'camera' as const, title: 'Kamera', description: 'Sensorer, optik och bildbehandling' },
-	{ icon: 'battery' as const, title: 'Batteri', description: 'Kapacitet och batteritid' },
-	{ icon: 'bolt' as const, title: 'Prestanda', description: 'Processor, minne och lagring' },
+const systems = [
+	['Tillverkare', 'Bara Apple', 'Många, till exempel Samsung och Google'],
+	['Urval', 'Få modeller', 'Många storlekar och prisklasser'],
+	['Uppdateringar', 'Apple släpper dem till alla modeller som stöds', 'Skiljer mellan märken. Google anger sju år för Pixel 8 och senare'],
+	['Klocka', 'Apple Watch, kräver iPhone', 'Klockor från flera märken'],
+	['Dator', 'Samspelar tätast med Mac', 'Fungerar med Windows och Mac'],
 ];
-
-const checks = [
-	{ title: 'Användningsområde', description: 'Välj mobil efter hur du använder den i vardagen.' },
-	{ title: 'Kamera', description: 'Jämför kamerafunktioner och bildkvalitet.' },
-	{ title: 'Batteritid', description: 'Titta på batterikapacitet och laddningsmöjligheter.' },
-	{ title: 'Lagring och prestanda', description: 'Se till att mobilen har tillräckligt med minne och lagring.' },
-	{ title: 'Uppdateringar', description: 'Kontrollera hur länge tillverkaren erbjuder säkerhetsuppdateringar.' },
-	{ title: 'Hållbarhet och reparation', description: 'Jämför tålighet, batteriets livslängd och hur lätt mobilen är att reparera.' },
-];
-
 const label = [
-	{ title: 'Energiklass', description: 'En skala från A till G, där A är mest energieffektiv.' },
-	{ title: 'Batteritid per laddning', description: 'Hur länge mobilen räcker på en full laddning, i timmar och minuter.' },
-	{ title: 'Batteriets livslängd', description: 'Hur många laddcykler batteriet är uppmätt för.' },
-	{ title: 'Fallprov', description: 'En klass från A till E för hur väl mobilen klarar upprepade fall.' },
-	{ title: 'Reparerbarhet', description: 'En klass från A till E, där A är lättast att reparera.' },
-	{ title: 'Skydd mot damm och vatten', description: 'Mobilens IP-klass.' },
+	['Energiklass', 'A till G', 'Hur energieffektiv telefonen är. A är bäst.'],
+	['Batteritid', 'Timmar och minuter', 'Hur länge den räcker på en full laddning.'],
+	['Batteriets livslängd', 'Antal laddcykler', 'Hur många laddningar batteriet är uppmätt för. Fler är bättre.'],
+	['Fallprov', 'A till E', 'Hur väl telefonen klarar upprepade fall.'],
+	['Reparerbarhet', 'A till E', 'Hur lätt den är att laga. A är lättast.'],
+	['Damm och vatten', 'IP-klass', 'Skyddet när telefonen är ny. Det försämras med tiden.'],
 ];
-
-const sources = [
-	{
-		source: 'eu-kommissionen',
-		title: 'Smartphones and Tablets',
-		url: 'https://energy-efficient-products.ec.europa.eu/product-list/smartphones-and-tablets_en',
-		checkedAt: new Date('2026-12-21'),
-	},
+const used = [
+	['Garanti', 'Tillverkarens garanti gäller från start', 'Bara om säljaren ger en'],
+	['Reklamationsrätt', 'Tre år', 'Tre år från företag, avtalet styr mellan privatpersoner'],
+	['Batteri', 'Nytt', 'Slitet. Kontrollera batterihälsan'],
+	['Uppdateringar', 'Full tid kvar', 'Räkna bort åren som gått'],
+	['Risk', 'Låg', 'Kontrollera aktiveringslås och att den inte är spärrad'],
 ];
-
-const products = [
-	{ icon: 'phone' as const, title: 'Bästa iPhone', description: 'Jämför Apples olika modeller och prisklasser.' },
-	{ icon: 'phone' as const, title: 'Bästa Android-mobil', description: 'Jämför Android-mobiler från olika tillverkare.' },
-	{ icon: 'camera' as const, title: 'Bästa kameramobil', description: 'Hitta mobiler med intressanta kamerafunktioner.' },
+const faq = [
+	{ q: 'Hur mycket lagring behöver jag?', a: '128 GB räcker om du mest strömmar musik och film. Filmar du mycket eller vill behålla telefonen länge är 256 GB tryggare, eftersom lagringen i en iPhone och de flesta andra mobiler inte går att bygga ut.' },
+	{ q: 'Fungerar BankID på en äldre mobil?', a: 'Det beror på systemversionen, och kraven höjs med tiden.', link: { href: '/guider/bankid-mobiler-2027/', label: 'Vilka mobiler som fungerar med BankID 2027' } },
+	{ q: 'Är det dumt att köpa förra årets modell?', a: 'Nej. Skillnaden i vardagen är ofta liten. Räkna däremot med ett år mindre av uppdateringar och se till att det märks på priset.' },
+	{ q: 'Vad gäller om den nya telefonen är trasig?', a: 'Köper du av ett företag har du tre års reklamationsrätt, oavsett vad garantin säger.', link: { href: '/guider/garanti-eller-reklamation-mobil/', label: 'Garanti eller reklamation' } },
+	{ q: 'Måste jag ha eSIM?', a: 'De flesta nya telefoner klarar både vanligt SIM och eSIM, men det varierar mellan modeller och länder. Kontrollera att din operatör erbjuder eSIM om telefonen saknar kortplats.', link: { href: '/guider/flytta-esim-till-ny-telefon/', label: 'Flytta eSIM till ny telefon' } },
 ];
-
-const guides = (await publishedArticles()).filter((a) => a.data.category === 'mobiler');
+const guides = await visibleBuyingGuides('mobiler');
+const before = await guideStories(['kopa-begagnad-iphone', 'aktiveringslas-begagnad-iphone', 'kopa-begagnad-mobil-rattigheter', 'sakerhetsuppdateringar-mobil']);
+const move = await guideStories(['byta-till-ny-iphone', 'byta-till-ny-samsung', 'byta-fran-android-till-iphone', 'overfora-kontakter-ny-mobil']);
+const after = await guideStories(['iphone-batteriet-tar-slut-snabbt', 'iphone-lagringen-full', 'samsung-startar-inte', 'mobilen-har-ingen-tackning']);
+const news = await newsStories(['iphone-air-2-skarm-lg-samsung', 'ios-27-3-1-sakerhetsuppdatering']);
 const mobiles = productList(siteCatalog()); // visas bara när minst en mobil är publicerad
 ---
 
-<CategoryLanding
-	seoTitle="Mobiler – Så väljer du rätt mobiltelefon"
-	image="/images/kategorier/mobiler.svg"
-	title="Hitta rätt"
-	highlight="mobil."
-	eyebrow="MOBILER & SMARTPHONES"
-	category="Mobiler"
-	description="Ska du köpa en ny mobil? Vi hjälper dig jämföra iPhone, Samsung och andra smartphones. Lär dig vad som skiljer modellerna åt och vilka funktioner som är viktiga."
-	features={features}
-	factsTitle="Vad gör en mobiltelefon riktigt bra?"
-	factsDescription="Det handlar inte bara om pris eller prestanda. Kamera, batteritid, skärm, lagring och hur länge mobilen får uppdateringar spelar också roll."
-	facts={facts}
-	checks={checks}
-	products={products}
+<CategoryPage
+	seoTitle="Mobiler – Så väljer du rätt mobiltelefon | Elektroniktips"
+	seoDescription="Ska du köpa en ny mobil? Vi hjälper dig jämföra iPhone, Samsung och andra smartphones. Lär dig vad som skiljer modellerna åt och vilka funktioner som är viktiga."
+	category={{ label: 'Mobiler', href: '/produkter/mobiler/' }}
+	heading="Hitta rätt mobil."
+	lead="Bestäm vad som är viktigast för dig, välj system och jämför sedan modellerna på samma villkor med EU-märkningen. Här får du hjälp i den ordningen."
+	image={{ src: '/images/guider/valj-mobil.webp', alt: 'Baksidan av en mobil med tre kameror framför en bärbar dator', width: 900, height: 600 }}
+	nav={[
+		{ href: '#valj-ratt', label: 'Vad är viktigast?' },
+		{ href: '#iphone-eller-android', label: 'iPhone eller Android' },
+		{ href: '#eu-markning', label: 'EU-märkningen' },
+		{ href: '#ny-eller-begagnad', label: 'Ny eller begagnad' },
+		{ href: '#guider', label: 'Guider' },
+		{ href: '#fragor', label: 'Vanliga frågor' },
+	]}
+	sources={[
+		{ publisher: 'EU-kommissionen', title: 'Smartphones and Tablets', url: 'https://energy-efficient-products.ec.europa.eu/product-list/smartphones-and-tablets_en', english: true },
+		{ publisher: 'Google', title: "Learn when you'll get software updates on Google Pixel phones", url: 'https://support.google.com/pixelphone/answer/4457705?hl=en-uk', english: true },
+		{ publisher: 'Konsumentverket', title: 'Konsumentköplagen', url: 'https://www.konsumentverket.se/lagar/konsumentkoplagen-konsument/' },
+	]}
+	next={[
+		{ href: '/produkter/laddare/', title: 'Laddare', text: 'Många mobiler säljs utan. Se hur många watt din behöver.' },
+		{ href: '/produkter/mobiltillbehor/#skal', title: 'Skal och skärmskydd', text: 'Köp dem samtidigt som telefonen, inte efter första fallet.' },
+		{ href: '/produkter/powerbanks/', title: 'Powerbanks', text: 'Räkna ut hur många laddningar du får.' },
+	]}
 >
+	<section class="block" id="valj-ratt" aria-labelledby="viktigast">
+		<h2 id="viktigast">Vad är viktigast för dig?</h2>
+		<Chooser items={pick} />
+	</section>
+
+	<section class="block" id="iphone-eller-android" aria-labelledby="system-rubrik">
+		<h2 id="system-rubrik">iPhone eller Android?</h2>
+		<p class="intro">Det bästa valet är oftast det som fungerar med prylarna du redan har. Börjar du från noll avgör urval, storlek och pris.</p>
+		<Compare caption="iPhone jämfört med Android" columns={['iPhone', 'Android']} rows={systems} />
+	</section>
+
+	<GuideFeature guides={guides} />
+
 	{mobiles.length > 0 && (
-		<section class="section" slot="extra" id="mobiler">
-			<div class="section-heading">
-				<span class="eyebrow">VÅRA PRODUKTSIDOR</span>
-				<h2>Mobiler vi har gått igenom</h2>
-			</div>
+		<section class="block" id="mobiler" aria-labelledby="mobiler-rubrik">
+			<h2 id="mobiler-rubrik">Mobiler vi har gått igenom</h2>
 			<div class="product-grid">
 				{mobiles.map((product) => <ProductCard product={product} />)}
 			</div>
 		</section>
 	)}
 
-	{guides.length > 0 && (
-		<section class="section" slot="extra" id="guider">
-			<div class="section-heading">
-				<span class="eyebrow">GUIDER &amp; HJÄLP</span>
-				<h2>Få hjälp med mobilen</h2>
-			</div>
-			<ArticleList items={guides} />
-		</section>
-	)}
-
-	<section class="band" slot="extra" id="eu-markning">
-		<div class="section">
-			<div class="section-heading">
-				<span class="eyebrow">JÄMFÖR PÅ LIKA VILLKOR</span>
-				<h2>Läs EU-märkningen innan du köper</h2>
-				<p>
-					Sedan den 20 juni 2025 gäller EU:s energimärkning för smartphones. Den gör det
-					lättare att jämföra mobiler från olika tillverkare. Äldre modeller kan sakna märkningen.
-				</p>
-			</div>
-			<dl class="label-grid">
-				{label.map((item) => (
-					<div>
-						<dt>{item.title}</dt>
-						<dd>{item.description}</dd>
-					</div>
-				))}
-			</dl>
-			<SourceList items={sources} />
-		</div>
+	<section class="block" id="eu-markning" aria-labelledby="eu-rubrik">
+		<h2 id="eu-rubrik">Läs EU-märkningen innan du köper</h2>
+		<p class="intro">
+			Sedan den 20 juni 2025 gäller EU:s energimärkning för smartphones. Den gör det lättare att jämföra mobiler
+			från olika tillverkare. Äldre modeller kan sakna märkningen.
+		</p>
+		<div id="kunskap"><Compare first="På märkningen" caption="Uppgifterna på EU:s energimärkning för mobiler" columns={['Anges som', 'Vad det säger']} rows={label} /></div>
 	</section>
 
-	<section class="section" slot="extra" id="kopa-nu-eller-vanta">
-		<div class="section-heading">
-			<span class="eyebrow">RÄTT TIDPUNKT</span>
-			<h2>Köpa ny mobil nu eller vänta?</h2>
-		</div>
+	<section class="block" id="ny-eller-begagnad" aria-labelledby="begagnad-rubrik">
+		<h2 id="begagnad-rubrik">Ny eller begagnad?</h2>
+		<Compare caption="Ny mobil jämfört med begagnad" columns={['Ny', 'Begagnad']} rows={used} />
+	</section>
+
+	<section class="block" id="kopa-nu-eller-vanta" aria-labelledby="vanta-rubrik">
+		<h2 id="vanta-rubrik">Köpa nu eller vänta?</h2>
 		<div class="timing">
 			<div>
 				<h3>Köp nu om</h3>
@@ -138,19 +136,30 @@ const mobiles = productList(siteCatalog()); // visas bara när minst en mobil ä
 				</ul>
 			</div>
 		</div>
+		{news.length > 0 && <Stories items={news} />}
 	</section>
-</CategoryLanding>
+
+	<section class="block" id="guider" aria-labelledby="guider-rubrik">
+		<h2 id="guider-rubrik">Guider för hela resan</h2>
+		<h3 class="phase">Innan du köper</h3>
+		<Stories items={before} labels={false} />
+		<h3 class="phase">När du byter telefon</h3>
+		<Stories items={move} labels={false} />
+		<h3 class="phase">När något krånglar</h3>
+		<Stories items={after} labels={false} />
+		<p class="all"><a href="/guider/">Alla guider om iPhone, Samsung och Android</a></p>
+	</section>
+
+	<section class="block" id="fragor" aria-labelledby="faq"><h2 id="faq">Vanliga frågor om mobilköp</h2><Faq items={faq} /></section>
+</CategoryPage>
 
 <style>
 	.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 18px; }
-	.label-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; margin: 0; }
-	.label-grid > div { padding: 22px; border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--surface); }
-	dt { font-size: 18px; font-weight: 700; line-height: 1.3; }
-	dd { margin: 6px 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
-	.timing { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
-	.timing h3 { font-size: 21px; }
+	.timing { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-bottom: 28px; }
+	.timing > div { padding-top: 16px; border-top: 2px solid var(--ink); }
 	.timing ul { margin: 12px 0 0; padding-left: 20px; color: var(--text); }
 	.timing li { margin-bottom: 8px; }
-	@media (max-width: 850px) { .label-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-	@media (max-width: 600px) { .label-grid, .timing { grid-template-columns: 1fr; gap: 15px; } }
+	.phase { margin: 36px 0 12px; }
+	.all { margin: 20px 0 0; font-weight: 700; }
+	@media (max-width: 600px) { .timing { grid-template-columns: 1fr; gap: 24px; } }
 </style>
