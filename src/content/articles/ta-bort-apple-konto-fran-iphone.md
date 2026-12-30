@@ -4,7 +4,7 @@ seoTitle: "Ta bort Apple-konto från iPhone: före sälj eller byte"
 description: "Logga ut ur Apple-kontot, radera telefonen och ta bort den från dina enheter. Rätt ordning innan du säljer eller skänker bort en iPhone."
 lead: "Öppna Inställningar, tryck på ditt namn, bläddra längst ned och välj Logga ut. Ska telefonen byta ägare raderar du den sedan helt. Säkerhetskopiera först och radera aldrig kontakter eller bilder för hand medan du är inloggad."
 status: published
-approval: "Förhandsgodkänd av sajtens ägare 2026-12-29 (andra omgången)"
+approval: "Godkänd av sajtens ägare 2026-12-30 (kvalitetsuppdatering)"
 publishedAt: 2026-12-30
 updatedAt: 2026-12-30
 category: mobiler
@@ -66,3 +66,5 @@ Ta också bort den gamla telefonen från dina betrodda enheter. Byter du till en
 **Är telefonen borttappad eller stulen ska du inte ta bort den från kontot.** Då försvinner aktiveringslåset och någon annan kan använda den. Markera den i stället som förlorad i appen **Hitta**.
 
 </div>
+
+Gäller det en telefon efter någon som har avlidit? Radera inget än, utan läs först [vad som händer med iCloud och iPhone vid dödsfall](/guider/icloud-nar-nagon-dor/).

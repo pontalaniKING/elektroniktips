@@ -4,7 +4,7 @@ seoTitle: "Hur många watt laddare behöver mobilen?"
 description: "Så många watt behöver du för iPhone, och det här ska du titta efter för Samsung Galaxy. Siffrorna på laddaren förklarade."
 lead: "Laddarens watt är ett tak, inte hela svaret. Telefonen tar bara emot så mycket den klarar, och laddaren måste dessutom stödja rätt teknik."
 status: published
-approval: "Förhandsgodkänd av sajtens ägare 2026-12-30 (15 guider)"
+approval: "Godkänd av sajtens ägare 2026-12-30 (kvalitetsuppdatering)"
 publishedAt: 2026-12-30
 updatedAt: 2026-12-30
 category: mobiler
@@ -16,7 +16,7 @@ facts:
 related: [mobilen-laddar-langsamt, powerbank-pa-flyget]
 sources:
   - { publisher: "Apple", title: "Snabbladda din iPhone", url: "https://support.apple.com/102574", checkedAt: 2026-12-30, english: true }
-  - { publisher: "Samsung", title: "Så använder du snabbladdning på Galaxy", url: "https://www.samsung.com/uk/support/mobile-devices/enable-fast-charging-and-fast-wireless-charging-samsung-galaxy/", checkedAt: 2026-12-30, english: true }
+  - { publisher: "Samsung", title: "Så använder du snabbladdning på Galaxy", url: "https://www.samsung.com/se/support/mobile-devices/enable-fast-charging-and-fast-wireless-charging-samsung-galaxy/", checkedAt: 2026-12-30 }
 ---
 
 ## iPhone med kabel

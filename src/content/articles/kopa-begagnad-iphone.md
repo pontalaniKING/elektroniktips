@@ -4,14 +4,14 @@ seoTitle: "Köpa begagnad iPhone: checklista före köpet"
 description: "Kontrollera aktiveringslås, batteri, reparationer och operatörslås innan du köper. Rättigheterna skiljer mellan företag och privatperson."
 lead: "Kontrollera först att telefonen inte är aktiveringslåst. Gå sedan igenom skick, batteri, reparationshistorik och operatörslås. Köper du av ett företag har du tre års reklamationsrätt, vid privatköp har du ett svagare skydd."
 status: published
-approval: "Förhandsgodkänd av sajtens ägare 2026-12-29 (andra omgången)"
+approval: "Godkänd av sajtens ägare 2026-12-30 (kvalitetsuppdatering)"
 publishedAt: 2026-12-30
 updatedAt: 2026-12-30
 category: mobiler
 image: { src: /images/guider/kopa-begagnad-iphone.webp, small: /images/guider/kopa-begagnad-iphone-kvadrat.webp, alt: "Baksidan av en begagnad iPhone granskas med förstoringsglas" }
 facts:
   - { label: "Köp aldrig", value: "En telefon med aktiveringslås" }
-  - { label: "Batteriet", value: "Inställningar, Batteri, Batteristatus" }
+  - { label: "Batteriet", value: "Inställningar, Batteri" }
   - { label: "Köp av företag", value: "3 års reklamationsrätt" }
   - { label: "Köp av privatperson", value: "Avtalet gäller i första hand" }
 related: [aktiveringslas-begagnad-iphone, byta-till-ny-iphone]
@@ -20,6 +20,7 @@ sources:
   - { publisher: "Konsumentverket", title: "Konsumentköplagen", url: "https://www.konsumentverket.se/lagar/konsumentkoplagen-konsument/", checkedAt: 2026-12-29 }
   - { publisher: "Konsumentverket", title: "Handla begagnat", url: "https://www.konsumentverket.se/konsumentratt/handla-begagnat/", checkedAt: 2026-12-29 }
   - { publisher: "Konsumentverket", title: "Köplagen för dig som köper av en annan privatperson", url: "https://www.konsumentverket.se/lagar/koplagen-konsument/", checkedAt: 2026-12-29 }
+  - { publisher: "Apple", title: "Om batteriet i din iPhone laddar ur för snabbt", url: "https://support.apple.com/en-us/120745", checkedAt: 2026-12-30, english: true }
 ---
 
 ## 1. Aktiveringslåset
@@ -34,7 +35,12 @@ Visar telefonen att den är låst till sin ägare ska du inte köpa den. Be säl
 
 ## 3. Batteriet
 
-Öppna **Inställningar**, **Batteri** och **Batteristatus**. Se maxkapaciteten och om det finns något meddelande om batteriet.
+Vägen beror på modellen:
+
+- **iPhone 15 och senare:** **Inställningar** > **Batteri** > **Batterihälsa**.
+- **iPhone 14 och äldre:** **Inställningar** > **Batteri** > **Batterihälsa och laddning**.
+
+Namnen kan variera något mellan iOS-versioner. Se maxkapaciteten och om det finns något meddelande om batteriet. Mer om siffrorna finns i [guiden om batterihälsa](/guider/batterihalsa-iphone/). Ta också reda på [hur länge modellen kan väntas få uppdateringar](/guider/sakerhetsuppdateringar-mobil/).
 
 ## 4. Reparationer och delar
 

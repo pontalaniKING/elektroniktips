@@ -4,7 +4,7 @@ seoTitle: "Byta från Android till iPhone: vad följer med?"
 description: "Vad appen Flytta till iOS tar med, vad du får flytta för hand och hur du gör med eSIM, BankID och Swish när du byter till iPhone."
 lead: "Med appen Flytta till iOS följer bland annat kontakter, meddelanden, bilder och WhatsApp med. Gör flytten när du ställer in nya iPhonen. Musik, böcker och pdf-filer får du flytta själv."
 status: published
-approval: "Godkänd av sajtens ägare 2026-12-30"
+approval: "Godkänd av sajtens ägare 2026-12-30 (kvalitetsuppdatering)"
 publishedAt: 2026-12-30
 updatedAt: 2026-12-30
 category: mobiler
@@ -53,6 +53,8 @@ Ring inte och byt inte app på Android-telefonen under tiden, då kan innehåll 
 </div>
 
 ## eSIM, BankID och Swish
+
+Så går det till med numret: [flytta eller beställa eSIM](/guider/flytta-esim-till-ny-telefon/). Är utrymmet på Google-kontot slut, se först [vad du gör när Google-lagringen är full](/guider/google-lagringen-full/).
 
 - **Telefonnumret:** du kan aktivera SIM-kort eller eSIM under flytten, men ibland får du slutföra det på operatörens webbplats. Se [så flyttar du eSIM](/guider/flytta-esim-till-ny-telefon/).
 - **Mobilt BankID:** skaffa ett nytt till iPhonen genom din bank. Gör det medan du har kvar det gamla.

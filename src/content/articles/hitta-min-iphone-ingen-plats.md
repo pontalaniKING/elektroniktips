@@ -4,7 +4,7 @@ seoTitle: "Hitta min iPhone: ingen plats hittades eller offline"
 description: "Vad det betyder när Hitta visar ingen plats, offline eller delar inte plats för din iPhone, och vad du kan göra härnäst."
 lead: "Står det att ingen plats hittades har det gått mer än sju dagar sedan telefonen senast skickade sin position. Offline och delar inte plats betyder andra saker."
 status: published
-approval: "Förhandsgodkänd av sajtens ägare 2026-12-30 (15 guider)"
+approval: "Godkänd av sajtens ägare 2026-12-30 (kvalitetsuppdatering)"
 publishedAt: 2026-12-30
 updatedAt: 2026-12-30
 category: mobiler
@@ -15,7 +15,9 @@ facts:
   - { label: "Nästa steg", value: "Markera som förlorad" }
 related: [sparra-stulen-mobil, aktiveringslas-begagnad-iphone]
 sources:
-  - { publisher: "Apple", title: "Hitta en borttappad Apple-enhet med Hitta", url: "https://support.apple.com/en-mo/104978", checkedAt: 2026-12-30, english: true }
+  - { publisher: "Apple", title: "Hitta en borttappad Apple-enhet med Hitta", url: "https://support.apple.com/en-us/104978", checkedAt: 2026-12-30, english: true }
+  - { publisher: "Apple", title: "Så aktiverar du Hitta på iPhone, iPad eller Mac", url: "https://support.apple.com/en-us/102648", checkedAt: 2026-12-30, english: true }
+  - { publisher: "Apple", title: "Hitta och integritet", url: "https://support.apple.com/sv-se/HT212037", checkedAt: 2026-12-30 }
 ---
 
 ## Vad de olika meddelandena betyder
@@ -23,8 +25,25 @@ sources:
 | Det du ser | Förklaring |
 |---|---|
 | Ingen plats hittades | Mer än sju dagar har gått sedan telefonen senast skickade sin position. |
-| Offline | Telefonen har ingen kontakt. Är batteriet slut kan Hitta visa senast kända plats i upp till sju dagar. |
+| Offline | Telefonen har ingen uppkoppling just nu. Den kan ändå ha en plats, se nedan. |
 | Delar inte plats, online | Telefonen är uppkopplad men kan inte skicka sin position, till exempel på grund av ett problem med platstjänster. |
+
+## Offline betyder inte att den är borta
+
+**Offline** handlar om telefonens uppkoppling. **Ingen plats hittades** betyder att Hitta inte har någon plats att visa.
+
+Med **Hitta-nätverket** påslaget kan en iPhone ses även när den saknar uppkoppling. Andra Apple-enheter i närheten uppfattar den då via Bluetooth och rapporterar ungefär var den är, anonymt och krypterat. Platsen är ungefärlig, och funktionen kan skilja mellan länder. Har batteriet tagit slut kan appen Hitta visa senast kända plats i upp till sju dagar.
+
+## Kontrollera att inställningarna är på
+
+Gör det här i förväg, så länge du har telefonen:
+
+1. Öppna **Inställningar**, tryck på ditt namn och välj **Hitta**.
+2. Tryck på **Hitta min iPhone** och se att funktionen är på.
+3. Slå på **Hitta-nätverket**, så att telefonen kan ses även offline.
+4. Slå på **Skicka senaste plats**, så att positionen skickas när batteriet nästan är slut.
+
+Kontrollera också att platstjänster är på för Hitta. Menynamnen kan variera något mellan iOS-versioner.
 
 ## Appen och webbplatsen visar olika länge
 

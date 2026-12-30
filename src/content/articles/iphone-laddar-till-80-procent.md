@@ -4,7 +4,7 @@ seoTitle: "iPhone laddar bara till 80 procent: därför och så ändrar du"
 description: "Optimerad batteriladdning eller en laddningsgräns kan stoppa laddningen vid 80 procent. Så ser du vilket det är och ändrar det."
 lead: "Oftast är det en funktion som skyddar batteriet. Antingen väntar Optimerad batteriladdning med de sista procenten, eller så har du en laddningsgräns på iPhone 15 eller senare."
 status: published
-approval: "Förhandsgodkänd av sajtens ägare 2026-12-30 (15 guider)"
+approval: "Godkänd av sajtens ägare 2026-12-30 (kvalitetsuppdatering)"
 publishedAt: 2026-12-30
 updatedAt: 2026-12-30
 category: mobiler
@@ -38,3 +38,5 @@ På iPhone 14 och äldre kan du bara slå på eller av optimerad laddning.
 ## Bör du stänga av det?
 
 Funktionerna finns för att batteriet ska åldras långsammare. Behöver du hela kapaciteten under dagen kan du höja gränsen. Laddar telefonen inte alls, se [felsökningen](/guider/iphone-laddar-inte/).
+
+Går det bara långsamt? Se [varför mobilen laddar långsamt](/guider/mobilen-laddar-langsamt/).

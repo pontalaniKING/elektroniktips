@@ -4,7 +4,7 @@ seoTitle: "iPhone laddar inte: felsök uttag, kabel, port och telefon"
 description: "Felsök en iPhone som inte laddar: uttag, kabel, adapter, laddningsport och tvångsomstart, i den ordning Apple föreslår."
 lead: "Börja utanför telefonen: prova ett annat uttag, kontrollera kabel och adapter och titta i laddningsporten. Ladda sedan i 30 minuter innan du drar slutsatser."
 status: published
-approval: "Förhandsgodkänd av sajtens ägare 2026-12-30 (15 guider)"
+approval: "Godkänd av sajtens ägare 2026-12-30 (kvalitetsuppdatering)"
 publishedAt: 2026-12-30
 updatedAt: 2026-12-30
 category: mobiler
@@ -45,3 +45,5 @@ Koppla laddaren direkt utan mellanadaptrar, rengör porten, starta om, prova en 
 ## När är det dags för verkstad?
 
 Laddar eller startar telefonen inte efter stegen ovan kan den behöva service. Vänd dig till Apple eller en auktoriserad verkstad. Stannar laddningen vid 80 procent är det oftast [en inställning](/guider/iphone-laddar-till-80-procent/).
+
+Laddar telefonen, men långsamt? Se [felsökningen för långsam laddning](/guider/mobilen-laddar-langsamt/).

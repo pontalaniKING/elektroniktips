@@ -4,7 +4,7 @@ seoTitle: "iPhone-lagringen full trots iCloud? Så frigör du plats"
 description: "Skilj telefonens lagring från iCloud, slå på optimering av bilder, rensa appar och töm Nyligen raderade utan att tappa något viktigt."
 lead: "iCloud och telefonens lagring är två olika utrymmen. Mer iCloud gör inte telefonen större. Börja i Inställningar, Allmänt, iPhone-lagring för att se vad som faktiskt tar plats."
 status: published
-approval: "Godkänd av sajtens ägare 2026-12-30"
+approval: "Godkänd av sajtens ägare 2026-12-30 (kvalitetsuppdatering)"
 publishedAt: 2026-12-30
 updatedAt: 2026-12-30
 category: mobiler
@@ -59,3 +59,5 @@ Raderade bilder och videor ligger i albumet **Nyligen raderade** i 30 dagar och 
 Tillfälliga filer och cache räknas inte alltid in i det som visas, och sådant kan du inte radera själv. Telefonen rensar det när utrymmet behövs. Systemet tar också en del plats, olika mycket beroende på modell.
 
 Är det i stället iCloud som är fullt? Se [så frigör du plats i iCloud](/guider/icloud-fullt/).
+
+Undrar du om du kan radera bilder i telefonen men behålla dem i molnet? [Här är svaret](/guider/radera-bilder-iphone-behall-i-icloud/).

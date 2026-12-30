@@ -4,9 +4,9 @@ seoTitle: "Fukt i laddningsuttaget på mobilen? Gör så här"
 description: "Varning för vätska eller en droppikon? Koppla ur, låt mobilen lufttorka och undvik hårtork, ris och tops. Råd för iPhone och Samsung Galaxy."
 lead: "Koppla ur kabeln direkt. Knacka försiktigt ur vatten med uttaget nedåt och låt mobilen torka i rumstemperatur där luften rör sig. Använd inte hårtork, tryckluft, tops eller ris."
 status: published
-approval: "Förhandsgodkänd av sajtens ägare 2026-12-29"
+approval: "Godkänd av sajtens ägare 2026-12-30 (kvalitetsuppdatering)"
 publishedAt: 2026-12-29
-updatedAt: 2026-12-29
+updatedAt: 2026-12-30
 category: mobiler
 image: { src: /images/guider/fukt-i-laddningsuttaget.webp, small: /images/guider/fukt-i-laddningsuttaget-kvadrat.webp, alt: "Våt mobil med vattendroppar vid laddningsporten och en varning om vätska" }
 facts:
@@ -98,4 +98,4 @@ Ja, om telefonen stöder trådlös laddning och är hel och sval. Torka baksidan
 
 Kommer varningen bara med en viss kabel eller ett visst tillbehör är det troligen den delen det är fel på.
 
-Vattentålighet minskar med ålder och skador. Räkna inte med att en begagnad eller reparerad telefon tål vatten som en ny. Ska du köpa begagnat, se vår [kontrollista för begagnad iPhone](/guider/aktiveringslas-begagnad-iphone/).
+Vattentålighet minskar med ålder och skador. Räkna inte med att en begagnad eller reparerad telefon tål vatten som en ny. Ska du köpa begagnat, se vår [kontrollista för begagnad iPhone](/guider/kopa-begagnad-iphone/).

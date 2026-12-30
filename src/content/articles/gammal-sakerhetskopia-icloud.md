@@ -4,7 +4,7 @@ seoTitle: "Ta bort gammal säkerhetskopia i iCloud: så gör du"
 description: "En säkerhetskopia från en telefon du inte längre har kan ta plats i iCloud. Kontrollera enheten, rädda det du behöver och radera sedan."
 lead: "Ja, en kopia från en telefon eller surfplatta som du inte längre använder kan du ta bort, om allt du behöver redan finns någon annanstans. Raderar du kopian för telefonen du använder stängs säkerhetskopieringen av för den."
 status: published
-approval: "Förhandsgodkänd av sajtens ägare 2026-12-29 (andra omgången)"
+approval: "Godkänd av sajtens ägare 2026-12-30 (kvalitetsuppdatering)"
 publishedAt: 2026-12-30
 updatedAt: 2026-12-30
 category: mobiler
@@ -57,3 +57,5 @@ Du kan behålla kopian och stänga av appar som inte behöver vara med. Öppna k
 Stänger du av iCloud-säkerhetskopieringen för en enhet utan att radera något sparas kopiorna i 180 dagar innan de tas bort.
 
 Räcker det inte att rensa kopior? Se [så frigör du plats utan att förlora bilder](/guider/icloud-fullt/).
+
+Funderar du på att säga upp iCloud+? Läs [vad som händer då](/guider/sluta-betala-icloud/).

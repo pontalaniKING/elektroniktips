@@ -4,7 +4,7 @@ seoTitle: "Flytta eSIM till ny telefon: iPhone och svenska operatörer"
 description: "Flytta ditt eSIM med snabböverföring mellan iPhone eller beställ ett nytt hos operatören. Det här behöver du ha klart före bytet."
 lead: "Mellan två iPhone kan du ofta flytta numret direkt i telefonen, om operatören stöder det. Annars beställer du ett nytt eSIM i operatörens app eller på Mina sidor. Behåll den gamla telefonen tills den nya har täckning."
 status: published
-approval: "Förhandsgodkänd av sajtens ägare 2026-12-29 (andra omgången)"
+approval: "Godkänd av sajtens ägare 2026-12-30 (kvalitetsuppdatering)"
 publishedAt: 2026-12-30
 updatedAt: 2026-12-30
 category: mobiler
@@ -16,11 +16,14 @@ facts:
   - { label: "Vänta med", value: "Att radera den gamla telefonen" }
 related: [byta-till-ny-iphone, bankid-mobiler-2027]
 sources:
+  - { publisher: "Apple", title: "Operatörer som erbjuder eSIM på iPhone", url: "https://support.apple.com/en-us/101569", checkedAt: 2026-12-30, english: true }
   - { publisher: "Apple", title: "Ställa in eSIM på iPhone", url: "https://support.apple.com/en-us/118669", checkedAt: 2026-12-29, english: true }
-  - { publisher: "Telenor", title: "Snabböverföring av e-sim via Inställningar", url: "https://www.telenor.se/support/mobiltelefoni/sim-esim-pin-och-puk/kom-igang-med-e-sim/snabboverforing-av-e-sim-via-installningar/", checkedAt: 2026-12-29 }
-  - { publisher: "Telia", title: "Beställa e-sim", url: "https://www.telia.se/support/mobiltelefoni/guider/bestalla-esim", checkedAt: 2026-12-29 }
-  - { publisher: "Tele2", title: "Beställ och aktivera eSIM", url: "https://www.tele2.se/support/mobilt/bestall-och-aktivera-esim", checkedAt: 2026-12-29 }
-  - { publisher: "Tre", title: "eSIM hos Tre", url: "https://www.tre.se/handla/mobilabonnemang", checkedAt: 2026-12-29 }
+  - { publisher: "Telenor", title: "Snabböverföring av e-sim via Inställningar", url: "https://www.telenor.se/support/mobiltelefoni/sim-esim-pin-och-puk/kom-igang-med-e-sim/snabboverforing-av-e-sim-via-installningar/", checkedAt: 2026-12-30 }
+  - { publisher: "Telia", title: "Beställa e-sim", url: "https://www.telia.se/support/mobiltelefoni/guider/bestalla-esim", checkedAt: 2026-12-30 }
+  - { publisher: "Tele2", title: "Beställ och aktivera eSIM", url: "https://www.tele2.se/support/mobilt/bestall-och-aktivera-esim", checkedAt: 2026-12-30 }
+  - { publisher: "Tre", title: "eSIM hos Tre", url: "https://www.tre.se/varfor-tre/teknik/esim", checkedAt: 2026-12-30 }
+  - { publisher: "Tele2", title: "Snabböverföring eSIM för iPhone", url: "https://www.tele2.se/support/mobilt/quick-transfer", checkedAt: 2026-12-30 }
+  - { publisher: "Telenor", title: "Kom igång med e-sim", url: "https://www.telenor.se/support/mobiltelefoni/sim-esim-pin-och-puk/kom-igang-med-e-sim/", checkedAt: 2026-12-30 }
 ---
 
 ## Förbered bytet
@@ -51,20 +54,27 @@ När det nya abonnemanget aktiveras stängs det gamla SIM-kortet av.
 
 ## Om snabböverföring inte går
 
-Beställ ett nytt eSIM hos din operatör:
+Snabböverföring och ett nytt eSIM är två olika saker:
 
-| Operatör | Så gör du enligt operatören |
-| --- | --- |
-| Telia | I appen Mitt Telia: öppna abonnemanget, **Inställningar** och **Beställ simkort**. |
-| Tele2 | I appen Mitt Tele2 eller via kundservice. eSIM kostar inget extra. |
-| Tre | Via Mitt3. Aktiveringen görs med BankID. |
-| Telenor | Snabböverföring från telefonens inställningar, utan QR-kod. |
+- **Snabböverföring:** du flyttar numret direkt mellan två iPhone, utan att beställa något av operatören.
+- **Nytt eSIM:** du beställer det hos operatören, till exempel när snabböverföringen inte fungerar eller inte kan användas.
+
+[Apples lista över operatörer](https://support.apple.com/en-us/101569) anger att Telia, Tele2, Telenor och Tre stöder eSIM-snabböverföring i Sverige. Så här skiljer sig de fyra:
+
+| Operatör | Snabböverföring mellan iPhone | Beställa nytt eSIM | Att tänka på |
+| --- | --- | --- | --- |
+| Telia | Ja, enligt Apples lista | Mitt Telia: abonnemanget, **Inställningar**, **Beställ simkort** | Till en annan telefon aktiveras det med QR-kod |
+| Tele2 | Ja. Tele2 anger iOS 26 eller senare | Mitt Tele2 eller kundservice | Kostar inget extra. Ingen snabböverföring från Android |
+| Telenor | Ja, när du startar den nya telefonen, om båda har samma system | Mitt Telenor | Bara abonnemangets ägare kan beställa |
+| Tre | Ja, enligt Apples lista | Mitt3, du får en QR-kod | Kostar inget extra för mobil |
+
+Uppgifterna kontrollerades den 30 december 2026. Operatörernas villkor kan ändras.
 
 Har du en annan operatör kontaktar du den. Får du en **QR-kod** kan du skanna den med kameran på den nya telefonen.
 
 ## Byta mellan iPhone och Android
 
-Snabböverföring mellan iPhone och Android stöds bara av vissa operatörer och tillverkare. Räkna annars med att operatören behöver ge dig ett nytt eSIM.
+Snabböverföring mellan iPhone och Android stöds bara av vissa operatörer och tillverkare. Räkna annars med att operatören behöver ge dig ett nytt eSIM. Byter du till iPhone, se [så byter du från Android](/guider/byta-fran-android-till-iphone/).
 
 <div class="box box-warning">
 

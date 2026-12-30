@@ -4,7 +4,7 @@ seoTitle: "Mobilen laddar långsamt: orsaker och lösningar"
 description: "Fel effekt, fel kabel, värme eller en avstängd inställning. Så tar du reda på varför mobilen laddar långsamt trots ny laddare."
 lead: "En ny laddare räcker inte om den saknar rätt laddningsteknik, om kabeln inte klarar den eller om telefonen är varm. Kontrollera dem i tur och ordning."
 status: published
-approval: "Förhandsgodkänd av sajtens ägare 2026-12-30 (15 guider)"
+approval: "Godkänd av sajtens ägare 2026-12-30 (kvalitetsuppdatering)"
 publishedAt: 2026-12-30
 updatedAt: 2026-12-30
 category: mobiler
@@ -16,7 +16,7 @@ facts:
 related: [hur-manga-watt-laddare-mobil, iphone-laddar-inte, iphone-blir-varm]
 sources:
   - { publisher: "Apple", title: "Snabbladda din iPhone", url: "https://support.apple.com/102574", checkedAt: 2026-12-30, english: true }
-  - { publisher: "Samsung", title: "Så använder du snabbladdning på Galaxy", url: "https://www.samsung.com/uk/support/mobile-devices/enable-fast-charging-and-fast-wireless-charging-samsung-galaxy/", checkedAt: 2026-12-30, english: true }
+  - { publisher: "Samsung", title: "Så använder du snabbladdning på Galaxy", url: "https://www.samsung.com/se/support/mobile-devices/enable-fast-charging-and-fast-wireless-charging-samsung-galaxy/", checkedAt: 2026-12-30 }
 ---
 
 ## 1. Har laddaren rätt teknik?
@@ -47,3 +47,5 @@ På iPhone kan en laddningsgräns eller optimerad laddning få det att se ut som
 ## Trådlöst går ofta långsammare
 
 Trådlös snabbladdning har egna krav på både platta och adapter. Behöver du fart är kabeln det säkraste valet.
+
+Händer ingenting alls när du kopplar in laddaren? Följ i stället [stegen när iPhone inte laddar](/guider/iphone-laddar-inte/).

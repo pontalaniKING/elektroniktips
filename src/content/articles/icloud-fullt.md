@@ -4,16 +4,16 @@ seoTitle: "iCloud fullt? Frigör plats utan att förlora dina bilder"
 description: "Se vad som tar plats i iCloud, rensa gamla säkerhetskopior och bilagor och spara dina bilder säkert innan du raderar något."
 lead: "Börja med att se vad som tar plats. Rensa sedan det som går att ta bort utan risk, ofta gamla säkerhetskopior och stora bilagor. Radera inga bilder förrän du har en egen kopia någon annanstans: med iCloud-bilder påslaget försvinner en raderad bild även ur molnet."
 status: published
-approval: "Förhandsgodkänd av sajtens ägare 2026-12-29"
+approval: "Godkänd av sajtens ägare 2026-12-30 (kvalitetsuppdatering)"
 publishedAt: 2026-12-29
-updatedAt: 2026-12-29
+updatedAt: 2026-12-30
 category: mobiler
 image: { src: /images/guider/icloud-fullt.webp, small: /images/guider/icloud-fullt-kvadrat.webp, alt: "Hand som håller en mobil som visar hur iCloud-lagringen används" }
 facts:
   - { label: "Ingår utan kostnad", value: "5 GB iCloud-lagring" }
   - { label: "Före du raderar", value: "Kopiera bilderna och kontrollera kopian" }
   - { label: "Raderade bilder", value: "Normalt kvar i 30 dagar, men inte om iCloud är överfullt" }
-related: [byta-till-ny-iphone, fukt-i-laddningsuttaget]
+related: [gammal-sakerhetskopia-icloud, sluta-betala-icloud, byta-till-ny-iphone]
 sources:
   - { publisher: "Apple", title: "Hantera din iCloud-lagring", url: "https://support.apple.com/en-afri/108922", checkedAt: 2026-12-29, english: true }
   - { publisher: "Apple", title: "Visa och hantera iCloud-säkerhetskopior", url: "https://support.apple.com/sv-se/guide/icloud/mm122d3ef202/icloud", checkedAt: 2026-12-29 }
@@ -61,6 +61,8 @@ Tänk på att om du raderar säkerhetskopian för den telefon du använder, så 
 
 Du kan också öppna kopian för din nuvarande telefon och stänga av appar som inte behöver säkerhetskopieras. **Observera:** när du stänger av en app tas även dess data i säkerhetskopian bort från iCloud.
 
+Osäker på vilken kopia som kan bort? Läs [så vet du vilka gamla kopior du kan ta bort](/guider/gammal-sakerhetskopia-icloud/).
+
 ## Ta bort stora bilagor, inspelningar och filer
 
 - **Meddelanden:** Öppna en konversation, visa bilderna och bilagorna och ta bort dem du inte behöver. Du kan också radera hela konversationer. Har du Meddelanden synkroniserade i iCloud försvinner de även från dina andra enheter.
@@ -83,6 +85,8 @@ Har du rensat och ändå inte får plats finns två vägar:
 - **Flytta bildarkivet** till en egen disk eller annan tjänst, och rensa i iCloud först när kopian är kontrollerad.
 
 Ska du byta telefon och saknar plats för en säkerhetskopia erbjuder Apple tillfällig lagring utan extra kostnad. Mer om det i guiden om att [byta till en ny iPhone](/guider/byta-till-ny-iphone/).
+
+Vill du i stället sluta betala? Se [vad som händer om du säger upp iCloud+](/guider/sluta-betala-icloud/). Undrar du om bilder kan raderas i telefonen men ligga kvar i molnet finns [svaret här](/guider/radera-bilder-iphone-behall-i-icloud/).
 
 ## Vanliga frågor
 

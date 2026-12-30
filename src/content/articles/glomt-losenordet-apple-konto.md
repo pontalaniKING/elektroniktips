@@ -4,7 +4,7 @@ seoTitle: "Glömt lösenord till Apple-kontot: så återställer du det"
 description: "Återställ lösenordet till ditt Apple-konto från en betrodd enhet, och förstå vad som gäller om du måste begära kontoåterställning."
 lead: "Enklast är att byta lösenordet på en enhet där du redan är inloggad. Har du ingen sådan finns andra vägar, men de kan kräva flera dagars väntan."
 status: published
-approval: "Förhandsgodkänd av sajtens ägare 2026-12-30 (15 guider)"
+approval: "Godkänd av sajtens ägare 2026-12-30 (kvalitetsuppdatering)"
 publishedAt: 2026-12-30
 updatedAt: 2026-12-30
 category: mobiler
@@ -48,3 +48,5 @@ Under väntan:
 **Se upp för bedragare.** Lämna aldrig ut lösenord eller verifieringskoder till någon som hör av sig och vill ”hjälpa”. Skriv själv in adressen till Apples sidor.
 
 </div>
+
+Gäller det kontot efter någon som har avlidit går det till på ett annat sätt, se [iCloud och iPhone vid dödsfall](/guider/icloud-nar-nagon-dor/).

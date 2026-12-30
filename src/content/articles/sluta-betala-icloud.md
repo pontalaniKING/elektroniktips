@@ -4,7 +4,7 @@ seoTitle: "Slutar betala för iCloud: vad händer med bilderna?"
 description: "Säger du upp iCloud+ och har mer än du får plats med slutar synk och säkerhetskopiering. Så förbereder du dig innan du avslutar."
 lead: "Ändringen börjar gälla när den period du redan har betalat för tar slut. Har du då mer i iCloud än den nya planen rymmer slutar synkningen och säkerhetskopieringen. Ladda ned eller rensa det som inte får plats innan du säger upp."
 status: published
-approval: "Förhandsgodkänd av sajtens ägare 2026-12-29 (andra omgången)"
+approval: "Godkänd av sajtens ägare 2026-12-30 (kvalitetsuppdatering)"
 publishedAt: 2026-12-30
 updatedAt: 2026-12-30
 category: mobiler
@@ -48,6 +48,8 @@ Går du ned till gratisplanen förlorar du funktioner som hör till iCloud+, til
 2. Kopiera bilder, filmer och filer du vill behålla till en dator, en extern disk eller en annan lagringstjänst.
 3. Öppna några filer i kopian och kontrollera att de fungerar.
 4. Rensa sedan i iCloud tills det får plats. Kom ihåg att det du raderar ur en synkroniserad tjänst försvinner från alla dina enheter. Se [så frigör du plats utan att förlora bilder](/guider/icloud-fullt/).
+
+Tar gamla säkerhetskopior plats? Se [vilka du kan ta bort](/guider/gammal-sakerhetskopia-icloud/).
 
 ## Så säger du upp eller byter till en mindre plan
 

@@ -4,7 +4,7 @@ seoTitle: "Spärra stulen mobil: rätt ordning och operatörerna"
 description: "Lås telefonen, spärra BankID och SIM-kort, polisanmäl och spärra IMEI-numret. Så gör du hos Telia, Tele2, Telenor och Tre."
 lead: "Lås först telefonen med Hitta, spärra sedan BankID och SIM-kort och gör en polisanmälan. Telefonen i sig spärras hos operatören med IMEI-numret. Polisen spärrar varken mobiler eller SIM-kort."
 status: published
-approval: "Godkänd av sajtens ägare 2026-12-30"
+approval: "Godkänd av sajtens ägare 2026-12-30 (kvalitetsuppdatering)"
 publishedAt: 2026-12-30
 updatedAt: 2026-12-30
 category: mobiler
@@ -22,11 +22,12 @@ sources:
   - { publisher: "Tele2", title: "Spärra mobiltelefon, modem och abonnemang", url: "https://www.tele2.se/kundservice/mobiltelefoni/sparra-telefon-modem-och-abonnemang", checkedAt: 2026-12-30 }
   - { publisher: "Telenor", title: "Borttappad eller stulen mobil", url: "https://www.telenor.se/kundservice/mobiltelefoni/felsokning-och-guider/sparra-din-mobil/", checkedAt: 2026-12-30 }
   - { publisher: "Tre", title: "Hitta, spåra och spärra en borttappad eller stulen mobil", url: "https://www.tre.se/handla/mobiltelefoner/guider/hitta-och-spara-mobil", checkedAt: 2026-12-30 }
+  - { publisher: "Google", title: "Hitta en borttappad Android-enhet", url: "https://support.google.com/android/answer/3265955?hl=sv", checkedAt: 2026-12-30 }
 ---
 
 ## Gör i den här ordningen
 
-1. **Lås telefonen.** För iPhone går du till icloud.com/find, väljer telefonen och markerar den som förlorad. Android-telefoner låser du med Googles eller tillverkarens tjänst.
+1. **Lås telefonen.** För iPhone går du till icloud.com/find, väljer telefonen och markerar den som förlorad. För Android går du till [android.com/find](https://android.com/find) och loggar in på Google-kontot, eller använder tillverkarens tjänst.
 2. **Spärra Mobilt BankID och kort** genom din bank.
 3. **Spärra SIM-kortet eller eSIM** hos operatören.
 4. **Polisanmäl** på polisen.se eller ring 114 14.
@@ -38,6 +39,8 @@ sources:
 **Ta inte bort telefonen från Apple-kontot.** Då försvinner aktiveringslåset och den blir lättare att sälja. Radera den på distans bara om du inte tror att du får tillbaka den, det går inte att ångra.
 
 </div>
+
+Visar Hitta ingen plats eller offline? Se [vad meddelandet betyder](/guider/hitta-min-iphone-ingen-plats/).
 
 ## Två olika spärrar
 

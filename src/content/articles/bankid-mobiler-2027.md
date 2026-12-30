@@ -4,9 +4,9 @@ seoTitle: "Vilka mobiler fungerar med BankID 2027? iPhone och Android"
 description: "iPhone 8 och X väntas tappa BankID i april 2027. Se dagens officiella krav, vilka modeller som berörs och hur du kontrollerar din mobil."
 lead: "I dag kräver Mobilt BankID iOS 16 på iPhone och Android 9 med Google Play-tjänster. Enligt teknikmedier har BankID meddelat att kravet på iPhone höjs till iOS 17 från början av april 2027. Då väntas BankID sluta fungera på iPhone 8, iPhone 8 Plus och iPhone X."
 status: published
-approval: "Förhandsgodkänd av sajtens ägare 2026-12-29"
+approval: "Godkänd av sajtens ägare 2026-12-30 (kvalitetsuppdatering)"
 publishedAt: 2026-12-29
-updatedAt: 2026-12-29
+updatedAt: 2026-12-30
 category: mobiler
 image: { src: /images/guider/bankid-mobiler-2027-foto.webp, small: /images/guider/bankid-mobiler-2027-foto-kvadrat.webp, alt: "Hand som håller en mobil med BankID-appen öppen" }
 featured: true
@@ -17,16 +17,18 @@ facts:
   - { label: "Väntas tappa BankID", value: "iPhone 8, iPhone 8 Plus och iPhone X" }
 related: [byta-till-ny-iphone, aktiveringslas-begagnad-iphone]
 sources:
-  - { publisher: "BankID", title: "Systemkrav", url: "https://support.bankid.com/sv/tekniska-fragor-och-problem/systemkrav", checkedAt: 2026-12-29 }
+  - { publisher: "BankID", title: "Systemkrav", url: "https://support.bankid.com/sv/tekniska-fragor-och-problem/systemkrav", checkedAt: 2026-12-30 }
   - { publisher: "Swedroid", title: "Bank-id kräver iOS 17 från april 2027 (5 oktober 2026)", url: "https://swedroid.se/bank-id-kraver-ios-17-fran-april-2027-iphone-8-och-x-hanger-inte-med/", checkedAt: 2026-12-29 }
   - { publisher: "Mobil", title: "BankID slutar fungera på äldre Iphone-modeller", url: "https://www.mobil.se/nyheter/bankid-slutar-fungera-pa-aldre-iphone-modeller/1702171", checkedAt: 2026-12-29 }
   - { publisher: "Apple", title: "iPhone-modeller som är kompatibla med iOS 17", url: "https://support.apple.com/en-kg/guide/iphone/iphone-models-compatible-with-ios-17-iphe3fa5df43/17.0", checkedAt: 2026-12-29, english: true }
   - { publisher: "Apple", title: "iOS 16 och iPadOS 16: kompatibla enheter", url: "https://support.apple.com/HT213411", checkedAt: 2026-12-29, english: true }
 ---
 
+**Senast kontrollerat: 30 december 2026.**
+
 ## Vad gäller i dag?
 
-Det här är kraven på BankID:s supportsida när artikeln uppdaterades:
+Det här är de bekräftade kraven på BankID:s supportsida:
 
 | Telefon | Krav i dag |
 | --- | --- |

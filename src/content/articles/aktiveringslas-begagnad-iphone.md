@@ -4,9 +4,9 @@ seoTitle: "Aktiveringslås: kontrollera en begagnad iPhone före köp"
 description: "Betala inte förrän iPhonen visar Hej-skärmen och går att aktivera. Så upptäcker du aktiveringslåset och kontrollerar telefonen."
 lead: "Be säljaren radera telefonen medan du är med, och betala först när den visar välkomstskärmen Hej och går att ställa in utan att fråga efter någon annans Apple-konto. Visar den att den är låst till ägaren ska du inte köpa den."
 status: published
-approval: "Förhandsgodkänd av sajtens ägare 2026-12-29"
+approval: "Godkänd av sajtens ägare 2026-12-30 (kvalitetsuppdatering)"
 publishedAt: 2026-12-29
-updatedAt: 2026-12-29
+updatedAt: 2026-12-30
 category: mobiler
 image: { src: /images/guider/aktiveringslas-begagnad-iphone.webp, small: /images/guider/aktiveringslas-begagnad-iphone-kvadrat.webp, alt: "Mobil på ett träbord med en låsskärm som ber om Apple-konto och lösenord" }
 facts:
@@ -70,7 +70,7 @@ Apple råder dig att även titta på följande:
 - **Skador:** skärm, sidor, baksida och laddningskontakt.
 - **Laddning:** går telefonen inte att starta eller ladda ska du inte köpa den.
 - **Delar och service:** under **Inställningar**, **Allmänt** och **Om** kan det stå om delar är okända.
-- **Batteri:** se **Batteriets hälsa** under **Inställningar** och **Batteri**.
+- **Batteri:** öppna **Inställningar** och **Batteri**, och sedan **Batterihälsa** (iPhone 15 och senare) eller **Batterihälsa och laddning** (äldre). Namnen kan variera.
 - **Operatörslås:** under **Om** ska det stå att telefonen inte har några SIM-begränsningar.
 - **Funktioner:** kamera, högtalare, mikrofon, knappar och skärmens ljusstyrka.
 

@@ -4,7 +4,7 @@ seoTitle: "Batterihälsa iPhone: vad är bra och när ska du byta?"
 description: "Så ser du batterihälsan, vad maximal kapacitet betyder, vad Apples 80 procent gäller och vilka tecken som talar för batteribyte."
 lead: "Maximal kapacitet visar hur mycket batteriet rymmer jämfört med när det var nytt. Ingen enskild siffra avgör när du måste byta. Titta på meddelandet under Batterihälsa och på hur telefonen klarar din dag."
 status: published
-approval: "Godkänd av sajtens ägare 2026-12-30"
+approval: "Godkänd av sajtens ägare 2026-12-30 (kvalitetsuppdatering)"
 publishedAt: 2026-12-30
 updatedAt: 2026-12-30
 category: mobiler
@@ -24,6 +24,8 @@ sources:
 
 - **iPhone 15 och senare:** **Inställningar** > **Batteri** > **Batterihälsa**. Där visas också antalet laddningscykler, när batteriet tillverkades och när det först användes.
 - **iPhone 14 och äldre:** **Inställningar** > **Batteri** > **Batterihälsa och laddning**.
+
+Har du en Samsung? Se [så kontrollerar du batteriet i en Galaxy](/guider/batterihalsa-samsung-galaxy/).
 
 ## Vad betyder procenten?
 
