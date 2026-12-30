@@ -13,6 +13,7 @@ image: { src: /images/nyheter/laptop.webp, alt: "Laptop med blå skärmbakgrund 
 guides: [iphone-uppdatering-gar-inte]
 sources:
   - { publisher: "Apple Newsroom", title: "Apple expands Siri AI to be even more helpful with 27.3 software updates", url: "https://www.apple.com/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates/", publishedAt: 2026-12-14 }
+  - { publisher: "Apple Support", title: "How to get Siri AI", url: "https://support.apple.com/127893", publishedAt: 2026-12-14 }
   - { publisher: "Apple Support", title: "Get started with the next generation of Apple Intelligence", url: "https://support.apple.com/121115", publishedAt: 2026-12-14 }
 ---
 
@@ -32,12 +33,25 @@ Siri AI kan utföra mer sammansatta uppgifter i bland annat Kalender, Meddelande
 | Apple Watch | Nej |
 | Apple TV och HomePod mini 2 | Nej |
 
-Svenska finns inte bland språken. Listan omfattar engelska, franska, japanska, koreanska, portugisiska, spanska, norska, turkiska, vietnamesiska och traditionell kinesiska. För att använda Siri AI på en Mac i Sverige behöver datorn stödja Apple Intelligence och vara inställd på ett av språken i listan.
+## Apple Intelligence på svenska är inte Siri AI på svenska
 
-## Skillnaden mot Apple Intelligence
+Apple Intelligence och Siri AI har separata språkstöd:
 
-Siri AI och Apple Intelligence är inte samma sak. Svenska finns med bland språken för Apple Intelligence, men alltså inte för Siri AI.
+| Funktion | Stöder svenska? |
+| --- | --- |
+| Apple Intelligence | Ja |
+| Siri AI | Nej |
+
+Att din iPhone klarar Apple Intelligence på svenska betyder alltså inte att du kan använda Siri AI. Dessutom är Siri AI inte tillgänglig på iPhone eller iPad inom EU, oavsett vilket språk du väljer.
+
+## Vilka språk stöder Siri AI?
+
+Apples [supportsida för Siri AI](https://support.apple.com/127893) listade den 30 december engelska, franska, japanska, koreanska, portugisiska och spanska. I [pressmeddelandet om 27.3](https://www.apple.com/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates/) skriver Apple att även norska, turkiska, vietnamesiska och traditionell kinesiska har tillkommit. Svenska finns inte med på någon av sidorna.
+
+För att använda Siri AI på en Mac i Sverige behöver datorn stödja Apple Intelligence, och både enheten och Siri ska vara inställda på samma språk som stöds. Regionen för ditt Apple-konto ska vara ett land där funktionen erbjuds.
 
 ## När kommer det till iPhone här?
 
 Det finns inget datum. Apple uppger att företaget arbetar med EU för att hitta en väg framåt.
+
+*Uppdaterad 30 december: förtydligat skillnaden mellan språkstödet för Apple Intelligence och Siri AI.*
