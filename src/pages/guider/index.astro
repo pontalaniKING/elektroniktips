@@ -30,7 +30,7 @@ const picture = (a: (typeof articles)[number]) => a.data.image ?? fallback;
 			<div class="top">
 				<article class="feature">
 					<a class="feature-image" href={articlePath(main.id)} tabindex="-1">
-						<img src={picture(main).src} alt={picture(main).alt} width="1600" height="900" fetchpriority="high" />
+						<img src={picture(main).src} alt={picture(main).alt} width="1600" height="1067" fetchpriority="high" />
 					</a>
 					<div class="feature-text">
 						<h2><a href={articlePath(main.id)}>{main.data.title}</a></h2>
@@ -101,7 +101,7 @@ const picture = (a: (typeof articles)[number]) => a.data.image ?? fallback;
 	.read:hover { text-decoration: underline; }
 
 	.top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
-	.feature-image { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-s); background: #eaf1fd; }
+	.feature-image { display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius-s); background: #eaf1fd; }
 	.feature-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 18px; }
 	.feature h2 { margin: 0; color: var(--ink); font-size: clamp(30px, 3.8vw, 44px); line-height: 1.06; letter-spacing: -1.2px; }
 	.feature p { margin: 0 0 16px; color: var(--text); line-height: 1.6; }
@@ -133,7 +133,7 @@ const picture = (a: (typeof articles)[number]) => a.data.image ?? fallback;
 	.more p { display: -webkit-box; margin: 0 0 8px; overflow: hidden; color: var(--text); font-size: 14px; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 
 	@media (min-width: 700px) {
-		.feature-image { aspect-ratio: 16 / 9; }
+		.feature-image { aspect-ratio: 3 / 2; }
 		.panel img { width: 112px; height: 90px; }
 		.feature-text { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
 	}

@@ -8,7 +8,7 @@ approval: "Förhandsgodkänd av sajtens ägare 2026-12-29"
 publishedAt: 2026-12-29
 updatedAt: 2026-12-29
 category: mobiler
-image: { src: /images/guider/bankid-mobiler-2027.webp, small: /images/guider/bankid-mobiler-2027-kvadrat.webp, alt: "Hand som håller en mobil med BankID och texten Identifikation genomförd" }
+image: { src: /images/guider/bankid-mobiler-2027-foto.webp, small: /images/guider/bankid-mobiler-2027-foto-kvadrat.webp, alt: "Hand som håller en mobil med BankID-appen öppen" }
 featured: true
 facts:
   - { label: "Krav i dag, iPhone", value: "iOS 16 eller senare" }

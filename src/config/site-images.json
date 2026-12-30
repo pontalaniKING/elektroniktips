@@ -54,6 +54,26 @@
 		}
 	},
 	{
+		"file": "public/images/guider/bankid-mobiler-2027-foto-kvadrat.webp",
+		"sha256": "5eac184bdee3c442247045877ac8ecbc0f968492490aa6313a09b71911073432",
+		"use": "guide",
+		"source": "Fotografi skickat av projektägaren 2026-12-30. Nedskalad kvadrat, i WebP.",
+		"rights": {
+			"status": "egen",
+			"basis": "Projektägarens foto av en mobil med BankID-appen (klockslaget i bilden stämmer med projektägarens skärmbild samma förmiddag)."
+		}
+	},
+	{
+		"file": "public/images/guider/bankid-mobiler-2027-foto.webp",
+		"sha256": "c4954c442042221a772605ff4aa8085a454e4122ae1f72269021c0551809c5c8",
+		"use": "guide",
+		"source": "Fotografi skickat av projektägaren 2026-12-30. Beskuren till 3:2 och nedskalad, i WebP.",
+		"rights": {
+			"status": "egen",
+			"basis": "Projektägarens foto av en mobil med BankID-appen (klockslaget i bilden stämmer med projektägarens skärmbild samma förmiddag)."
+		}
+	},
+	{
 		"file": "public/images/guider/bankid-mobiler-2027-kvadrat.webp",
 		"sha256": "0ac1496ec9238ab60a087292b9c30a2e545e78021f09aea5f92f06331ad2eb48",
 		"use": "guide",
