@@ -472,6 +472,66 @@
 		}
 	},
 	{
+		"file": "public/images/nyheter/klocka.webp",
+		"sha256": "7a7bae02cba994e5524efadd661741cbd82f7393e4497caa3dd5f2af257ce5b3",
+		"use": "nyhet",
+		"source": "Utsnitt ur startsidans AI-genererade bild (public/images/start/hero-original.jpg). Utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
+		"file": "public/images/nyheter/laptop.webp",
+		"sha256": "952aaf818fcdff0af0de28ee30e96b3a3d7a740a5e662910da2072a0b874dab4",
+		"use": "nyhet",
+		"source": "Utsnitt ur startsidans AI-genererade bild (public/images/start/hero-original.jpg). Utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
+		"file": "public/images/nyheter/mobil-kamera.webp",
+		"sha256": "22e7a2f48d3942d371522ddf5ac651fec51697e45b9accb6349296d74ae99ae2",
+		"use": "nyhet",
+		"source": "Utsnitt ur startsidans AI-genererade bild (public/images/start/hero-original.jpg). Utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
+		"file": "public/images/nyheter/mobil-och-dator.webp",
+		"sha256": "5f793c8295708882199950961ba28f3c5c06e2a754805f66d9f4624ffd37660e",
+		"use": "nyhet",
+		"source": "Utsnitt ur startsidans AI-genererade bild (public/images/start/hero-original.jpg). Utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
+		"file": "public/images/nyheter/oronsnackor.webp",
+		"sha256": "305556aed1b2af22a08aef960961cfab207fc7199199055448e9619a805fe1b9",
+		"use": "nyhet",
+		"source": "Utsnitt ur startsidans AI-genererade bild (public/images/start/hero-original.jpg). Utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
 		"file": "public/images/start/hero-1200.avif",
 		"sha256": "a0e1165b6f93875dc786ba6db30664035a4796a72b720732fa9147be22a3e4fe",
 		"use": "startsida",

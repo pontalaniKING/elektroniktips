@@ -1,0 +1,69 @@
+---
+import { formatDate } from '../i18n';
+import { newsPath, type NewsItem } from '../lib/news';
+import { newsTopics } from '../lib/news/labels';
+import CertaintyTag from './CertaintyTag.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+	item: NewsItem;
+	variant?: 'lead' | 'card';
+	heading?: 'h2' | 'h3';
+}
+
+const { item, variant = 'card', heading: Heading = 'h3' } = Astro.props;
+const { title, lead, description, image, topic, certainty, publishedAt, sources } = item.data;
+const isLead = variant === 'lead';
+---
+
+<article class:list={['news-card', variant]}>
+	<div class:list={['visual', { plain: !image }]}>
+		{image ? (
+			<img src={image.src} alt="" width="870" height="580" loading={isLead ? 'eager' : 'lazy'} fetchpriority={isLead ? 'high' : undefined} decoding="async" />
+		) : (
+			<span class="cover"><Icon name={newsTopics[topic].icon} size={64} /></span>
+		)}
+	</div>
+	<div class="text">
+		<p class="labels"><CertaintyTag certainty={certainty} /><span class="topic">{newsTopics[topic].label}</span></p>
+		<Heading class="title"><a href={newsPath(item.id)}>{title}</a></Heading>
+		<p class="summary">{isLead ? lead : description}</p>
+		<p class="meta">
+			<time datetime={publishedAt.toISOString().slice(0, 10)}>{formatDate(publishedAt)}</time>
+			<span>Källa: {sources[0].publisher}, {formatDate(sources[0].publishedAt)}</span>
+		</p>
+		<span class="read" aria-hidden="true">Läs hela nyheten →</span>
+	</div>
+</article>
+
+<style>
+	.news-card { position: relative; display: flex; flex-direction: column; width: 100%; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--surface); }
+	.news-card:hover { border-color: var(--blue); box-shadow: var(--shadow-s); }
+	.visual { aspect-ratio: 3 / 2; overflow: hidden; background: var(--surface-soft); }
+	.visual img { display: block; width: 100%; height: 100%; object-fit: cover; }
+	.cover { display: grid; place-items: center; width: 100%; height: 100%; background: linear-gradient(140deg, var(--ink), var(--blue-dark)); color: #fff; }
+	.text { display: flex; flex: 1; flex-direction: column; padding: 18px; }
+	.labels { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 10px; }
+	.topic { color: var(--blue-dark); font-size: 13px; font-weight: 700; }
+	.title { margin: 0 0 8px; font-size: 19px; line-height: 1.28; }
+	.title a { color: var(--ink); text-decoration: none; }
+	.title a::after { content: ''; position: absolute; inset: 0; }
+	.news-card:hover .title a { text-decoration: underline; }
+	.summary { margin: 0 0 14px; color: var(--text); font-size: 15px; line-height: 1.55; }
+	.meta { display: flex; flex-direction: column; gap: 1px; margin: auto 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+	.meta time { color: var(--ink); font-weight: 700; }
+	.read { margin-top: 12px; color: var(--blue-dark); font-size: 14px; font-weight: 700; }
+
+	.lead .title { font-size: clamp(27px, 3.4vw, 40px); line-height: 1.1; letter-spacing: -.9px; }
+	.lead .summary { font-size: 17px; }
+	@media (max-width: 599px) {
+		.card .plain { aspect-ratio: 4 / 1; }
+		.card .plain :global(svg) { width: 38px; height: 38px; }
+	}
+	@media (min-width: 900px) {
+		.lead { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+		.lead .visual { aspect-ratio: auto; min-height: 430px; }
+		.lead .text { justify-content: center; padding: 34px; }
+		.lead .meta { margin-top: 6px; }
+	}
+</style>

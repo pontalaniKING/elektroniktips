@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { article } from './lib/articles/schema';
+import { newsItem } from './lib/news/schema';
 import * as data from './lib/data/schemas';
 import { author, source } from './lib/schemas';
 
@@ -11,6 +12,8 @@ const mdx = (name: string) => glob({ base: `./src/content/${name}`, pattern: '**
 export const collections = {
 	// Hjälpartiklar under /guider/. Fristående från produktdata och ERS. Läses via lib/articles.
 	articles: defineCollection({ loader: glob({ base: './src/content/articles', pattern: '[a-z0-9]*.md' }), schema: article }),
+	// Apple-nyheter under /apple-nyheter/. Skilda från guiderna. Läses via lib/news.
+	news: defineCollection({ loader: glob({ base: './src/content/news', pattern: '[a-z0-9]*.md' }), schema: newsItem }),
 	authors: defineCollection({ loader: json('authors'), schema: author }),
 	sources: defineCollection({ loader: json('sources'), schema: source }),
 	brands: defineCollection({ loader: json('brands'), schema: data.brand }),

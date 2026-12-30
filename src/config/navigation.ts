@@ -17,6 +17,7 @@ export const categories: (NavLink & { image: string })[] = [
 const sections: (NavLink & { published: boolean })[] = [
 	{ label: 'Start', href: '/', published: true },
 	{ label: 'Jämför & välj', href: '/produkter/', published: true },
+	{ label: 'Apple-nyheter', href: '/apple-nyheter/', published: true },
 	{ label: 'Tekniknyheter', href: '/nyheter/', published: false },
 	{ label: 'Guider & hjälp', href: '/guider/', published: true },
 	{ label: 'Lär dig teknik', href: '/lar-dig/', published: false },

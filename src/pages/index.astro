@@ -4,10 +4,18 @@ import Icon from '../components/Icon.astro';
 import { categories } from '../config/navigation';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsCard from '../components/NewsCard.astro';
+import { leadOf, NEWS_PATH, visibleNews } from '../lib/news';
 import { articlePath, publishedArticles } from '../lib/articles';
 import { topicPath, topics } from '../lib/articles/topics';
 
 const all = await publishedArticles();
+const news = await visibleNews();
+const leadNews = leadOf(news);
+// Den senaste nyheten i tre olika ämnen, så att startsidan inte bara visar iPhone-rykten.
+const moreNews = news
+  .filter((n) => n !== leadNews && news.find((x) => x !== leadNews && x.data.topic === n.data.topic) === n)
+  .slice(0, 3);
 // Handplockade listor. Ordningen är avsiktlig.
 const pick = (ids: string[]) => ids.flatMap((id) => all.filter((article) => article.id === id));
 const picks = pick([
@@ -99,6 +107,19 @@ const newest = pick([
     </ul>
   </section>
 
+  {leadNews && (
+    <section class="section apple-news" aria-labelledby="apple-nyheter">
+      <div class="section-heading">
+        <h2 id="apple-nyheter">Apple-nyheter</h2>
+        <p>Det senaste om iPhone, iOS, Mac och Apple Watch på svenska. <a href={NEWS_PATH}>Se alla Apple-nyheter</a></p>
+      </div>
+      <NewsCard item={leadNews} variant="lead" />
+      <ul class="news">
+        {moreNews.map((item) => <li><NewsCard item={item} /></li>)}
+      </ul>
+    </section>
+  )}
+
   <section class="band" aria-labelledby="utvalda">
     <div class="section">
       <div class="section-heading">
@@ -184,6 +205,9 @@ const newest = pick([
   .picks li:first-child { grid-column: span 2; grid-row: span 2; }
   .news { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .picks li, .news li { display: flex; margin: 0; }
+
+  .apple-news { padding-top: 0; }
+  .apple-news .news { margin-top: 20px; }
 
   .problems { background: var(--ink); }
   .problems h2 { color: #fff; }

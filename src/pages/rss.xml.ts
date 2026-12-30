@@ -1,14 +1,18 @@
 import rss from '@astrojs/rss';
 import type { APIRoute } from 'astro';
 import { SITE_NAME } from '../consts';
+import { newsPath, visibleNews } from '../lib/news';
 
-// Adressen behålls, men inget nyhetsflöde är lanserat. Länka inte hit förrän nyheter läggs
-// till i items (Phase 3), och byt då titel och beskrivning.
-export const GET: APIRoute = ({ site }) =>
+export const GET: APIRoute = async ({ site }) =>
 	rss({
-		title: `${SITE_NAME} (nyhetsflödet är inte startat)`,
-		description: 'Det finns inga nyheter här ännu. Flödet fylls när nyhetsdelen lanseras.',
+		title: `${SITE_NAME}: Apple-nyheter`,
+		description: 'Apple-nyheter på svenska med länk till originalkällan.',
 		site: site!,
-		items: [],
+		items: (await visibleNews()).map((n) => ({
+			title: n.data.title,
+			description: n.data.description,
+			pubDate: n.data.publishedAt,
+			link: newsPath(n.id),
+		})),
 		customData: '<language>sv-se</language>',
 	});

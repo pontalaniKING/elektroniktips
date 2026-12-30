@@ -7,10 +7,11 @@ import sharp from 'sharp';
 
 export const LIST = 'src/config/site-images.json';
 
-/** Vad en post får vara och var den får ligga. Foton får bara finnas på startsidan och i guideöversikten. */
+/** Vad en post får vara och var den får ligga. Foton får bara finnas på startsidan, i guiderna och i nyheterna. */
 const USES: Record<string, RegExp> = {
 	kategori: /^public\/images\/kategorier\/[a-z0-9-]+\.svg$/,
 	guide: /^public\/images\/guider\/[a-z0-9-]+\.(svg|avif|webp|jpg)$/,
+	nyhet: /^public\/images\/nyheter\/[a-z0-9-]+\.(avif|webp|jpg)$/,
 	reservbild: /^public\/images\/illustrationer\/[a-z0-9-]+\.svg$/,
 	startsida: /^public\/images\/start\/[a-z0-9-]+\.(avif|webp|jpg)$/,
 	ikon: /^public\/favicon\.(svg|ico)$/,

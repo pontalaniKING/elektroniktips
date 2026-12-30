@@ -1,0 +1,19 @@
+---
+import { certainties } from '../lib/news/labels';
+
+interface Props {
+	certainty: keyof typeof certainties;
+}
+
+const { certainty } = Astro.props;
+---
+
+<span class:list={['certainty', certainty]}>{certainties[certainty].label}</span>
+
+<style>
+	.certainty { display: inline-block; padding: 2px 9px; border: 1px solid transparent; border-radius: 6px; font-size: 12px; font-weight: 700; line-height: 1.6; }
+	.bekraftat { background: var(--green-soft); color: #11652f; }
+	.rapporterat { background: var(--blue-soft); color: var(--blue-dark); }
+	.rykte { background: #fdf3d9; color: #7a4d00; }
+	.spekulation { border-color: #7a4d00; border-style: dashed; background: #fff; color: #7a4d00; }
+</style>
