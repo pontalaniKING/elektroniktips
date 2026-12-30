@@ -8,6 +8,7 @@ approval: "Förhandsgodkänd av sajtens ägare 2026-12-29 (andra omgången)"
 publishedAt: 2026-12-30
 updatedAt: 2026-12-30
 category: mobiler
+image: { src: /images/guider/kopa-begagnad-iphone.webp, small: /images/guider/kopa-begagnad-iphone-kvadrat.webp, alt: "Baksidan av en begagnad iPhone granskas med förstoringsglas" }
 facts:
   - { label: "Köp aldrig", value: "En telefon med aktiveringslås" }
   - { label: "Batteriet", value: "Inställningar, Batteri, Batteristatus" }

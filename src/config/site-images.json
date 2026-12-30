@@ -142,6 +142,30 @@
 		}
 	},
 	{
+		"file": "public/images/guider/flytta-esim-till-ny-telefon-kvadrat.webp",
+		"sha256": "497f71f5df8f999fee2113f88d420ab12a75d12e16a3521eaf514719d1986220",
+		"use": "guide",
+		"source": "AI-genererad originalbild skapad för Elektroniktips. Kvadratiskt utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Projektägaren har lämnat bilden och uppgett 2026-12-30 att den är en AI-genererad originalbild skapad för Elektroniktips. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-30"
+		}
+	},
+	{
+		"file": "public/images/guider/flytta-esim-till-ny-telefon.webp",
+		"sha256": "0e11955278c814dd32e1aa96244813ee596a7de320e9eb4a8a88bc22c8a791ed",
+		"use": "guide",
+		"source": "AI-genererad originalbild skapad för Elektroniktips. Nedskalad i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Projektägaren har lämnat bilden och uppgett 2026-12-30 att den är en AI-genererad originalbild skapad för Elektroniktips. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-30"
+		}
+	},
+	{
 		"file": "public/images/guider/fukt-i-laddningsuttaget-kvadrat.webp",
 		"sha256": "3492bb643bd8d0990aaeeac553eb3040bfebd1a4a87ae53a59ad6222c52fdd5c",
 		"use": "guide",
@@ -176,6 +200,30 @@
 		}
 	},
 	{
+		"file": "public/images/guider/gammal-sakerhetskopia-icloud-kvadrat.webp",
+		"sha256": "fcff795a96559b6bc1df37364ac044585e210937563bb73bb7e98a352c268ca0",
+		"use": "guide",
+		"source": "AI-genererad originalbild skapad för Elektroniktips. Kvadratiskt utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Projektägaren har lämnat bilden och uppgett 2026-12-30 att den är en AI-genererad originalbild skapad för Elektroniktips. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-30"
+		}
+	},
+	{
+		"file": "public/images/guider/gammal-sakerhetskopia-icloud.webp",
+		"sha256": "a4171f01a411157dea13c961b43bbed3d5704136450154b56ac934717984ed64",
+		"use": "guide",
+		"source": "AI-genererad originalbild skapad för Elektroniktips. Nedskalad i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Projektägaren har lämnat bilden och uppgett 2026-12-30 att den är en AI-genererad originalbild skapad för Elektroniktips. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-30"
+		}
+	},
+	{
 		"file": "public/images/guider/icloud-fullt-kvadrat.webp",
 		"sha256": "4cf4ab730a86b90c1aa0e8ab11667e515123cb20ca0471858c65eb7995b728d0",
 		"use": "guide",
@@ -207,6 +255,78 @@
 			"basis": "Skickad av projektägaren, som har godkänt publiceringen 2026-12-29 efter att ha informerats om att bilden registreras som AI-genererad enligt filens metadata. Ensamrätt är inte säker.",
 			"confirmedBy": "projektägaren",
 			"verifiedAt": "2026-12-29"
+		}
+	},
+	{
+		"file": "public/images/guider/kopa-begagnad-iphone-kvadrat.webp",
+		"sha256": "f2fe7d186b78bdde29c95801ae0174ad397a41eba3df8dfd490068877545331f",
+		"use": "guide",
+		"source": "AI-genererad originalbild skapad för Elektroniktips. Kvadratiskt utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Projektägaren har lämnat bilden och uppgett 2026-12-30 att den är en AI-genererad originalbild skapad för Elektroniktips. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-30"
+		}
+	},
+	{
+		"file": "public/images/guider/kopa-begagnad-iphone.webp",
+		"sha256": "9c4423798d950537c4e5b44d6e1386b53ec887ad7358f1f97becd6182fc4284d",
+		"use": "guide",
+		"source": "AI-genererad originalbild skapad för Elektroniktips. Nedskalad i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Projektägaren har lämnat bilden och uppgett 2026-12-30 att den är en AI-genererad originalbild skapad för Elektroniktips. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-30"
+		}
+	},
+	{
+		"file": "public/images/guider/sluta-betala-icloud-kvadrat.webp",
+		"sha256": "c4f6b969297055d67b5646da1df1b4675158f2b8e679f035ccf1d0d1b2a31f78",
+		"use": "guide",
+		"source": "AI-genererad originalbild skapad för Elektroniktips. Kvadratiskt utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Projektägaren har lämnat bilden och uppgett 2026-12-30 att den är en AI-genererad originalbild skapad för Elektroniktips. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-30"
+		}
+	},
+	{
+		"file": "public/images/guider/sluta-betala-icloud.webp",
+		"sha256": "56869ecb82ca89001cb469dc76fa90a75271752bf461d980099f245c73b935de",
+		"use": "guide",
+		"source": "AI-genererad originalbild skapad för Elektroniktips. Nedskalad i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Projektägaren har lämnat bilden och uppgett 2026-12-30 att den är en AI-genererad originalbild skapad för Elektroniktips. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-30"
+		}
+	},
+	{
+		"file": "public/images/guider/ta-bort-apple-konto-fran-iphone-kvadrat.webp",
+		"sha256": "978b8742d937853de9597ea6aefa54572d784a8d427a5843c95fe2be0d7c8095",
+		"use": "guide",
+		"source": "AI-genererad originalbild skapad för Elektroniktips. Kvadratiskt utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Projektägaren har lämnat bilden och uppgett 2026-12-30 att den är en AI-genererad originalbild skapad för Elektroniktips. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-30"
+		}
+	},
+	{
+		"file": "public/images/guider/ta-bort-apple-konto-fran-iphone.webp",
+		"sha256": "f29ec4be6a4b2fe3fc958319f5ec02d35705a6cb9a67964c164406d88df3d9a7",
+		"use": "guide",
+		"source": "AI-genererad originalbild skapad för Elektroniktips. Nedskalad i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Projektägaren har lämnat bilden och uppgett 2026-12-30 att den är en AI-genererad originalbild skapad för Elektroniktips. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-30"
 		}
 	},
 	{

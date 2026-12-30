@@ -8,6 +8,7 @@ approval: "Förhandsgodkänd av sajtens ägare 2026-12-29 (andra omgången)"
 publishedAt: 2026-12-30
 updatedAt: 2026-12-30
 category: mobiler
+image: { src: /images/guider/sluta-betala-icloud.webp, small: /images/guider/sluta-betala-icloud-kvadrat.webp, alt: "Illustration av en mobil som visar hur mycket iCloud-lagring som används" }
 facts:
   - { label: "När ändringen gäller", value: "När den betalda perioden tar slut" }
   - { label: "Gratis utrymme", value: "5 GB" }

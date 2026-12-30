@@ -8,6 +8,7 @@ approval: "Förhandsgodkänd av sajtens ägare 2026-12-29 (andra omgången)"
 publishedAt: 2026-12-30
 updatedAt: 2026-12-30
 category: mobiler
+image: { src: /images/guider/ta-bort-apple-konto-fran-iphone.webp, small: /images/guider/ta-bort-apple-konto-fran-iphone-kvadrat.webp, alt: "Illustration av en mobil med en vy för Apple-kontot, hållen i en hand" }
 facts:
   - { label: "Logga ut", value: "Inställningar, ditt namn, längst ned" }
   - { label: "Före försäljning", value: "Logga ut och radera hela telefonen" }
