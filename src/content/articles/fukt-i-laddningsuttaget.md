@@ -8,7 +8,6 @@ approval: "Godkänd av sajtens ägare 2026-12-30 (kvalitetsuppdatering)"
 publishedAt: 2026-12-29
 updatedAt: 2026-12-30
 category: mobiler
-image: { src: /images/guider/fukt-i-laddningsuttaget.webp, small: /images/guider/fukt-i-laddningsuttaget-kvadrat.webp, alt: "Våt mobil med vattendroppar vid laddningsporten och en varning om vätska" }
 facts:
   - { label: "Gör direkt", value: "Koppla ur kabeln" }
   - { label: "Varning om vätska på iPhone", value: "Vänta minst 30 minuter före nytt försök" }

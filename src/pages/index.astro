@@ -1,52 +1,55 @@
 ---
-import ArticleList from '../components/ArticleList.astro';
+import GuideCard from '../components/GuideCard.astro';
+import Icon from '../components/Icon.astro';
 import { categories } from '../config/navigation';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { publishedArticles } from '../lib/articles';
+import { articlePath, publishedArticles } from '../lib/articles';
+import { topicPath, topics } from '../lib/articles/topics';
 
 const all = await publishedArticles();
-const articles = all.slice(0, 6);
-
-// Handplockade genvägar till guider om vanliga problem. Ordningen är avsiktlig.
-const commonProblems = [
+// Handplockade listor. Ordningen är avsiktlig.
+const pick = (ids: string[]) => ids.flatMap((id) => all.filter((article) => article.id === id));
+const picks = pick([
+  'bankid-mobiler-2027',
   'iphone-batteriet-tar-slut-snabbt',
-  'iphone-startar-inte',
-  'puk-kod',
-  'stanga-av-mobilsvar',
-  'glomt-pin-kod-samsung',
-  'glomt-losenkoden-iphone',
-  'mobilen-har-ingen-tackning',
-  'iphone-ansluter-inte-till-wifi',
-  'visa-wifi-losenord-mobil',
-  'samsung-lagringen-full',
-  'ta-skarmdump-mobil',
-  'sparra-stulen-mobil',
-  'face-id-fungerar-inte',
-  'iphone-ar-langsam',
-  'mobildata-fungerar-inte',
+  'sakerhetskopiera-iphone',
   'bluetooth-fungerar-inte',
+  'kopa-begagnad-iphone',
+]);
+const commonProblems = pick([
+  'iphone-startar-inte',
+  'iphone-lagringen-full',
+  'mobilen-har-ingen-tackning',
+  'puk-kod',
+  'glomt-losenkoden-iphone',
   'mobilen-far-inga-aviseringar',
-  'glomt-losenord-gmail',
-].flatMap((id) => all.filter((article) => article.id === id));
-
+  'samsung-skarmen-fungerar-inte',
+  'sparra-stulen-mobil',
+]);
+const newest = pick([
+  'skapa-apple-konto',
+  'face-id-fungerar-inte',
+  'mobildata-fungerar-inte',
+  'trasig-mobilskarm-hemforsakring',
+  'android-telefonen-ar-langsam',
+  'iphone-kamera-suddig',
+]);
 ---
 
 <BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
-  <section class="hero">
+  <section class="hero hero-home">
     <div class="hero-inner">
       <div class="hero-content">
-        <span class="eyebrow">SMARTARE TEKNIKVAL</span>
-        <h1>Hitta rätt teknik.<br /><span>Utan krångel.</span></h1>
+        <span class="eyebrow">SVENSKA TEKNIKGUIDER</span>
+        <h1>Få tekniken att fungera.<br /><span>Utan krångel.</span></h1>
         <p>
-          Vi hjälper dig att hitta rätt produkter med jämförelser,
-          köpguider och lättförståeliga teknikguider.
+          Steg för steg-hjälp med iPhone, Samsung och Android. {all.length} guider om
+          felsökning, konton, försäkring och begagnatköp, med källor.
         </p>
         <div class="hero-buttons">
-          <a href="/produkter/" class="button primary">
-            Utforska produkter <span aria-hidden="true">→</span>
-          </a>
-          <a href="/produkter/mobiler/" class="button secondary">Hitta rätt mobil</a>
+          <a href="#amnen" class="button primary">Hitta din guide <span aria-hidden="true">→</span></a>
+          <a href="#vanliga-problem" class="button secondary">Vanliga mobilproblem</a>
         </div>
       </div>
 
@@ -67,76 +70,83 @@ const commonProblems = [
             decoding="async"
           />
         </picture>
-        <div class="image-note">
-          <span class="note-check" aria-hidden="true">✓</span>
-          <span><strong>Smartare köp</strong><small>Kunskap före köp</small></span>
-        </div>
       </div>
     </div>
+  </section>
 
-    <nav class="quick-categories" id="kategorier" aria-label="Produktkategorier">
-      {categories.map((category) => (
-        <a href={category.href} class="quick-card">
-          <span class="quick-image">
-            <img src={category.image} alt="" width="480" height="320" loading="lazy" />
-          </span>
-          <span class="quick-label">{category.label}<b aria-hidden="true">→</b></span>
-        </a>
+  <section class="section" id="amnen" aria-labelledby="amnesrubrik">
+    <div class="section-heading">
+      <h2 id="amnesrubrik">Vad behöver du hjälp med?</h2>
+    </div>
+    <ul class="topic-grid">
+      {topics.map((topic) => (
+        <li class="topic-card">
+          <div class="topic-head">
+            <Icon name={topic.icon} />
+            <div>
+              <h3>{topic.label}</h3>
+              <p>{topic.intro}</p>
+            </div>
+          </div>
+          <ul>
+            {pick(topic.guides.slice(0, 4)).map((article) => (
+              <li><a href={articlePath(article.id)}>{article.data.title}</a></li>
+            ))}
+          </ul>
+          <a class="all" href={topicPath(topic)}>Alla {topic.guides.length} guider: {topic.label} →</a>
+        </li>
       ))}
-    </nav>
+    </ul>
   </section>
 
-  <section class="trust-strip">
-    <div class="trust-inner">
-      <div><span>✓</span> Tydliga jämförelser</div>
-      <div><span>✓</span> Enkla förklaringar</div>
-      <div><span>✓</span> Smartare köpbeslut</div>
+  <section class="band" aria-labelledby="utvalda">
+    <div class="section">
+      <div class="section-heading">
+        <h2 id="utvalda">Utvalda guider</h2>
+      </div>
+      <ul class="picks">
+        {picks.map((article, index) => (
+          <li><GuideCard article={article} large={index === 0} /></li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  {articles.length > 0 && (
-    <section class="section">
-      <div class="section-heading">
-        <span class="eyebrow">GUIDER &amp; HJÄLP</span>
-        <h2>Senaste guiderna</h2>
-        <p>Praktisk hjälp med mobilen, steg för steg. <a href="/guider/">Se alla guider</a>.</p>
-      </div>
-      <ArticleList items={articles} />
-    </section>
-  )}
+  <section class="section" aria-labelledby="nya">
+    <div class="section-heading">
+      <h2 id="nya">Nya guider</h2>
+      <p><a href="/guider/">Se alla {all.length} guider</a></p>
+    </div>
+    <ul class="news">
+      {newest.map((article) => (
+        <li><GuideCard article={article} /></li>
+      ))}
+    </ul>
+  </section>
 
-  {commonProblems.length > 0 && (
-    <section class="section" aria-labelledby="vanliga-problem">
+  <section class="problems" aria-labelledby="vanliga-problem">
+    <div class="section">
       <div class="section-heading">
-        <h2 id="vanliga-problem">Vanliga problem med mobilen</h2>
+        <h2 id="vanliga-problem">Vanliga mobilproblem</h2>
+        <p>Börja här när något har slutat fungera.</p>
       </div>
       <ul class="problem-links">
         {commonProblems.map((article) => (
-          <li><a href={`/guider/${article.id}/`}>{article.data.title}</a></li>
+          <li><a href={articlePath(article.id)}>{article.data.title}<span aria-hidden="true">→</span></a></li>
         ))}
       </ul>
-    </section>
-  )}
-
-  <section class="info-section">
-    <div class="info-inner">
-      <div>
-        <span class="eyebrow">GÖR ETT SMARTARE VAL</span>
-        <h2>Det handlar inte alltid om att köpa dyrast.</h2>
-      </div>
-      <p>
-        Rätt produkt är den som passar dina behov och din budget.
-        Vi hjälper dig att förstå skillnaderna så att du kan fatta
-        ett genomtänkt beslut innan du handlar.
-      </p>
     </div>
   </section>
 
-  <section class="final-cta">
-    <span class="eyebrow">ELEKTRONIKTIPS</span>
-    <h2>Teknik ska vara enkelt.</h2>
-    <p>Börja utforska våra produktkategorier och hitta rätt information inför ditt nästa köp.</p>
-    <a href="/produkter/" class="button primary">Hitta rätt produkt →</a>
+  <section class="section" id="kategorier" aria-labelledby="produkter">
+    <div class="section-heading">
+      <h2 id="produkter">Jämför och välj produkter</h2>
+    </div>
+    <ul class="products">
+      {categories.map((category) => (
+        <li><a href={category.href}>{category.label}</a></li>
+      ))}
+    </ul>
   </section>
 </BaseLayout>
 
@@ -155,181 +165,50 @@ const commonProblems = [
     object-position: 68% center;
   }
 
-  .quick-categories {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 16px;
-    width: 100%;
-    max-width: calc(var(--page) + 2 * var(--gutter));
-    margin: 40px auto 0;
-    padding: 0 var(--gutter);
-  }
+  .hero-home { padding-bottom: 55px; }
+  .topic-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+  .topic-card { display: flex; grid-column: span 2; flex-direction: column; margin: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--surface); }
+  .topic-card:nth-child(n+4) { grid-column: span 3; }
+  .topic-head { display: flex; gap: 14px; align-items: flex-start; padding: 20px; background: var(--ink); color: #fff; }
+  .topic-head h3 { margin: 0 0 4px; color: #fff; font-size: 20px; line-height: 1.25; }
+  .topic-head p { margin: 0; color: #c5cee0; font-size: 14px; line-height: 1.5; }
+  .topic-card ul { flex: 1; margin: 0; padding: 4px 20px; list-style: none; }
+  .topic-card li { margin: 0; border-bottom: 1px solid var(--border); }
+  .topic-card li:last-child { border-bottom: 0; }
+  .topic-card li a { display: block; padding: 11px 0; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.4; text-decoration: none; }
+  .topic-card li a:hover, .all:hover { text-decoration: underline; }
+  .all { padding: 14px 20px; border-top: 1px solid var(--border); background: var(--surface-soft); color: var(--blue-dark); font-size: 14px; font-weight: 700; text-decoration: none; }
 
-  .quick-card {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    background: var(--surface);
-    text-decoration: none;
-    color: var(--ink);
-    box-shadow: 0 8px 24px #1720330b;
-    transition: transform .2s ease, box-shadow .2s ease;
-  }
+  .picks, .news { display: grid; gap: 20px; margin: 0; padding: 0; list-style: none; }
+  .picks { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .picks li:first-child { grid-column: span 2; grid-row: span 2; }
+  .news { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .picks li, .news li { display: flex; margin: 0; }
 
-  .quick-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 28px #17203318;
-  }
+  .problems { background: var(--ink); }
+  .problems h2 { color: #fff; }
+  .problems .section-heading p { color: #c5cee0; }
+  .problem-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin: 0; padding: 0; list-style: none; }
+  .problem-links li { margin: 0; border-bottom: 1px solid #ffffff2b; }
+  .problem-links a { display: flex; justify-content: space-between; gap: 14px; padding: 15px 0; color: #fff; font-weight: 600; text-decoration: none; }
+  .problem-links a:hover { text-decoration: underline; }
 
-  .quick-image {
-    display: flex;
-    height: 126px;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    background: var(--surface-soft);
-  }
+  .products { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .products li { margin: 0; }
+  .products a { display: block; padding: 10px 18px; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--ink); font-size: 14px; font-weight: 700; text-decoration: none; }
+  .products a:hover { border-color: var(--blue); color: var(--blue-dark); }
 
-  .quick-image img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .quick-label {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 49px;
-    padding: 10px 8px;
-    color: #fff;
-    background: var(--blue);
-    font-size: clamp(12px, 1vw, 15px);
-    font-weight: 700;
-    text-align: center;
-    white-space: nowrap;
-  }
-
-  .quick-label b {
-    font-size: 17px;
-  }
-
-  .trust-strip {
-    border-bottom: 1px solid var(--border);
-  }
-
-  .trust-inner {
-    max-width: var(--page);
-    margin: auto;
-    padding: 23px;
-    display: flex;
-    justify-content: space-around;
-    gap: 20px;
-    flex-wrap: wrap;
-    color: var(--text);
-    font-size: 14px;
-    font-weight: 600;
-  }
-
-  .trust-inner span {
-    color: var(--blue);
-    margin-right: 7px;
-    font-weight: 700;
-  }
-
-  .problem-links {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 10px 24px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .problem-links a {
-    display: block;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--border);
-    color: var(--ink);
-    font-weight: 600;
-  }
-
-  .info-section {
-    padding: 70px var(--gutter);
-    background: var(--surface-soft);
-  }
-
-  .info-inner {
-    max-width: var(--page);
-    margin: auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 55px;
-  }
-
-  .info-inner h2 {
-    margin: 15px 0 0;
-    font-size: clamp(28px, 4vw, 40px);
-    line-height: 1.2;
-    letter-spacing: -1px;
-  }
-
-  .info-inner > p {
-    color: var(--text);
-    line-height: 1.9;
-    font-size: 16px;
-  }
-
-  @media (max-width: 1050px) {
-    .quick-categories {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .quick-image {
-      height: 145px;
-    }
+  @media (max-width: 1000px) {
+    .topic-card, .topic-card:nth-child(n+4) { grid-column: span 3; }
+    .topic-card:last-child { grid-column: 1 / -1; }
+    .picks, .news { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .picks li:first-child { grid-column: 1 / -1; grid-row: auto; }
   }
 
   @media (max-width: 680px) {
-    .home-visual {
-      height: 300px;
-      min-height: 0;
-    }
-
-    .hero-buttons .button {
-      width: 100%;
-    }
-
-    .quick-categories {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 26px;
-    }
-
-    .quick-image {
-      height: 120px;
-    }
-
-    .trust-inner {
-      justify-content: flex-start;
-      padding: 20px;
-    }
-
-    .info-section {
-      padding: 50px var(--gutter);
-    }
-
-    .info-inner {
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
+    .home-visual { height: 240px; min-height: 0; }
+    .hero-buttons .button { width: 100%; }
+    .topic-card, .topic-card:nth-child(n+4) { grid-column: 1 / -1; }
+    .picks, .news, .problem-links { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

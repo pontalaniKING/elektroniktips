@@ -330,6 +330,78 @@
 		}
 	},
 	{
+		"file": "public/images/guider/utsnitt-horlurar-kvadrat.webp",
+		"sha256": "515ad976e5f51ff5a150140c62ad46238a96c7a4eeacd181465d9e80593dcbbb",
+		"use": "guide",
+		"source": "Utsnitt ur startsidans AI-genererade bild (public/images/start/hero-original.jpg). Kvadratiskt utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
+		"file": "public/images/guider/utsnitt-horlurar.webp",
+		"sha256": "5305c22d43695e74e2af0d64fc9a0f016bc31dc9d4dc76edfc6674ace5775bb5",
+		"use": "guide",
+		"source": "Utsnitt ur startsidans AI-genererade bild (public/images/start/hero-original.jpg). Utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
+		"file": "public/images/guider/utsnitt-mobil-dator-kvadrat.webp",
+		"sha256": "5930bb896b0abadd2f9a138cadcd18e6010b697014f404b2ee9a4e39d9bf588b",
+		"use": "guide",
+		"source": "Utsnitt ur startsidans AI-genererade bild (public/images/start/hero-original.jpg). Kvadratiskt utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
+		"file": "public/images/guider/utsnitt-mobil-dator.webp",
+		"sha256": "4110ded40629a3f61d1b5ab9ab74f833bdbc4ca5ba74421490196769754136d8",
+		"use": "guide",
+		"source": "Utsnitt ur startsidans AI-genererade bild (public/images/start/hero-original.jpg). Utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
+		"file": "public/images/guider/utsnitt-mobil-powerbank-kvadrat.webp",
+		"sha256": "13b9e3efaff0319850264f2ab11cf78ff0b0190473eb78d16196f557af98345f",
+		"use": "guide",
+		"source": "Utsnitt ur startsidans AI-genererade bild (public/images/start/hero-original.jpg). Kvadratiskt utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
+		"file": "public/images/guider/utsnitt-mobil-powerbank.webp",
+		"sha256": "5c5bd6d434c86de9a479895346f836d56e2e7a6d7d737f0f19d56cda957f9d19",
+		"use": "guide",
+		"source": "Utsnitt ur startsidans AI-genererade bild (public/images/start/hero-original.jpg). Utsnitt i WebP.",
+		"rights": {
+			"status": "ai-genererad",
+			"basis": "Bekräftad av projektägaren, som har skapat bilden. OpenAI:s EU-villkor överlåter resultatet till användaren, i den mån lagen tillåter. Ensamrätt är inte säker.",
+			"confirmedBy": "projektägaren",
+			"verifiedAt": "2026-12-23"
+		}
+	},
+	{
 		"file": "public/images/illustrationer/smartfon.svg",
 		"sha256": "32ee8ad1b92fc3ea143ff6a2b1b7ce44aaa4ae5350d320d51fa349f3a4d00872",
 		"use": "reservbild",

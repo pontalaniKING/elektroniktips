@@ -8,6 +8,7 @@ approval: "Förhandsgodkänd av sajtens ägare 2026-12-30 (20 nya guider)"
 publishedAt: 2026-12-30
 updatedAt: 2026-12-30
 category: mobiler
+image: { src: /images/guider/utsnitt-mobil-powerbank.webp, small: /images/guider/utsnitt-mobil-powerbank-kvadrat.webp, alt: "Mobil, powerbank, laddare och kabel på ett skrivbord" }
 facts:
   - { label: "Börja här", value: "Inställningar, Batteri" }
   - { label: "Spara ström", value: "Lågenergiläge" }

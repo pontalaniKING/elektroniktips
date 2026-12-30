@@ -1,4 +1,6 @@
 ---
+import Icon from '../../components/Icon.astro';
+import { topics } from '../../lib/articles/topics';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { articlePath, publishedArticles } from '../../lib/articles';
 
@@ -7,15 +9,13 @@ const main = articles.find((a) => a.data.featured) ?? articles[0];
 const others = articles.filter((a) => a !== main);
 // De synliga platserna med bild går till guider som har en bild. Övriga visas som text nedanför.
 const latest = others.filter((a) => a.data.image).slice(0, 3);
-const rest = others.filter((a) => !latest.includes(a));
-const more = [...rest, ...latest.slice(0, Math.max(0, 3 - rest.length))];
 const fallback = { src: '/images/illustrationer/smartfon.svg', small: undefined, alt: '' };
 const picture = (a: (typeof articles)[number]) => a.data.image ?? fallback;
 ---
 
 <BaseLayout
 	title="Guider och hjälp för mobil och teknik | Elektroniktips"
-	description="Praktiska guider om mobilen: BankID, iCloud, byte till ny iPhone, begagnatköp och fukt i laddningsuttaget. Steg för steg, med källor."
+	description="Praktiska guider om iPhone, Samsung och Android: felsökning, konton, försäkring och begagnatköp. Steg för steg, med källor."
 >
 	<section class="section magazine">
 		<nav class="breadcrumb" aria-label="Brödsmulor">
@@ -23,8 +23,12 @@ const picture = (a: (typeof articles)[number]) => a.data.image ?? fallback;
 		</nav>
 		<header class="masthead">
 			<h1>Guider och hjälp</h1>
-			<p>Praktiska svar om mobilen, steg för steg och med källor.</p>
+			<p>{articles.length} praktiska svar om mobilen, steg för steg och med källor.</p>
 		</header>
+
+		<nav class="topic-nav" aria-label="Ämnen">
+			{topics.map((topic) => <a href={`#${topic.id}`}>{topic.label}</a>)}
+		</nav>
 
 		{main && (
 			<div class="top">
@@ -43,7 +47,7 @@ const picture = (a: (typeof articles)[number]) => a.data.image ?? fallback;
 
 				{latest.length > 0 && (
 					<aside class="panel" aria-labelledby="nya-guider">
-						<h2 id="nya-guider">Nya guider</h2>
+						<h2 id="nya-guider">Utvalt</h2>
 						<ul>
 							{latest.map((a) => (
 								<li>
@@ -63,28 +67,25 @@ const picture = (a: (typeof articles)[number]) => a.data.image ?? fallback;
 			</div>
 		)}
 
-		{more.length > 0 && (
-			<section class="more" aria-labelledby="fler-guider">
-				<h2 id="fler-guider">Fler guider</h2>
-				<ol>
-					{more.map((a, index) => (
-						<li class:list={{ plain: !a.data.image }}>
-							{a.data.image && (
-								<a class="thumb" href={articlePath(a.id)} tabindex="-1" aria-hidden="true">
-									<img src={picture(a).small ?? picture(a).src} alt="" width="480" height="480" loading="lazy" />
-								</a>
-							)}
-							<div>
-								<span class="number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-								<h3><a href={articlePath(a.id)}>{a.data.title}</a></h3>
-								<p>{a.data.description}</p>
-								<a class="read" href={articlePath(a.id)} aria-label={`Läs guiden: ${a.data.title}`}>Läs guiden <span aria-hidden="true">→</span></a>
-							</div>
+		{topics.map((topic) => (
+			<section class="topic" id={topic.id} aria-labelledby={`${topic.id}-rubrik`}>
+				<h2 id={`${topic.id}-rubrik`}><Icon name={topic.icon} size={24} />{topic.label}</h2>
+				<p class="topic-intro">{topic.intro}</p>
+				<ul>
+					{topic.guides.flatMap((id) => articles.filter((a) => a.id === id)).map((a) => (
+						<li>
+							<a href={articlePath(a.id)}>
+								{a.data.image && <img src={a.data.image.small ?? a.data.image.src} alt="" width="320" height="320" loading="lazy" decoding="async" />}
+								<span>
+									<strong>{a.data.title}</strong>
+									<span class="summary">{a.data.description}</span>
+								</span>
+							</a>
 						</li>
 					))}
-				</ol>
+				</ul>
 			</section>
-		)}
+		))}
 	</section>
 </BaseLayout>
 
@@ -122,24 +123,30 @@ const picture = (a: (typeof articles)[number]) => a.data.image ?? fallback;
 	.panel a:hover h3 { text-decoration: underline; }
 	.panel a:hover .arrow { transform: translateX(3px); }
 
-	.more { margin-top: 40px; }
-	.more > h2 { margin: 0 0 22px; padding-bottom: 10px; border-bottom: 2px solid var(--border-strong); color: var(--ink); font-size: 24px; }
-	.more ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin: 0; padding: 0; list-style: none; }
-	.more li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; align-items: start; margin: 0; }
-	.more li.plain { grid-template-columns: minmax(0, 1fr); }
-	.thumb { display: block; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-s); background: #eaf1fd; }
-	.number { display: block; margin-bottom: 4px; color: #8a94a8; font-size: 22px; font-weight: 700; line-height: 1; }
-	.more h3 { margin: 0 0 8px; color: var(--ink); font-size: 17px; line-height: 1.25; }
-	.more p { display: -webkit-box; margin: 0 0 8px; overflow: hidden; color: var(--text); font-size: 14px; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+	.topic-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+	.topic-nav a { padding: 8px 15px; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--ink); font-size: 14px; font-weight: 700; text-decoration: none; }
+	.topic-nav a:hover { border-color: var(--blue); color: var(--blue-dark); }
+	.topic { margin-top: 56px; scroll-margin-top: 20px; }
+	.topic > h2 { display: flex; align-items: center; gap: 10px; margin: 0; padding-bottom: 10px; border-bottom: 2px solid var(--ink); color: var(--ink); font-size: 26px; line-height: 1.25; }
+	.topic-intro { margin: 10px 0 6px; color: var(--muted); font-size: 15px; }
+	.topic ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 34px; margin: 0; padding: 0; list-style: none; }
+	.topic li { display: flex; margin: 0; border-bottom: 1px solid var(--border); }
+	.topic li a { display: flex; flex: 1; gap: 14px; align-items: flex-start; padding: 16px 0; color: inherit; text-decoration: none; }
+	.topic li a:hover strong { text-decoration: underline; }
+	.topic li img { flex: none; width: 76px; height: 76px; border-radius: var(--radius-s); }
+	.topic li a > span { min-width: 0; }
+	.topic strong { display: block; color: var(--ink); font-size: 16px; line-height: 1.35; }
+	.summary { display: none; margin-top: 6px; overflow: hidden; color: var(--muted); font-size: 14px; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 
 	@media (min-width: 700px) {
 		.feature-image { aspect-ratio: 3 / 2; }
 		.panel img { width: 112px; height: 90px; }
+		.topic ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.summary { display: -webkit-box; }
 		.feature-text { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
 	}
 	@media (min-width: 960px) {
 		.top { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 26px; }
-		.more ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; }
-		.more li { grid-template-columns: 140px minmax(0, 1fr); }
+		.topic ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 	}
 </style>

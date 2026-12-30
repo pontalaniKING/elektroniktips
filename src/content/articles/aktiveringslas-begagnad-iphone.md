@@ -8,7 +8,6 @@ approval: "Godkänd av sajtens ägare 2026-12-30 (kvalitetsuppdatering)"
 publishedAt: 2026-12-29
 updatedAt: 2026-12-30
 category: mobiler
-image: { src: /images/guider/aktiveringslas-begagnad-iphone.webp, small: /images/guider/aktiveringslas-begagnad-iphone-kvadrat.webp, alt: "Mobil på ett träbord med en låsskärm som ber om Apple-konto och lösenord" }
 facts:
   - { label: "Köp inte om", value: "skärmen visar att iPhonen är låst till ägaren" }
   - { label: "Betala först", value: "när telefonen är raderad och går att ställa in" }

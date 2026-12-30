@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import type { MarkdownHeading } from 'astro';
 import ArticleList from '../components/ArticleList.astro';
 import { formatDate } from '../i18n';
+import { topicOf, topicPath } from '../lib/articles/topics';
 import { ARTICLE_AUTHOR, articleCategories, articlePath } from '../lib/articles';
 import BaseLayout from './BaseLayout.astro';
 
@@ -13,7 +14,8 @@ interface Props {
 }
 
 const { article, related, headings } = Astro.props;
-const { title, seoTitle, description, lead, publishedAt, updatedAt, sources, facts } = article.data;
+const { title, seoTitle, description, lead, publishedAt, updatedAt, sources, facts, image } = article.data;
+const topic = topicOf(article.id);
 const category = articleCategories[article.data.category];
 const toc = headings.filter((h) => h.depth === 2);
 const url = (path: string) => new URL(path, Astro.site).href;
@@ -54,7 +56,7 @@ const jsonLd = [
 		</nav>
 		<div class="layout">
 			<header class="intro">
-				<p class="tag">{category.label}</p>
+				{topic ? <a class="tag" href={topicPath(topic)}>{topic.label}</a> : <p class="tag">{category.label}</p>}
 				<h1>{title}</h1>
 				<p class="byline">
 					<span>Av {ARTICLE_AUTHOR}</span>
@@ -63,6 +65,10 @@ const jsonLd = [
 				</p>
 				<p class="lead">{lead}</p>
 			</header>
+
+			{image && (
+				<img class="media" src={image.src} alt={image.alt} width="1200" height="800" fetchpriority="high" decoding="async" />
+			)}
 
 			{facts && (
 				<section class="facts panel" aria-labelledby="kort-besked">
@@ -117,10 +123,12 @@ const jsonLd = [
 
 <style>
 	.article { padding-top: 40px; }
-	.layout { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'facts' 'toc' 'body'; gap: 24px; }
+	.layout { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'media' 'facts' 'toc' 'body'; gap: 0; }
+	.layout > * { margin-bottom: 24px; }
+	.media { grid-area: media; display: block; width: 100%; max-width: 780px; height: auto; aspect-ratio: 3 / 2; max-height: 460px; object-fit: cover; border-radius: var(--radius-m); }
 	.intro { grid-area: intro; max-width: 780px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
 	.body { grid-area: body; min-width: 0; max-width: 780px; }
-	.tag { display: inline-block; margin: 0 0 14px; padding: 3px 10px; border-radius: 6px; background: var(--blue-soft); color: var(--blue-dark); font-size: 13px; font-weight: 700; }
+	.tag { display: inline-block; text-decoration: none; margin: 0 0 14px; padding: 3px 10px; border-radius: 6px; background: var(--blue-soft); color: var(--blue-dark); font-size: 13px; font-weight: 700; }
 	h1 { margin-bottom: 14px; font-size: clamp(30px, 4.5vw, 42px); line-height: 1.15; letter-spacing: -1px; }
 	.byline { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 18px; color: var(--muted); font-size: 13px; }
 	.lead { margin: 0; color: var(--ink); font-size: 19px; line-height: 1.6; }
@@ -173,12 +181,18 @@ const jsonLd = [
 	.related h2 { margin-bottom: 18px; font-size: 24px; }
 
 	@media (min-width: 1000px) {
-		.layout { grid-template-columns: minmax(0, 780px) minmax(0, 1fr); grid-template-areas: 'intro intro' 'facts toc' 'body toc'; column-gap: 40px; }
+		.layout { grid-template-columns: minmax(0, 780px) minmax(0, 1fr); grid-template-areas: 'intro intro' 'media toc' 'facts toc' 'body toc'; grid-template-rows: auto auto auto 1fr; column-gap: 40px; }
 		.toc { position: sticky; top: 95px; }
-		.layout:not(:has(.toc)) { grid-template-areas: 'intro intro' 'facts facts' 'body body'; }
+		.layout:not(:has(.toc)) { grid-template-areas: 'intro intro' 'media media' 'facts facts' 'body body'; }
+	}
+	@media (max-width: 999px) {
+		.toc { max-width: 780px; }
+		.toc ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; }
+		.toc li { margin: 0; border: 0; }
+		.toc a { padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: 999px; font-size: 13px; }
 	}
 	@media (max-width: 600px) {
-		.facts dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+		.facts dl div { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 10px; padding: 9px 12px; }
 		.body :global(table) { font-size: 14px; }
 		.body :global(th), .body :global(td) { padding: 9px 7px; hyphens: manual; }
 		.body :global(.badge) { padding: 1px 5px; font-size: 12px; }

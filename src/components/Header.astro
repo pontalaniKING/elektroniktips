@@ -1,7 +1,9 @@
 ---
 import { categories, mainNav } from '../config/navigation';
+import { topicPath, topics } from '../lib/articles/topics';
 
 const path = Astro.url.pathname;
+const topicLinks = topics.map((topic) => ({ label: topic.label, href: topicPath(topic) }));
 const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href)) || undefined;
 ---
 
@@ -25,14 +27,23 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
 							))}
 						</div>
 					</div>
+				) : item.href === '/guider/' ? (
+					<div class="nav-dropdown">
+						<a href={item.href} class="nav-link" aria-current={current(item.href)}>
+							{item.label} <span class="chevron" aria-hidden="true">⌄</span>
+						</a>
+						<div class="dropdown-menu wide">
+							{topicLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+						</div>
+					</div>
 				) : (
 					<a href={item.href} aria-current={current(item.href)}>{item.label}</a>
 				),
 			)}
 		</nav>
 
-		<a href="/produkter/" class="header-cta">
-			Hitta rätt produkt <span aria-hidden="true">→</span>
+		<a href="/guider/" class="header-cta">
+			Alla guider <span aria-hidden="true">→</span>
 		</a>
 
 		<details class="mobile-menu">
@@ -44,6 +55,8 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
 
 			<nav aria-label="Mobilmeny">
 				{mainNav.map((item) => <a href={item.href} aria-current={current(item.href)}>{item.label}</a>)}
+				<div class="mobile-divider"></div>
+				{topicLinks.map((link) => <a href={link.href}>{link.label}</a>)}
 				<div class="mobile-divider"></div>
 				{categories.map((category) => (
 					<a href={category.href} aria-current={current(category.href)}>{category.label}</a>
@@ -159,6 +172,10 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
 	.nav-dropdown:focus-within .dropdown-menu {
 		display: flex;
 		flex-direction: column;
+	}
+
+	.dropdown-menu.wide {
+		width: 270px;
 	}
 
 	.dropdown-menu a {

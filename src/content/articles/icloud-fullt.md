@@ -8,7 +8,6 @@ approval: "Godkänd av sajtens ägare 2026-12-30 (kvalitetsuppdatering)"
 publishedAt: 2026-12-29
 updatedAt: 2026-12-30
 category: mobiler
-image: { src: /images/guider/icloud-fullt.webp, small: /images/guider/icloud-fullt-kvadrat.webp, alt: "Hand som håller en mobil som visar hur iCloud-lagringen används" }
 facts:
   - { label: "Ingår utan kostnad", value: "5 GB iCloud-lagring" }
   - { label: "Före du raderar", value: "Kopiera bilderna och kontrollera kopian" }

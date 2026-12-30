@@ -8,6 +8,7 @@ approval: "Förhandsgodkänd av sajtens ägare 2026-12-30 (20 guider, 51-70)"
 publishedAt: 2026-12-30
 updatedAt: 2026-12-30
 category: mobiler
+image: { src: /images/guider/utsnitt-mobil-dator.webp, small: /images/guider/utsnitt-mobil-dator-kvadrat.webp, alt: "Mobil framför en laptop på ett skrivbord" }
 facts:
   - { label: "Utan dator", value: "iCloud-säkerhetskopia" }
   - { label: "Automatiskt", value: "Vid laddning, låst, på wifi" }

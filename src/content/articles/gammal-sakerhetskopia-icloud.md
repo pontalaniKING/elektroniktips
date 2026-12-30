@@ -8,7 +8,6 @@ approval: "Godkänd av sajtens ägare 2026-12-30 (kvalitetsuppdatering)"
 publishedAt: 2026-12-30
 updatedAt: 2026-12-30
 category: mobiler
-image: { src: /images/guider/gammal-sakerhetskopia-icloud.webp, small: /images/guider/gammal-sakerhetskopia-icloud-kvadrat.webp, alt: "Illustration av en mobil med en lista över gamla säkerhetskopior i iCloud" }
 facts:
   - { label: "Var", value: "iCloud, Lagring, Säkerhetskopior" }
   - { label: "Kontrollera först", value: "Vilken enhet kopian tillhör" }

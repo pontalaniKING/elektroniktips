@@ -8,7 +8,6 @@ approval: "Godkänd av sajtens ägare 2026-12-30 (kvalitetsuppdatering)"
 publishedAt: 2026-12-30
 updatedAt: 2026-12-30
 category: mobiler
-image: { src: /images/guider/flytta-esim-till-ny-telefon.webp, small: /images/guider/flytta-esim-till-ny-telefon-kvadrat.webp, alt: "Illustration av två mobiler med en pil som visar att ett eSIM flyttas" }
 facts:
   - { label: "Snabböverföring mellan iPhone", value: "iOS 18.4 eller senare på båda" }
   - { label: "Kräver", value: "Stöd hos operatören och Bluetooth" }

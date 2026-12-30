@@ -8,6 +8,7 @@ approval: "Förhandsgodkänd av sajtens ägare 2026-12-30 (20 guider, 51-70)"
 publishedAt: 2026-12-30
 updatedAt: 2026-12-30
 category: mobiler
+image: { src: /images/guider/utsnitt-horlurar.webp, small: /images/guider/utsnitt-horlurar-kvadrat.webp, alt: "Trådlösa hörlurar och öronsnäckor framför en laptop" }
 facts:
   - { label: "Första steget", value: "Av och på, starta om" }
   - { label: "PIN för tillbehör", value: "Ofta 0000 eller 1234" }
