@@ -21,7 +21,7 @@ sources:
 
 ## Vad EU-reglerna säger
 
-Räkningen börjar när modellen slutar släppas ut på marknaden, inte när du köper din telefon. Därifrån ska uppdateringar finnas i minst fem år, utan kostnad.
+EU-kommissionen beskriver det som att uppdateringar av operativsystemet ska finnas i minst fem år. Räkningen börjar när modellen slutar släppas ut på marknaden, inte när du köper din telefon. Förordningens text säger att de uppdateringar tillverkaren tillhandahåller ska vara gratis för alla telefoner av samma modell med samma operativsystem under den tiden.
 
 Säkerhetsuppdateringar och rättelser ska nå användaren senast fyra månader efter att den underliggande uppdateringen av operativsystemet har släppts. För nya funktioner är fristen sex månader.
 
