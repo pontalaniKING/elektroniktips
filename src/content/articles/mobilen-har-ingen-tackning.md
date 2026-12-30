@@ -60,3 +60,5 @@ Prova bara att flytta SIM-kortet om du har PIN-koden till hands.
 **Nödsamtal:** visar telefonen bara nödsamtal har den ingen anslutning till ditt eget nät. Vid akut nödläge ringer du 112.
 
 </div>
+
+Har du täckning men inget internet, se [mobildata fungerar inte](/guider/mobildata-fungerar-inte/). Står det att SIM-kortet saknas, se [SIM-kortet hittas inte](/guider/mobilen-hittar-inte-sim-kortet/).

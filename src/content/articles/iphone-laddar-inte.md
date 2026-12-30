@@ -47,3 +47,5 @@ Koppla laddaren direkt utan mellanadaptrar, rengör porten, starta om, prova en 
 Laddar eller startar telefonen inte efter stegen ovan kan den behöva service. Vänd dig till Apple eller en auktoriserad verkstad. Stannar laddningen vid 80 procent är det oftast [en inställning](/guider/iphone-laddar-till-80-procent/).
 
 Laddar telefonen, men långsamt? Se [felsökningen för långsam laddning](/guider/mobilen-laddar-langsamt/).
+
+Misstänker du smuts i uttaget, läs först [hur du rengör iPhone säkert](/guider/rengora-iphone/).

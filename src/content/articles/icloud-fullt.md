@@ -97,3 +97,5 @@ Det beror på om originalen finns i telefonen. Hämta originalen och kontrollera
 ### Varför säger telefonen fortfarande att iCloud är fullt?
 
 Raderade filer kan ligga kvar i mapparna för nyligen raderade, och siffrorna kan dröja innan de uppdateras.
+
+Vill du veta vad som faktiskt sparas, se [säkerhetskopiera iPhone](/guider/sakerhetskopiera-iphone/).

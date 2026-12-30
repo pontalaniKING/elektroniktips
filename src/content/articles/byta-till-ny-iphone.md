@@ -6,7 +6,7 @@ lead: "Uppdatera båda telefonerna, säkerhetskopiera den gamla och flytta över
 status: published
 approval: "Förhandsgodkänd av sajtens ägare 2026-12-29"
 publishedAt: 2026-12-29
-updatedAt: 2026-12-29
+updatedAt: 2026-12-30
 category: mobiler
 image: { src: /images/guider/byta-till-ny-iphone.webp, small: /images/guider/byta-till-ny-iphone-kvadrat.webp, alt: "Hand som håller en mobil som visar överföring från en telefon till en annan" }
 facts:
@@ -108,3 +108,5 @@ Glömmer du det kan köparen mötas av [aktiveringslåset](/guider/aktiveringsla
 ## Saknar du plats i iCloud?
 
 Vår guide visar hur du [frigör plats i iCloud utan att förlora bilder](/guider/icloud-fullt/).
+
+Vill du ha en extra kopia först, se [hur du säkerhetskopierar din iPhone](/guider/sakerhetskopiera-iphone/). Handlar det bara om telefonboken finns [överföra kontakter till ny mobil](/guider/overfora-kontakter-ny-mobil/).

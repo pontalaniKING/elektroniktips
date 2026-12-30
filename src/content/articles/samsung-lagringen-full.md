@@ -59,3 +59,5 @@ Titta i appen **Mina filer** efter gamla hämtningar. Borttagna bilder kan ligga
 | Filer och hämtningar | Gå igenom Mina filer |
 
 Har telefonen plats för minneskort kan du flytta filer dit. Lämna gärna några gigabyte ledigt, så att uppdateringar kan installeras och telefonen inte blir seg.
+
+Är telefonen fortfarande seg när du frigjort plats, se [Androidtelefonen är långsam](/guider/android-telefonen-ar-langsam/).

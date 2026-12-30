@@ -49,3 +49,5 @@ Har du eSIM och iOS 17 eller senare kan du välja att behålla det. Gör det om 
 ## Om det inte går i telefonen
 
 Du kan återställa med en dator och kabel genom att sätta telefonen i återställningsläge, eller radera den från iCloud.com/find på en annan enhet. Saknar du även [lösenordet till Apple-kontot](/guider/glomt-losenordet-apple-konto/), börja där.
+
+Är det Face ID som krånglar och inte koden, se [Face ID fungerar inte](/guider/face-id-fungerar-inte/).

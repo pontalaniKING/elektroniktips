@@ -50,3 +50,5 @@ Under väntan:
 </div>
 
 Gäller det kontot efter någon som har avlidit går det till på ett annat sätt, se [iCloud och iPhone vid dödsfall](/guider/icloud-nar-nagon-dor/).
+
+Har du inget Apple-konto ännu? Då går vi igenom hur du [skapar ett Apple-konto](/guider/skapa-apple-konto/).

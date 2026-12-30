@@ -65,3 +65,5 @@ Har du en annan operatör kontaktar du deras kundservice.
 Se upp för sms, mejl och samtal som påstår att telefonen har hittats och ber dig logga in. Lämna aldrig ut koder eller lösenord. Ser du okända ändringar på Apple-kontot byter du lösenordet.
 
 Hittar du telefonen på en okänd plats på kartan ska du inte åka dit själv. Kontakta polisen.
+
+Undrar du över ersättningen, läs om [hemförsäkringen vid stulen mobil](/guider/stulen-mobil-hemforsakring/).

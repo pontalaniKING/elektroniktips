@@ -53,3 +53,5 @@ Blir telefonen samtidigt varm, se [iPhone blir varm](/guider/iphone-blir-varm/).
 ## När beror det inte på inställningarna?
 
 Tar batteriet slut även när telefonen ligger orörd, stänger den av sig oväntat eller är batterihälsan kraftigt försämrad bör Apple eller en auktoriserad verkstad titta på den. Att ständigt stänga appar genom att svepa bort dem löser normalt inte problemet. Kontrollera i stället vad batterilistan visar.
+
+Känns telefonen dessutom seg, se [iPhone är långsam](/guider/iphone-ar-langsam/).
